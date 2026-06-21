@@ -1,0 +1,576 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <g id="roots" fill="none" stroke="#5e3d2a" stroke-linecap="round" stroke-linejoin="round">
+    <path id="root-1" d="M 256 404 Q 260.73 422 256 440" stroke-width="12"/>
+    <path id="root-2" d="M 256 440 Q 249.95 449.4 243.54 458.55" stroke-width="7.44"/>
+    <path id="root-3" d="M 243.54 458.55 Q 237.07 462.18 229.86 463.97" stroke-width="4.61"/>
+    <path id="root-4" d="M 229.86 463.97 Q 224.34 463.46 220.39 459.58" stroke-width="2.86"/>
+    <path id="root-5" d="M 220.39 459.58 Q 217.87 457.19 217.29 453.77" stroke-width="1.77"/>
+    <path id="root-6" d="M 220.39 459.58 Q 217.03 460.49 213.59 460.99" stroke-width="1.77"/>
+    <path id="root-7" d="M 229.86 463.97 Q 227.94 468.83 226.12 473.74" stroke-width="2.86"/>
+    <path id="root-8" d="M 226.12 473.74 Q 223.27 476.23 219.85 477.85" stroke-width="1.77"/>
+    <path id="root-9" d="M 226.12 473.74 Q 225.94 477.44 227.81 480.63" stroke-width="1.77"/>
+    <path id="root-10" d="M 243.54 458.55 Q 241.63 465.57 240.29 472.71" stroke-width="4.61"/>
+    <path id="root-11" d="M 240.29 472.71 Q 235.89 474.44 232.54 477.76" stroke-width="2.86"/>
+    <path id="root-12" d="M 232.54 477.76 Q 229.55 478.11 226.73 477.05" stroke-width="1.77"/>
+    <path id="root-13" d="M 232.54 477.76 Q 231.31 480.8 230.48 483.98" stroke-width="1.77"/>
+    <path id="root-14" d="M 240.29 472.71 Q 243.76 476.56 243.64 481.74" stroke-width="2.86"/>
+    <path id="root-15" d="M 243.64 481.74 Q 243.33 484.8 241.92 487.53" stroke-width="1.77"/>
+    <path id="root-16" d="M 243.64 481.74 Q 245.12 484.56 247.86 486.19" stroke-width="1.77"/>
+    <path id="root-17" d="M 256 440 Q 261.5 451.89 258.2 464.57" stroke-width="7.44"/>
+    <path id="root-18" d="M 258.2 464.57 Q 253.2 471.52 250.65 479.69" stroke-width="4.61"/>
+    <path id="root-19" d="M 250.65 479.69 Q 245.3 481.87 241.37 486.1" stroke-width="2.86"/>
+    <path id="root-20" d="M 241.37 486.1 Q 237.57 486.9 233.69 487.01" stroke-width="1.77"/>
+    <path id="root-21" d="M 241.37 486.1 Q 239.1 488.79 238.01 492.13" stroke-width="1.77"/>
+    <path id="root-22" d="M 250.65 479.69 Q 253.08 484.56 253.43 489.99" stroke-width="2.86"/>
+    <path id="root-23" d="M 253.43 489.99 Q 251.13 492.56 251.18 496.01" stroke-width="1.77"/>
+    <path id="root-24" d="M 253.43 489.99 Q 255.97 492.27 258.67 494.35" stroke-width="1.77"/>
+    <path id="root-25" d="M 258.2 464.57 Q 264.76 471.11 265.68 480.33" stroke-width="4.61"/>
+    <path id="root-26" d="M 265.68 480.33 Q 264.62 486.02 265.61 491.73" stroke-width="2.86"/>
+    <path id="root-27" d="M 265.61 491.73 Q 262.72 494.38 260.24 497.41" stroke-width="1.77"/>
+    <path id="root-28" d="M 265.61 491.73 Q 267.99 494.87 270.26 498.1" stroke-width="1.77"/>
+    <path id="root-29" d="M 265.68 480.33 Q 270.06 483.5 274.35 486.79" stroke-width="2.86"/>
+    <path id="root-30" d="M 274.35 486.79 Q 275.16 489.93 276.01 493.06" stroke-width="1.77"/>
+    <path id="root-31" d="M 274.35 486.79 Q 278.07 485.33 282.03 485.81" stroke-width="1.77"/>
+    <path id="root-32" d="M 256 440 Q 266.23 448.68 269.04 461.81" stroke-width="7.44"/>
+    <path id="root-33" d="M 269.04 461.81 Q 269.04 469.79 265.29 476.83" stroke-width="4.61"/>
+    <path id="root-34" d="M 265.29 476.83 Q 262.49 481.72 258.14 485.29" stroke-width="2.86"/>
+    <path id="root-35" d="M 258.14 485.29 Q 254.67 486.57 251.36 488.21" stroke-width="1.77"/>
+    <path id="root-36" d="M 258.14 485.29 Q 256.06 488.96 257.06 493.06" stroke-width="1.77"/>
+    <path id="root-37" d="M 265.29 476.83 Q 266.97 481.73 267.34 486.89" stroke-width="2.86"/>
+    <path id="root-38" d="M 267.34 486.89 Q 266.21 489.81 264.55 492.46" stroke-width="1.77"/>
+    <path id="root-39" d="M 267.34 486.89 Q 269.57 489.34 272.73 490.32" stroke-width="1.77"/>
+    <path id="root-40" d="M 269.04 461.81 Q 277.32 460.96 284.31 465.46" stroke-width="4.61"/>
+    <path id="root-41" d="M 284.31 465.46 Q 287.89 469.01 289.31 473.83" stroke-width="2.86"/>
+    <path id="root-42" d="M 289.31 473.83 Q 290.02 476.83 289.33 479.83" stroke-width="1.77"/>
+    <path id="root-43" d="M 289.31 473.83 Q 291.75 476.37 295.04 477.63" stroke-width="1.77"/>
+    <path id="root-44" d="M 284.31 465.46 Q 289.23 464.73 293.39 461.99" stroke-width="2.86"/>
+    <path id="root-45" d="M 293.39 461.99 Q 296.01 463.32 298.88 463.99" stroke-width="1.77"/>
+    <path id="root-46" d="M 293.39 461.99 Q 295.48 459.18 297.02 456.05" stroke-width="1.77"/>
+    <path id="root-47" d="M 256 404 Q 249.73 417.68 245.74 432.19" stroke-width="8"/>
+    <path id="root-48" d="M 245.74 432.19 Q 240.13 440.61 230.95 444.88" stroke-width="4.96"/>
+    <path id="root-49" d="M 230.95 444.88 Q 224.09 446.91 217.09 445.4" stroke-width="3.08"/>
+    <path id="root-50" d="M 217.09 445.4 Q 214.45 441.37 210.17 439.16" stroke-width="1.91"/>
+    <path id="root-51" d="M 217.09 445.4 Q 213.14 447.54 210.01 450.76" stroke-width="1.91"/>
+    <path id="root-52" d="M 230.95 444.88 Q 230.17 451.39 226.38 456.73" stroke-width="3.08"/>
+    <path id="root-53" d="M 226.38 456.73 Q 222.35 457.96 218.77 460.19" stroke-width="1.91"/>
+    <path id="root-54" d="M 226.38 456.73 Q 228.56 460.29 228.07 464.44" stroke-width="1.91"/>
+    <path id="root-55" d="M 245.74 432.19 Q 250.47 441.63 250.74 452.18" stroke-width="4.96"/>
+    <path id="root-56" d="M 250.74 452.18 Q 246.42 457.65 246.66 464.62" stroke-width="3.08"/>
+    <path id="root-57" d="M 246.66 464.62 Q 242.62 466.92 240.33 470.96" stroke-width="1.91"/>
+    <path id="root-58" d="M 246.66 464.62 Q 246.65 468.77 247.59 472.81" stroke-width="1.91"/>
+    <path id="root-59" d="M 250.74 452.18 Q 254.76 457.11 258.61 462.16" stroke-width="3.08"/>
+    <path id="root-60" d="M 258.61 462.16 Q 260.11 466.22 260.27 470.55" stroke-width="1.91"/>
+    <path id="root-61" d="M 258.61 462.16 Q 262.29 463.51 265.34 465.97" stroke-width="1.91"/>
+    <path id="root-62" d="M 256 404 Q 261.74 417.87 266.26 432.19" stroke-width="8"/>
+    <path id="root-63" d="M 266.26 432.19 Q 266.33 442.05 260.68 450.14" stroke-width="4.96"/>
+    <path id="root-64" d="M 260.68 450.14 Q 256.55 454.09 251.74 457.18" stroke-width="3.08"/>
+    <path id="root-65" d="M 251.74 457.18 Q 248.36 456.05 244.82 456.49" stroke-width="1.91"/>
+    <path id="root-66" d="M 251.74 457.18 Q 251.48 460.91 249.45 464.05" stroke-width="1.91"/>
+    <path id="root-67" d="M 260.68 450.14 Q 262.72 455.5 262.88 461.23" stroke-width="3.08"/>
+    <path id="root-68" d="M 262.88 461.23 Q 261.32 464.53 260.98 468.17" stroke-width="1.91"/>
+    <path id="root-69" d="M 262.88 461.23 Q 266.09 463.69 268.1 467.2" stroke-width="1.91"/>
+    <path id="root-70" d="M 266.26 432.19 Q 270.83 442.68 281.2 447.54" stroke-width="4.96"/>
+    <path id="root-71" d="M 281.2 447.54 Q 280.81 455.1 282.9 462.38" stroke-width="3.08"/>
+    <path id="root-72" d="M 282.9 462.38 Q 281.29 466.84 278.73 470.83" stroke-width="1.91"/>
+    <path id="root-73" d="M 282.9 462.38 Q 286.46 465.33 289.01 469.18" stroke-width="1.91"/>
+    <path id="root-74" d="M 281.2 447.54 Q 287.65 448.14 294.1 448.83" stroke-width="3.08"/>
+    <path id="root-75" d="M 294.1 448.83 Q 297.96 450.64 300.82 453.81" stroke-width="1.91"/>
+    <path id="root-76" d="M 294.1 448.83 Q 298.49 447.72 301.59 444.43" stroke-width="1.91"/>
+  </g>
+  <g id="trunk">
+    <path id="trunk-body" d="M 231 412 Q 237 398 240 384 C 244 338 246 336 248 296 L 264 296 C 268 338 272 384 275 398 Q 281 406 281 412 Z" fill="#8a5a3b"/>
+  </g>
+  <g id="branches" fill="none" stroke="#6f4630" stroke-linecap="round" stroke-linejoin="round">
+    <path id="branch-1" d="M 256 296 Q 261.96 264 256 232" stroke-width="13"/>
+    <path id="branch-2" d="M 256 232 Q 270.24 213.27 282.35 193.1" stroke-width="8.58"/>
+    <path id="branch-3" d="M 282.35 193.1 Q 297.06 185.25 313.65 183.57" stroke-width="5.66"/>
+    <path id="branch-4" d="M 313.65 183.57 Q 325.84 187.77 338.73 187.45" stroke-width="3.74"/>
+    <path id="branch-5" d="M 338.73 187.45 Q 341.17 184.2 343.89 181.18" stroke-width="1.49"/>
+    <path id="branch-6" d="M 338.73 187.45 Q 344.51 195.34 353.05 200.09" stroke-width="2.47"/>
+    <path id="branch-7" d="M 353.05 200.09 Q 351.86 203.02 352.34 206.15" stroke-width="0.99"/>
+    <path id="branch-8" d="M 353.05 200.09 Q 355.62 207 358.75 213.69" stroke-width="1.63"/>
+    <path id="branch-9" d="M 358.75 213.69 Q 357.97 215.98 356.24 217.68" stroke-width="0.65"/>
+    <path id="branch-10" d="M 358.75 213.69 Q 359.08 218.98 358.01 224.17" stroke-width="1.07"/>
+    <path id="branch-11" d="M 358.75 213.69 Q 361.58 218.39 366.47 220.89" stroke-width="1.07"/>
+    <path id="branch-12" d="M 353.05 200.09 Q 356.79 206.03 363.38 208.44" stroke-width="1.63"/>
+    <path id="branch-13" d="M 363.38 208.44 Q 365.53 208.34 367.53 207.53" stroke-width="0.65"/>
+    <path id="branch-14" d="M 363.38 208.44 Q 365.76 212.63 367.4 217.17" stroke-width="1.07"/>
+    <path id="branch-15" d="M 363.38 208.44 Q 365.86 213.23 370.64 215.7" stroke-width="1.07"/>
+    <path id="branch-16" d="M 363.38 208.44 Q 367.13 211.04 371.69 211.3" stroke-width="1.07"/>
+    <path id="branch-17" d="M 353.05 200.09 Q 359 203.01 365.62 203.51" stroke-width="1.63"/>
+    <path id="branch-18" d="M 365.62 203.51 Q 366.07 205.59 367.31 207.32" stroke-width="0.65"/>
+    <path id="branch-19" d="M 365.62 203.51 Q 367.22 207.95 371.27 210.38" stroke-width="1.07"/>
+    <path id="branch-20" d="M 365.62 203.51 Q 370.12 204.98 374.73 206.06" stroke-width="1.07"/>
+    <path id="branch-21" d="M 365.62 203.51 Q 369.76 201.23 374.48 201.54" stroke-width="1.07"/>
+    <path id="branch-22" d="M 338.73 187.45 Q 348.03 186.4 356.49 182.38" stroke-width="2.47"/>
+    <path id="branch-23" d="M 356.49 182.38 Q 362.71 184.17 369.16 184.82" stroke-width="1.63"/>
+    <path id="branch-24" d="M 369.16 184.82 Q 373.06 186.85 376.53 189.56" stroke-width="1.07"/>
+    <path id="branch-25" d="M 369.16 184.82 Q 373.63 182.38 378.66 181.59" stroke-width="1.07"/>
+    <path id="branch-26" d="M 356.49 182.38 Q 362.94 181.43 368.41 177.88" stroke-width="1.63"/>
+    <path id="branch-27" d="M 368.41 177.88 Q 372.93 178.3 377.47 178.52" stroke-width="1.07"/>
+    <path id="branch-28" d="M 368.41 177.88 Q 372.68 176.65 377.06 175.93" stroke-width="1.07"/>
+    <path id="branch-29" d="M 368.41 177.88 Q 371.21 174.43 374.68 171.65" stroke-width="1.07"/>
+    <path id="branch-30" d="M 356.49 182.38 Q 362.37 179.3 365.88 173.67" stroke-width="1.63"/>
+    <path id="branch-31" d="M 365.88 173.67 Q 365.19 171.71 365.19 169.64" stroke-width="0.65"/>
+    <path id="branch-32" d="M 365.88 173.67 Q 370.44 172.78 374.88 171.45" stroke-width="1.07"/>
+    <path id="branch-33" d="M 365.88 173.67 Q 369.15 170.12 373.3 167.65" stroke-width="1.07"/>
+    <path id="branch-34" d="M 365.88 173.67 Q 367.06 168.9 369.84 164.84" stroke-width="1.07"/>
+    <path id="branch-35" d="M 313.65 183.57 Q 326.46 182.28 338.18 176.96" stroke-width="3.74"/>
+    <path id="branch-36" d="M 338.18 176.96 Q 341.41 179.65 342.86 183.6" stroke-width="1.49"/>
+    <path id="branch-37" d="M 338.18 176.96 Q 345.78 181.38 354.53 182.34" stroke-width="2.47"/>
+    <path id="branch-38" d="M 354.53 182.34 Q 359.7 185.17 363.42 189.73" stroke-width="1.63"/>
+    <path id="branch-39" d="M 363.42 189.73 Q 364.97 188.73 366.49 187.67" stroke-width="0.65"/>
+    <path id="branch-40" d="M 363.42 189.73 Q 365.4 193.68 367.27 197.67" stroke-width="1.07"/>
+    <path id="branch-41" d="M 363.42 189.73 Q 367.6 191.13 370.19 194.69" stroke-width="1.07"/>
+    <path id="branch-42" d="M 363.42 189.73 Q 367.64 190.23 370.72 193.16" stroke-width="1.07"/>
+    <path id="branch-43" d="M 354.53 182.34 Q 360.99 183.24 366.36 186.94" stroke-width="1.63"/>
+    <path id="branch-44" d="M 366.36 186.94 Q 368.14 191.48 372.36 193.94" stroke-width="1.07"/>
+    <path id="branch-45" d="M 366.36 186.94 Q 371.07 186.53 375.05 183.97" stroke-width="1.07"/>
+    <path id="branch-46" d="M 354.53 182.34 Q 360.44 181.99 365.71 179.29" stroke-width="1.63"/>
+    <path id="branch-47" d="M 365.71 179.29 Q 365.69 177.4 366.39 175.64" stroke-width="0.65"/>
+    <path id="branch-48" d="M 365.71 179.29 Q 369.76 180.57 373.4 182.75" stroke-width="1.07"/>
+    <path id="branch-49" d="M 365.71 179.29 Q 368.33 175.49 372.49 173.5" stroke-width="1.07"/>
+    <path id="branch-50" d="M 338.18 176.96 Q 345.84 170.82 355.65 170.57" stroke-width="2.47"/>
+    <path id="branch-51" d="M 355.65 170.57 Q 362.9 169.61 370.14 170.71" stroke-width="1.63"/>
+    <path id="branch-52" d="M 370.14 170.71 Q 374.64 173.04 379.71 173.26" stroke-width="1.07"/>
+    <path id="branch-53" d="M 370.14 170.71 Q 374.87 173.11 380.07 172.06" stroke-width="1.07"/>
+    <path id="branch-54" d="M 370.14 170.71 Q 374.82 169.12 379.21 166.86" stroke-width="1.07"/>
+    <path id="branch-55" d="M 355.65 170.57 Q 361.19 166.77 367.89 166.46" stroke-width="1.63"/>
+    <path id="branch-56" d="M 367.89 166.46 Q 367.95 164.39 367.8 162.33" stroke-width="0.65"/>
+    <path id="branch-57" d="M 367.89 166.46 Q 372.42 168.49 377.33 169.21" stroke-width="1.07"/>
+    <path id="branch-58" d="M 367.89 166.46 Q 371.34 163.14 374.33 159.4" stroke-width="1.07"/>
+    <path id="branch-59" d="M 355.65 170.57 Q 360.66 166.19 363.44 160.16" stroke-width="1.63"/>
+    <path id="branch-60" d="M 363.44 160.16 Q 368.16 159.67 372.14 157.08" stroke-width="1.07"/>
+    <path id="branch-61" d="M 363.44 160.16 Q 367.92 157.62 370.12 152.96" stroke-width="1.07"/>
+    <path id="branch-62" d="M 363.44 160.16 Q 364.74 155.71 364.19 151.11" stroke-width="1.07"/>
+    <path id="branch-63" d="M 338.18 176.96 Q 347.4 173.6 352.71 165.34" stroke-width="2.47"/>
+    <path id="branch-64" d="M 352.71 165.34 Q 358.89 161.75 365.94 160.56" stroke-width="1.63"/>
+    <path id="branch-65" d="M 365.94 160.56 Q 370.59 161.96 375.09 163.79" stroke-width="1.07"/>
+    <path id="branch-66" d="M 365.94 160.56 Q 370.9 159.11 375.57 156.88" stroke-width="1.07"/>
+    <path id="branch-67" d="M 365.94 160.56 Q 370.35 157.66 372.37 152.78" stroke-width="1.07"/>
+    <path id="branch-68" d="M 352.71 165.34 Q 356.6 160.4 358.83 154.52" stroke-width="1.63"/>
+    <path id="branch-69" d="M 358.83 154.52 Q 360.85 154.07 362.8 154.77" stroke-width="0.65"/>
+    <path id="branch-70" d="M 358.83 154.52 Q 363.1 152.43 367.51 150.65" stroke-width="1.07"/>
+    <path id="branch-71" d="M 358.83 154.52 Q 358.05 149.97 357.36 145.41" stroke-width="1.07"/>
+    <path id="branch-72" d="M 313.65 183.57 Q 322.34 175.14 330.65 166.34" stroke-width="3.74"/>
+    <path id="branch-73" d="M 330.65 166.34 Q 338.68 163.26 346.87 160.59" stroke-width="2.47"/>
+    <path id="branch-74" d="M 346.87 160.59 Q 347.07 157.73 348.77 155.43" stroke-width="0.99"/>
+    <path id="branch-75" d="M 346.87 160.59 Q 353.24 162.29 359.69 163.69" stroke-width="1.63"/>
+    <path id="branch-76" d="M 359.69 163.69 Q 364.39 165.55 367.71 169.36" stroke-width="1.07"/>
+    <path id="branch-77" d="M 359.69 163.69 Q 364.34 164.87 369.13 165.28" stroke-width="1.07"/>
+    <path id="branch-78" d="M 359.69 163.69 Q 364.6 163.49 369.45 162.77" stroke-width="1.07"/>
+    <path id="branch-79" d="M 346.87 160.59 Q 348.34 154.74 352.7 150.57" stroke-width="1.63"/>
+    <path id="branch-80" d="M 352.7 150.57 Q 354.53 150.88 356.34 151.29" stroke-width="0.65"/>
+    <path id="branch-81" d="M 352.7 150.57 Q 356.21 148.44 359.91 146.67" stroke-width="1.07"/>
+    <path id="branch-82" d="M 352.7 150.57 Q 353.63 146.04 356.77 142.65" stroke-width="1.07"/>
+    <path id="branch-83" d="M 352.7 150.57 Q 351.23 146.83 351.86 142.87" stroke-width="1.07"/>
+    <path id="branch-84" d="M 330.65 166.34 Q 335.67 159.04 343.73 155.35" stroke-width="2.47"/>
+    <path id="branch-85" d="M 343.73 155.35 Q 349.55 152.17 355.91 150.3" stroke-width="1.63"/>
+    <path id="branch-86" d="M 355.91 150.3 Q 356.73 148.32 356.77 146.17" stroke-width="0.65"/>
+    <path id="branch-87" d="M 355.91 150.3 Q 360.84 152.12 366.03 151.3" stroke-width="1.07"/>
+    <path id="branch-88" d="M 355.91 150.3 Q 359.26 147.36 363.53 146.03" stroke-width="1.07"/>
+    <path id="branch-89" d="M 355.91 150.3 Q 359.2 146.53 362.38 142.67" stroke-width="1.07"/>
+    <path id="branch-90" d="M 343.73 155.35 Q 348.53 151.38 353.38 147.48" stroke-width="1.63"/>
+    <path id="branch-91" d="M 353.38 147.48 Q 357.83 146.24 362.44 146.13" stroke-width="1.07"/>
+    <path id="branch-92" d="M 353.38 147.48 Q 357.26 144.59 361.2 141.79" stroke-width="1.07"/>
+    <path id="branch-93" d="M 353.38 147.48 Q 355.7 143.71 357.17 139.54" stroke-width="1.07"/>
+    <path id="branch-94" d="M 343.73 155.35 Q 345.47 149.17 350.6 145.29" stroke-width="1.63"/>
+    <path id="branch-95" d="M 350.6 145.29 Q 353.22 141.32 357.65 139.61" stroke-width="1.07"/>
+    <path id="branch-96" d="M 350.6 145.29 Q 352.42 141.17 354.8 137.36" stroke-width="1.07"/>
+    <path id="branch-97" d="M 350.6 145.29 Q 350.96 140.94 352.32 136.8" stroke-width="1.07"/>
+    <path id="branch-98" d="M 330.65 166.34 Q 331.75 156.83 338.35 149.89" stroke-width="2.47"/>
+    <path id="branch-99" d="M 338.35 149.89 Q 341.23 150.24 344.1 150.71" stroke-width="0.99"/>
+    <path id="branch-100" d="M 338.35 149.89 Q 344.23 147.54 347.83 142.32" stroke-width="1.63"/>
+    <path id="branch-101" d="M 347.83 142.32 Q 348.54 140.39 347.91 138.44" stroke-width="0.65"/>
+    <path id="branch-102" d="M 347.83 142.32 Q 352.18 141.24 356.66 140.9" stroke-width="1.07"/>
+    <path id="branch-103" d="M 347.83 142.32 Q 350.46 138.73 354.54 136.95" stroke-width="1.07"/>
+    <path id="branch-104" d="M 347.83 142.32 Q 349.12 138.01 351.39 134.13" stroke-width="1.07"/>
+    <path id="branch-105" d="M 338.35 149.89 Q 342.75 144.41 345.45 137.92" stroke-width="1.63"/>
+    <path id="branch-106" d="M 345.45 137.92 Q 348.37 133.86 352.85 131.64" stroke-width="1.07"/>
+    <path id="branch-107" d="M 345.45 137.92 Q 348.28 134.1 349.45 129.48" stroke-width="1.07"/>
+    <path id="branch-108" d="M 345.45 137.92 Q 346.38 133.09 346.78 128.18" stroke-width="1.07"/>
+    <path id="branch-109" d="M 338.35 149.89 Q 339.51 143.61 340.12 137.25" stroke-width="1.63"/>
+    <path id="branch-110" d="M 340.12 137.25 Q 338.44 136.09 336.87 134.78" stroke-width="0.65"/>
+    <path id="branch-111" d="M 340.12 137.25 Q 343.72 134.54 346.35 130.88" stroke-width="1.07"/>
+    <path id="branch-112" d="M 340.12 137.25 Q 338.46 132.73 336.37 128.38" stroke-width="1.07"/>
+    <path id="branch-113" d="M 282.35 193.1 Q 289.52 176.43 285.93 158.64" stroke-width="5.66"/>
+    <path id="branch-114" d="M 285.93 158.64 Q 283.08 153.65 278.09 150.8" stroke-width="2.27"/>
+    <path id="branch-115" d="M 285.93 158.64 Q 293.35 149.6 297.56 138.7" stroke-width="3.74"/>
+    <path id="branch-116" d="M 297.56 138.7 Q 294.94 136 293.55 132.5" stroke-width="1.49"/>
+    <path id="branch-117" d="M 297.56 138.7 Q 304.45 135.33 311.19 131.67" stroke-width="2.47"/>
+    <path id="branch-118" d="M 311.19 131.67 Q 317.12 130.38 322.63 132.95" stroke-width="1.63"/>
+    <path id="branch-119" d="M 322.63 132.95 Q 322.95 131.06 324.21 129.62" stroke-width="0.65"/>
+    <path id="branch-120" d="M 322.63 132.95 Q 325.75 135.97 329.04 138.81" stroke-width="1.07"/>
+    <path id="branch-121" d="M 322.63 132.95 Q 327.13 131.62 331.45 133.46" stroke-width="1.07"/>
+    <path id="branch-122" d="M 322.63 132.95 Q 325.98 129.89 330.47 129.21" stroke-width="1.07"/>
+    <path id="branch-123" d="M 311.19 131.67 Q 316.88 130.77 320.79 126.54" stroke-width="1.63"/>
+    <path id="branch-124" d="M 320.79 126.54 Q 325.05 127.87 329.24 126.33" stroke-width="1.07"/>
+    <path id="branch-125" d="M 320.79 126.54 Q 323.51 123.39 326.02 120.08" stroke-width="1.07"/>
+    <path id="branch-126" d="M 311.19 131.67 Q 313.37 126.76 317.12 122.91" stroke-width="1.63"/>
+    <path id="branch-127" d="M 317.12 122.91 Q 320.84 121.84 323.47 119.01" stroke-width="1.07"/>
+    <path id="branch-128" d="M 317.12 122.91 Q 318.82 119.3 318.84 115.3" stroke-width="1.07"/>
+    <path id="branch-129" d="M 297.56 138.7 Q 296.21 130.16 296.2 121.51" stroke-width="2.47"/>
+    <path id="branch-130" d="M 296.2 121.51 Q 293.47 120.81 291.24 119.09" stroke-width="0.99"/>
+    <path id="branch-131" d="M 296.2 121.51 Q 299.66 115.75 302.03 109.45" stroke-width="1.63"/>
+    <path id="branch-132" d="M 302.03 109.45 Q 300.51 107.93 299.25 106.19" stroke-width="0.65"/>
+    <path id="branch-133" d="M 302.03 109.45 Q 306.35 107.11 309.66 103.47" stroke-width="1.07"/>
+    <path id="branch-134" d="M 302.03 109.45 Q 305.18 105.69 305.33 100.78" stroke-width="1.07"/>
+    <path id="branch-135" d="M 302.03 109.45 Q 302.69 104.85 301.76 100.29" stroke-width="1.07"/>
+    <path id="branch-136" d="M 296.2 121.51 Q 298.26 114.97 295.68 108.62" stroke-width="1.63"/>
+    <path id="branch-137" d="M 295.68 108.62 Q 297.21 104.59 299.08 100.71" stroke-width="1.07"/>
+    <path id="branch-138" d="M 295.68 108.62 Q 293.2 104.61 291.72 100.13" stroke-width="1.07"/>
+    <path id="branch-139" d="M 296.2 121.51 Q 290.85 118.73 288.16 113.34" stroke-width="1.63"/>
+    <path id="branch-140" d="M 288.16 113.34 Q 286.58 114.27 284.95 115.11" stroke-width="0.65"/>
+    <path id="branch-141" d="M 288.16 113.34 Q 285.97 109.78 284.62 105.82" stroke-width="1.07"/>
+    <path id="branch-142" d="M 288.16 113.34 Q 283.89 113.12 280.68 110.3" stroke-width="1.07"/>
+    <path id="branch-143" d="M 285.93 158.64 Q 282.87 145.73 277.03 133.83" stroke-width="3.74"/>
+    <path id="branch-144" d="M 277.03 133.83 Q 272.75 132.96 268.61 134.37" stroke-width="1.49"/>
+    <path id="branch-145" d="M 277.03 133.83 Q 276.85 123.95 280.09 114.63" stroke-width="2.47"/>
+    <path id="branch-146" d="M 280.09 114.63 Q 283.05 113.56 286.18 113.34" stroke-width="0.99"/>
+    <path id="branch-147" d="M 280.09 114.63 Q 282.24 108.08 287.73 103.93" stroke-width="1.63"/>
+    <path id="branch-148" d="M 287.73 103.93 Q 292.56 102.86 297.07 100.83" stroke-width="1.07"/>
+    <path id="branch-149" d="M 287.73 103.93 Q 292.15 101.37 294.12 96.66" stroke-width="1.07"/>
+    <path id="branch-150" d="M 287.73 103.93 Q 287.3 99.4 289.14 95.24" stroke-width="1.07"/>
+    <path id="branch-151" d="M 280.09 114.63 Q 275.26 109.43 273.1 102.67" stroke-width="1.63"/>
+    <path id="branch-152" d="M 273.1 102.67 Q 274.65 101.07 275.86 99.2" stroke-width="0.65"/>
+    <path id="branch-153" d="M 273.1 102.67 Q 271.79 98.11 272.15 93.37" stroke-width="1.07"/>
+    <path id="branch-154" d="M 273.1 102.67 Q 269.85 99.06 267.22 94.96" stroke-width="1.07"/>
+    <path id="branch-155" d="M 273.1 102.67 Q 268.49 100.63 264.93 97.04" stroke-width="1.07"/>
+    <path id="branch-156" d="M 277.03 133.83 Q 273.5 124.94 270.18 115.98" stroke-width="2.47"/>
+    <path id="branch-157" d="M 270.18 115.98 Q 272.73 114.22 274.59 111.74" stroke-width="0.99"/>
+    <path id="branch-158" d="M 270.18 115.98 Q 270.34 109.64 271.23 103.36" stroke-width="1.63"/>
+    <path id="branch-159" d="M 271.23 103.36 Q 272.88 102.2 274.63 101.16" stroke-width="0.65"/>
+    <path id="branch-160" d="M 271.23 103.36 Q 272.93 99.27 276.67 96.89" stroke-width="1.07"/>
+    <path id="branch-161" d="M 271.23 103.36 Q 270.29 98.25 272.64 93.61" stroke-width="1.07"/>
+    <path id="branch-162" d="M 271.23 103.36 Q 270.61 99.03 267.75 95.71" stroke-width="1.07"/>
+    <path id="branch-163" d="M 270.18 115.98 Q 267.42 109.09 266.35 101.75" stroke-width="1.63"/>
+    <path id="branch-164" d="M 266.35 101.75 Q 264.09 101.06 261.88 100.22" stroke-width="0.65"/>
+    <path id="branch-165" d="M 266.35 101.75 Q 265.82 96.27 268.35 91.38" stroke-width="1.07"/>
+    <path id="branch-166" d="M 266.35 101.75 Q 262.4 97.99 260.45 92.9" stroke-width="1.07"/>
+    <path id="branch-167" d="M 270.18 115.98 Q 263.34 113.59 257.86 108.84" stroke-width="1.63"/>
+    <path id="branch-168" d="M 257.86 108.84 Q 254.52 105.28 252.21 100.97" stroke-width="1.07"/>
+    <path id="branch-169" d="M 257.86 108.84 Q 252.83 106.87 247.43 106.54" stroke-width="1.07"/>
+    <path id="branch-170" d="M 277.03 133.83 Q 267.66 130.25 261.18 122.59" stroke-width="2.47"/>
+    <path id="branch-171" d="M 261.18 122.59 Q 256.37 117.29 255.54 110.19" stroke-width="1.63"/>
+    <path id="branch-172" d="M 255.54 110.19 Q 256.94 108.47 258.87 107.37" stroke-width="0.65"/>
+    <path id="branch-173" d="M 255.54 110.19 Q 255.57 105.45 255.68 100.72" stroke-width="1.07"/>
+    <path id="branch-174" d="M 255.54 110.19 Q 252.44 106.42 251.29 101.68" stroke-width="1.07"/>
+    <path id="branch-175" d="M 255.54 110.19 Q 251.97 106.3 247.18 104.09" stroke-width="1.07"/>
+    <path id="branch-176" d="M 261.18 122.59 Q 256 117.66 250.75 112.8" stroke-width="1.63"/>
+    <path id="branch-177" d="M 250.75 112.8 Q 249.78 107.77 247.3 103.28" stroke-width="1.07"/>
+    <path id="branch-178" d="M 250.75 112.8 Q 245.62 110.14 239.89 110.88" stroke-width="1.07"/>
+    <path id="branch-179" d="M 261.18 122.59 Q 253.86 121.11 246.51 119.78" stroke-width="1.63"/>
+    <path id="branch-180" d="M 246.51 119.78 Q 242.75 115.27 237.47 112.7" stroke-width="1.07"/>
+    <path id="branch-181" d="M 246.51 119.78 Q 240.94 121.1 235.97 123.95" stroke-width="1.07"/>
+    <path id="branch-182" d="M 256 232 Q 242.24 215.33 234.95 194.99" stroke-width="8.58"/>
+    <path id="branch-183" d="M 234.95 194.99 Q 229.81 180.41 229.3 164.96" stroke-width="5.66"/>
+    <path id="branch-184" d="M 229.3 164.96 Q 224.64 163.43 220.25 161.26" stroke-width="2.27"/>
+    <path id="branch-185" d="M 220.25 161.26 Q 219.36 162.66 217.78 163.18" stroke-width="0.91"/>
+    <path id="branch-186" d="M 229.3 164.96 Q 234.13 155.78 234.57 145.41" stroke-width="3.74"/>
+    <path id="branch-187" d="M 234.57 145.41 Q 237.9 138.4 244.52 134.37" stroke-width="2.47"/>
+    <path id="branch-188" d="M 244.52 134.37 Q 249.4 131.73 254.63 129.91" stroke-width="1.63"/>
+    <path id="branch-189" d="M 254.63 129.91 Q 258.22 131.19 262.04 131.09" stroke-width="1.07"/>
+    <path id="branch-190" d="M 254.63 129.91 Q 256.87 126.48 259.12 123.06" stroke-width="1.07"/>
+    <path id="branch-191" d="M 244.52 134.37 Q 248.26 129.98 251.18 125.02" stroke-width="1.63"/>
+    <path id="branch-192" d="M 251.18 125.02 Q 254.75 123.33 258.25 121.5" stroke-width="1.07"/>
+    <path id="branch-193" d="M 251.18 125.02 Q 252.6 121.29 255.32 118.38" stroke-width="1.07"/>
+    <path id="branch-194" d="M 251.18 125.02 Q 250.91 120.89 252.63 117.12" stroke-width="1.07"/>
+    <path id="branch-195" d="M 244.52 134.37 Q 246.52 128.93 245.79 123.19" stroke-width="1.63"/>
+    <path id="branch-196" d="M 245.79 123.19 Q 243.99 122.61 242.89 121.06" stroke-width="0.65"/>
+    <path id="branch-197" d="M 245.79 123.19 Q 249.64 120.93 251.57 116.91" stroke-width="1.07"/>
+    <path id="branch-198" d="M 245.79 123.19 Q 244.29 119.27 243.23 115.2" stroke-width="1.07"/>
+    <path id="branch-199" d="M 234.57 145.41 Q 233.94 138.46 231.86 131.81" stroke-width="2.47"/>
+    <path id="branch-200" d="M 231.86 131.81 Q 233.77 130.59 235.05 128.72" stroke-width="0.99"/>
+    <path id="branch-201" d="M 231.86 131.81 Q 235.65 127.95 236.15 122.56" stroke-width="1.63"/>
+    <path id="branch-202" d="M 236.15 122.56 Q 238.56 119.61 241.76 117.54" stroke-width="1.07"/>
+    <path id="branch-203" d="M 236.15 122.56 Q 237.54 119.08 239.12 115.68" stroke-width="1.07"/>
+    <path id="branch-204" d="M 236.15 122.56 Q 235.28 119.09 236.4 115.69" stroke-width="1.07"/>
+    <path id="branch-205" d="M 231.86 131.81 Q 227.97 128.61 224.81 124.7" stroke-width="1.63"/>
+    <path id="branch-206" d="M 224.81 124.7 Q 224.09 121.33 223.73 117.9" stroke-width="1.07"/>
+    <path id="branch-207" d="M 224.81 124.7 Q 221.22 124.53 217.91 123.18" stroke-width="1.07"/>
+    <path id="branch-208" d="M 229.3 164.96 Q 225.04 154.78 228.21 144.21" stroke-width="3.74"/>
+    <path id="branch-209" d="M 228.21 144.21 Q 228.08 136.67 231.54 129.96" stroke-width="2.47"/>
+    <path id="branch-210" d="M 231.54 129.96 Q 233.9 129.65 236 128.51" stroke-width="0.99"/>
+    <path id="branch-211" d="M 231.54 129.96 Q 233.73 124.82 238.22 121.51" stroke-width="1.63"/>
+    <path id="branch-212" d="M 238.22 121.51 Q 236.98 120.18 236.81 118.37" stroke-width="0.65"/>
+    <path id="branch-213" d="M 238.22 121.51 Q 241.34 119.41 244.93 118.31" stroke-width="1.07"/>
+    <path id="branch-214" d="M 238.22 121.51 Q 240.84 118.83 242.69 115.58" stroke-width="1.07"/>
+    <path id="branch-215" d="M 238.22 121.51 Q 239.48 117.96 239.4 114.19" stroke-width="1.07"/>
+    <path id="branch-216" d="M 231.54 129.96 Q 231.88 125 232.65 120.09" stroke-width="1.63"/>
+    <path id="branch-217" d="M 232.65 120.09 Q 235.8 117.7 237.21 114.01" stroke-width="1.07"/>
+    <path id="branch-218" d="M 232.65 120.09 Q 232.63 116.76 232.97 113.46" stroke-width="1.07"/>
+    <path id="branch-219" d="M 232.65 120.09 Q 232.04 116.53 230.79 113.13" stroke-width="1.07"/>
+    <path id="branch-220" d="M 231.54 129.96 Q 228.92 124.57 230.2 118.72" stroke-width="1.63"/>
+    <path id="branch-221" d="M 230.2 118.72 Q 231.7 117.67 232.81 116.22" stroke-width="0.65"/>
+    <path id="branch-222" d="M 230.2 118.72 Q 232.17 115.49 233.12 111.83" stroke-width="1.07"/>
+    <path id="branch-223" d="M 230.2 118.72 Q 226.78 115.94 224.45 112.2" stroke-width="1.07"/>
+    <path id="branch-224" d="M 228.21 144.21 Q 229.43 136.32 228.58 128.38" stroke-width="2.47"/>
+    <path id="branch-225" d="M 228.58 128.38 Q 226.08 127.89 223.78 126.77" stroke-width="0.99"/>
+    <path id="branch-226" d="M 228.58 128.38 Q 232.33 123.77 234.21 118.14" stroke-width="1.63"/>
+    <path id="branch-227" d="M 234.21 118.14 Q 238.29 117.19 241.28 114.26" stroke-width="1.07"/>
+    <path id="branch-228" d="M 234.21 118.14 Q 236.25 114.11 238.5 110.19" stroke-width="1.07"/>
+    <path id="branch-229" d="M 234.21 118.14 Q 233.24 114.23 233.43 110.2" stroke-width="1.07"/>
+    <path id="branch-230" d="M 228.58 128.38 Q 227.57 122.62 225.07 117.33" stroke-width="1.63"/>
+    <path id="branch-231" d="M 225.07 117.33 Q 223.23 117.78 221.36 117.44" stroke-width="0.65"/>
+    <path id="branch-232" d="M 225.07 117.33 Q 226.59 113.45 227.94 109.51" stroke-width="1.07"/>
+    <path id="branch-233" d="M 225.07 117.33 Q 225.24 113.38 223.59 109.8" stroke-width="1.07"/>
+    <path id="branch-234" d="M 225.07 117.33 Q 222.84 113.59 218.74 112.13" stroke-width="1.07"/>
+    <path id="branch-235" d="M 228.21 144.21 Q 223.51 137.39 222.64 129.14" stroke-width="2.47"/>
+    <path id="branch-236" d="M 222.64 129.14 Q 224.46 123.99 224.38 118.53" stroke-width="1.63"/>
+    <path id="branch-237" d="M 224.38 118.53 Q 226.67 115.12 228.9 111.68" stroke-width="1.07"/>
+    <path id="branch-238" d="M 224.38 118.53 Q 226.12 114.71 225.28 110.61" stroke-width="1.07"/>
+    <path id="branch-239" d="M 224.38 118.53 Q 224.69 114.5 223.25 110.72" stroke-width="1.07"/>
+    <path id="branch-240" d="M 222.64 129.14 Q 217.41 126.97 212.89 123.57" stroke-width="1.63"/>
+    <path id="branch-241" d="M 212.89 123.57 Q 211.47 124.69 210.25 126.02" stroke-width="0.65"/>
+    <path id="branch-242" d="M 212.89 123.57 Q 210.75 119.84 208.79 116.02" stroke-width="1.07"/>
+    <path id="branch-243" d="M 212.89 123.57 Q 209.86 120.72 206.28 118.61" stroke-width="1.07"/>
+    <path id="branch-244" d="M 212.89 123.57 Q 208.77 122.56 204.6 121.83" stroke-width="1.07"/>
+    <path id="branch-245" d="M 229.3 164.96 Q 222.4 155.52 214.2 147.2" stroke-width="3.74"/>
+    <path id="branch-246" d="M 214.2 147.2 Q 211.23 149.74 207.34 150.14" stroke-width="1.49"/>
+    <path id="branch-247" d="M 214.2 147.2 Q 211.82 138.7 209.08 130.31" stroke-width="2.47"/>
+    <path id="branch-248" d="M 209.08 130.31 Q 207.79 124.06 210.47 118.26" stroke-width="1.63"/>
+    <path id="branch-249" d="M 210.47 118.26 Q 212.49 114.08 214.69 109.99" stroke-width="1.07"/>
+    <path id="branch-250" d="M 210.47 118.26 Q 209.68 114.19 210.62 110.14" stroke-width="1.07"/>
+    <path id="branch-251" d="M 210.47 118.26 Q 208.63 113.89 207.67 109.25" stroke-width="1.07"/>
+    <path id="branch-252" d="M 209.08 130.31 Q 206.98 124.59 205.7 118.63" stroke-width="1.63"/>
+    <path id="branch-253" d="M 205.7 118.63 Q 204.58 114.29 206.05 110.05" stroke-width="1.07"/>
+    <path id="branch-254" d="M 205.7 118.63 Q 203.59 114.45 203.95 109.79" stroke-width="1.07"/>
+    <path id="branch-255" d="M 205.7 118.63 Q 201.5 116.1 199.51 111.62" stroke-width="1.07"/>
+    <path id="branch-256" d="M 209.08 130.31 Q 204.87 125.94 200.97 121.29" stroke-width="1.63"/>
+    <path id="branch-257" d="M 200.97 121.29 Q 199.1 122.13 197.1 121.68" stroke-width="0.65"/>
+    <path id="branch-258" d="M 200.97 121.29 Q 199.3 117.23 199.54 112.85" stroke-width="1.07"/>
+    <path id="branch-259" d="M 200.97 121.29 Q 197.28 118.53 192.68 118.7" stroke-width="1.07"/>
+    <path id="branch-260" d="M 214.2 147.2 Q 207.98 141.55 203.3 134.57" stroke-width="2.47"/>
+    <path id="branch-261" d="M 203.3 134.57 Q 201.82 128.2 198.66 122.48" stroke-width="1.63"/>
+    <path id="branch-262" d="M 198.66 122.48 Q 196.52 122.76 194.57 121.8" stroke-width="0.65"/>
+    <path id="branch-263" d="M 198.66 122.48 Q 200.09 118.16 200.83 113.67" stroke-width="1.07"/>
+    <path id="branch-264" d="M 198.66 122.48 Q 194.36 120.76 191.19 117.39" stroke-width="1.07"/>
+    <path id="branch-265" d="M 203.3 134.57 Q 199.65 130.31 197.01 125.35" stroke-width="1.63"/>
+    <path id="branch-266" d="M 197.01 125.35 Q 196.7 121.1 196.6 116.84" stroke-width="1.07"/>
+    <path id="branch-267" d="M 197.01 125.35 Q 194 122.3 193.13 118.1" stroke-width="1.07"/>
+    <path id="branch-268" d="M 197.01 125.35 Q 194.24 122.19 190.29 120.73" stroke-width="1.07"/>
+    <path id="branch-269" d="M 203.3 134.57 Q 197.86 131.64 192.13 129.3" stroke-width="1.63"/>
+    <path id="branch-270" d="M 192.13 129.3 Q 188.43 126.29 185.83 122.29" stroke-width="1.07"/>
+    <path id="branch-271" d="M 192.13 129.3 Q 188 129.16 183.91 129.71" stroke-width="1.07"/>
+    <path id="branch-272" d="M 214.2 147.2 Q 206.67 142.87 198.03 141.96" stroke-width="2.47"/>
+    <path id="branch-273" d="M 198.03 141.96 Q 197.38 139.31 196.27 136.82" stroke-width="0.99"/>
+    <path id="branch-274" d="M 198.03 141.96 Q 194.14 136.44 188.35 132.94" stroke-width="1.63"/>
+    <path id="branch-275" d="M 188.35 132.94 Q 185.49 128.8 184.39 123.89" stroke-width="1.07"/>
+    <path id="branch-276" d="M 188.35 132.94 Q 185.64 129.2 181.73 126.73" stroke-width="1.07"/>
+    <path id="branch-277" d="M 188.35 132.94 Q 184.01 131.17 179.94 128.83" stroke-width="1.07"/>
+    <path id="branch-278" d="M 198.03 141.96 Q 192.12 143.91 185.96 144.74" stroke-width="1.63"/>
+    <path id="branch-279" d="M 185.96 144.74 Q 185.14 142.88 183.59 141.56" stroke-width="0.65"/>
+    <path id="branch-280" d="M 185.96 144.74 Q 182.15 142.36 178.03 140.56" stroke-width="1.07"/>
+    <path id="branch-281" d="M 185.96 144.74 Q 181.85 145.22 177.79 146.02" stroke-width="1.07"/>
+    <path id="branch-282" d="M 185.96 144.74 Q 183.59 148.76 180.05 151.79" stroke-width="1.07"/>
+    <path id="branch-283" d="M 234.95 194.99 Q 222.15 188.01 209.79 180.29" stroke-width="5.66"/>
+    <path id="branch-284" d="M 209.79 180.29 Q 209.79 175.62 210.04 170.96" stroke-width="2.27"/>
+    <path id="branch-285" d="M 210.04 170.96 Q 211.32 170.2 212.59 169.41" stroke-width="0.91"/>
+    <path id="branch-286" d="M 209.79 180.29 Q 204.97 171.71 198.95 163.92" stroke-width="3.74"/>
+    <path id="branch-287" d="M 198.95 163.92 Q 198.85 156.89 199.59 149.89" stroke-width="2.47"/>
+    <path id="branch-288" d="M 199.59 149.89 Q 201.69 149.03 203.94 148.78" stroke-width="0.99"/>
+    <path id="branch-289" d="M 199.59 149.89 Q 200.1 144.92 203.43 141.2" stroke-width="1.63"/>
+    <path id="branch-290" d="M 203.43 141.2 Q 205.55 138.67 208.12 136.61" stroke-width="1.07"/>
+    <path id="branch-291" d="M 203.43 141.2 Q 204.32 137.98 204.05 134.65" stroke-width="1.07"/>
+    <path id="branch-292" d="M 199.59 149.89 Q 200.24 145.22 199.83 140.52" stroke-width="1.63"/>
+    <path id="branch-293" d="M 199.83 140.52 Q 201.18 137.38 202.87 134.4" stroke-width="1.07"/>
+    <path id="branch-294" d="M 199.83 140.52 Q 200.09 137.09 200.36 133.67" stroke-width="1.07"/>
+    <path id="branch-295" d="M 199.83 140.52 Q 197.41 138.36 196.17 135.37" stroke-width="1.07"/>
+    <path id="branch-296" d="M 199.59 149.89 Q 197.95 145.42 196.6 140.85" stroke-width="1.63"/>
+    <path id="branch-297" d="M 196.6 140.85 Q 197.95 137.28 197.24 133.53" stroke-width="1.07"/>
+    <path id="branch-298" d="M 196.6 140.85 Q 195 137.67 192.09 135.63" stroke-width="1.07"/>
+    <path id="branch-299" d="M 198.95 163.92 Q 193.49 158.2 185.72 156.76" stroke-width="2.47"/>
+    <path id="branch-300" d="M 185.72 156.76 Q 182.69 152.71 180.72 148.06" stroke-width="1.63"/>
+    <path id="branch-301" d="M 180.72 148.06 Q 180.76 144.33 181.4 140.65" stroke-width="1.07"/>
+    <path id="branch-302" d="M 180.72 148.06 Q 179.8 144.22 177.23 141.23" stroke-width="1.07"/>
+    <path id="branch-303" d="M 180.72 148.06 Q 178.29 145.73 175.27 144.26" stroke-width="1.07"/>
+    <path id="branch-304" d="M 185.72 156.76 Q 181.42 153.2 176.17 151.3" stroke-width="1.63"/>
+    <path id="branch-305" d="M 176.17 151.3 Q 173.45 147.9 172.71 143.62" stroke-width="1.07"/>
+    <path id="branch-306" d="M 176.17 151.3 Q 172.46 150.93 168.73 150.94" stroke-width="1.07"/>
+    <path id="branch-307" d="M 185.72 156.76 Q 179.97 155.46 174.32 157.13" stroke-width="1.63"/>
+    <path id="branch-308" d="M 174.32 157.13 Q 174.16 155.22 172.89 153.77" stroke-width="0.65"/>
+    <path id="branch-309" d="M 174.32 157.13 Q 170.88 154.17 166.42 153.33" stroke-width="1.07"/>
+    <path id="branch-310" d="M 174.32 157.13 Q 170.12 158.18 167.23 161.42" stroke-width="1.07"/>
+    <path id="branch-311" d="M 209.79 180.29 Q 199.38 180.53 188.98 180.77" stroke-width="3.74"/>
+    <path id="branch-312" d="M 188.98 180.77 Q 181.08 180.72 174.08 177.06" stroke-width="2.47"/>
+    <path id="branch-313" d="M 174.08 177.06 Q 172.38 178.84 170.46 180.37" stroke-width="0.99"/>
+    <path id="branch-314" d="M 174.08 177.06 Q 170.7 172.34 165.53 169.67" stroke-width="1.63"/>
+    <path id="branch-315" d="M 165.53 169.67 Q 166.01 167.93 166.5 166.19" stroke-width="0.65"/>
+    <path id="branch-316" d="M 165.53 169.67 Q 163.25 165.84 163.61 161.39" stroke-width="1.07"/>
+    <path id="branch-317" d="M 165.53 169.67 Q 162.58 166.64 159.09 164.25" stroke-width="1.07"/>
+    <path id="branch-318" d="M 165.53 169.67 Q 161.41 169.08 157.73 167.12" stroke-width="1.07"/>
+    <path id="branch-319" d="M 174.08 177.06 Q 169.01 175.8 163.78 175.61" stroke-width="1.63"/>
+    <path id="branch-320" d="M 163.78 175.61 Q 160.07 174.82 157.69 171.87" stroke-width="1.07"/>
+    <path id="branch-321" d="M 163.78 175.61 Q 160.17 176.51 157.08 178.6" stroke-width="1.07"/>
+    <path id="branch-322" d="M 174.08 177.06 Q 168.39 178.05 162.63 177.59" stroke-width="1.63"/>
+    <path id="branch-323" d="M 162.63 177.59 Q 161.8 179.24 160.62 180.65" stroke-width="0.65"/>
+    <path id="branch-324" d="M 162.63 177.59 Q 158.5 176.2 154.61 174.24" stroke-width="1.07"/>
+    <path id="branch-325" d="M 162.63 177.59 Q 158.91 178.6 155.53 180.44" stroke-width="1.07"/>
+    <path id="branch-326" d="M 188.98 180.77 Q 182.33 183.51 175.28 184.92" stroke-width="2.47"/>
+    <path id="branch-327" d="M 175.28 184.92 Q 174.07 187.01 174.38 189.41" stroke-width="0.99"/>
+    <path id="branch-328" d="M 175.28 184.92 Q 170.23 184.11 165.45 182.29" stroke-width="1.63"/>
+    <path id="branch-329" d="M 165.45 182.29 Q 165.27 180.67 164.96 179.07" stroke-width="0.65"/>
+    <path id="branch-330" d="M 165.45 182.29 Q 162.73 179.84 160.84 176.71" stroke-width="1.07"/>
+    <path id="branch-331" d="M 165.45 182.29 Q 161.58 182.02 157.82 181.04" stroke-width="1.07"/>
+    <path id="branch-332" d="M 165.45 182.29 Q 161.97 183.4 158.36 183.93" stroke-width="1.07"/>
+    <path id="branch-333" d="M 175.28 184.92 Q 171.4 188.57 167.41 192.1" stroke-width="1.63"/>
+    <path id="branch-334" d="M 167.41 192.1 Q 165.7 191.74 164.3 190.69" stroke-width="0.65"/>
+    <path id="branch-335" d="M 167.41 192.1 Q 163.95 193.39 160.48 194.64" stroke-width="1.07"/>
+    <path id="branch-336" d="M 167.41 192.1 Q 166.94 196.14 165.75 200.01" stroke-width="1.07"/>
+  </g>
+  <g id="canopy-leaves">
+    <path id="leaf-1" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(286.78 174) rotate(342.32) scale(1.26)" fill="#67a73a"/>
+    <path id="leaf-2" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(325.27 142.22) rotate(336.46) scale(1.39)" fill="#88c95a"/>
+    <path id="leaf-3" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(211.63 162.65) rotate(194.4) scale(1.36)" fill="#4f8a2e"/>
+    <path id="leaf-4" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(295.05 75.13) rotate(211.08) scale(1.17)" fill="#7cc24a"/>
+    <path id="leaf-5" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(316.14 56.45) rotate(85.82) scale(1.15)" fill="#6fae3f"/>
+    <path id="leaf-6" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(216.86 75.02) rotate(353.78) scale(1.19)" fill="#67a73a"/>
+    <path id="leaf-7" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(165.9 89.32) rotate(334.91) scale(1.09)" fill="#5d9a36"/>
+    <path id="leaf-8" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(301.99 200.69) rotate(42.36) scale(0.97)" fill="#4f8a2e"/>
+    <path id="leaf-9" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(304.76 270.05) rotate(312.16) scale(1.21)" fill="#6fae3f"/>
+    <path id="leaf-10" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(184.51 220.46) rotate(111.43) scale(0.87)" fill="#5d9a36"/>
+    <path id="leaf-11" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(226.07 104.31) rotate(309.08) scale(1.18)" fill="#7cc24a"/>
+    <path id="leaf-12" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(123.93 196.53) rotate(85.48) scale(1.09)" fill="#67a73a"/>
+    <path id="leaf-13" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(306.67 181.75) rotate(41.74) scale(1.16)" fill="#6fae3f"/>
+    <path id="leaf-14" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(242.77 278.27) rotate(346.72) scale(1.41)" fill="#88c95a"/>
+    <path id="leaf-15" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(192.63 189.47) rotate(138.59) scale(0.94)" fill="#67a73a"/>
+    <path id="leaf-16" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(325.08 161.06) rotate(190.61) scale(1.49)" fill="#5d9a36"/>
+    <path id="leaf-17" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(145.64 108.46) rotate(254.98) scale(1.16)" fill="#6fae3f"/>
+    <path id="leaf-18" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(381.46 197.95) rotate(316.87) scale(1.36)" fill="#4f8a2e"/>
+    <path id="leaf-19" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(248.71 221) rotate(95.29) scale(1.15)" fill="#6fae3f"/>
+    <path id="leaf-20" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(320.68 198.42) rotate(170.06) scale(1.46)" fill="#7cc24a"/>
+    <path id="leaf-21" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(268.91 70.19) rotate(349.09) scale(1.36)" fill="#6fae3f"/>
+    <path id="leaf-22" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(297.49 112.1) rotate(183.98) scale(1.24)" fill="#7cc24a"/>
+    <path id="leaf-23" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(146.93 132.07) rotate(332.77) scale(1.46)" fill="#6fae3f"/>
+    <path id="leaf-24" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(300.84 67.69) rotate(24.14) scale(1.41)" fill="#6fae3f"/>
+    <path id="leaf-25" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(267.12 120.41) rotate(259.25) scale(1.46)" fill="#5d9a36"/>
+    <path id="leaf-26" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(316.26 158.27) rotate(29.34) scale(0.95)" fill="#6fae3f"/>
+    <path id="leaf-27" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(150.29 177.99) rotate(283.05) scale(0.94)" fill="#5d9a36"/>
+    <path id="leaf-28" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(258.6 229.84) rotate(95.36) scale(0.9)" fill="#6fae3f"/>
+    <path id="leaf-29" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(344.97 141.33) rotate(43.85) scale(1.31)" fill="#5d9a36"/>
+    <path id="leaf-30" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(277.87 162.05) rotate(331.4) scale(1.11)" fill="#6fae3f"/>
+    <path id="leaf-31" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(299.12 109.96) rotate(29.46) scale(0.98)" fill="#6fae3f"/>
+    <path id="leaf-32" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(328.71 79.8) rotate(212.59) scale(0.94)" fill="#5d9a36"/>
+    <path id="leaf-33" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(380.49 225.58) rotate(311.04) scale(0.89)" fill="#88c95a"/>
+    <path id="leaf-34" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(334.26 99.48) rotate(40.14) scale(1.16)" fill="#7cc24a"/>
+    <path id="leaf-35" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(244.4 259.59) rotate(311.36) scale(1.02)" fill="#4f8a2e"/>
+    <path id="leaf-36" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(341.23 224.32) rotate(196.15) scale(1.31)" fill="#4f8a2e"/>
+    <path id="leaf-37" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(320.64 204.03) rotate(5.94) scale(1.24)" fill="#67a73a"/>
+    <path id="leaf-38" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(342.69 263.59) rotate(232.26) scale(0.97)" fill="#88c95a"/>
+    <path id="leaf-39" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(179.38 221.55) rotate(68.29) scale(1.04)" fill="#67a73a"/>
+    <path id="leaf-40" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(317.12 113.22) rotate(68.58) scale(0.92)" fill="#4f8a2e"/>
+    <path id="leaf-41" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(311.16 211.02) rotate(192.93) scale(1.41)" fill="#4f8a2e"/>
+    <path id="leaf-42" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(172.26 257.21) rotate(100.5) scale(1.32)" fill="#67a73a"/>
+    <path id="leaf-43" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(319.18 142.17) rotate(212.2) scale(0.88)" fill="#7cc24a"/>
+    <path id="leaf-44" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(289.73 107.28) rotate(328.65) scale(1.03)" fill="#67a73a"/>
+    <path id="leaf-45" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(251.25 84.28) rotate(205.53) scale(1.42)" fill="#4f8a2e"/>
+    <path id="leaf-46" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(265.68 260.68) rotate(197.88) scale(1.4)" fill="#4f8a2e"/>
+    <path id="leaf-47" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(172.87 124.04) rotate(89.79) scale(1.1)" fill="#6fae3f"/>
+    <path id="leaf-48" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(218.36 196.4) rotate(209.48) scale(1.46)" fill="#88c95a"/>
+    <path id="leaf-49" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(367.41 212.01) rotate(38.03) scale(1.34)" fill="#4f8a2e"/>
+    <path id="leaf-50" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(266.62 122.1) rotate(164.87) scale(1.35)" fill="#88c95a"/>
+    <path id="leaf-51" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(245.58 241.84) rotate(337.12) scale(1.18)" fill="#67a73a"/>
+    <path id="leaf-52" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(346.09 230.95) rotate(32.19) scale(0.9)" fill="#5d9a36"/>
+    <path id="leaf-53" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(152.85 118.8) rotate(216.18) scale(0.94)" fill="#67a73a"/>
+    <path id="leaf-54" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(321.15 208.73) rotate(315.95) scale(1.44)" fill="#6fae3f"/>
+    <path id="leaf-55" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(231.47 137.45) rotate(196.94) scale(1.44)" fill="#88c95a"/>
+    <path id="leaf-56" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(169.45 223.16) rotate(61.04) scale(1.26)" fill="#7cc24a"/>
+    <path id="leaf-57" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(257.94 217.85) rotate(44.91) scale(1.14)" fill="#4f8a2e"/>
+    <path id="leaf-58" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(208.59 82.92) rotate(338.08) scale(1.4)" fill="#6fae3f"/>
+    <path id="leaf-59" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(253.11 157.59) rotate(318.34) scale(1.48)" fill="#67a73a"/>
+    <path id="leaf-60" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(130.07 165.34) rotate(252.29) scale(1.49)" fill="#4f8a2e"/>
+    <path id="leaf-61" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(259.13 262.79) rotate(222.47) scale(0.86)" fill="#7cc24a"/>
+    <path id="leaf-62" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(328.87 231.46) rotate(272.79) scale(1.26)" fill="#4f8a2e"/>
+    <path id="leaf-63" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(214.28 200) rotate(244.02) scale(1.14)" fill="#6fae3f"/>
+    <path id="leaf-64" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(245.29 100.32) rotate(104.21) scale(1.05)" fill="#88c95a"/>
+    <path id="leaf-65" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(232.21 187.05) rotate(214.47) scale(1.27)" fill="#88c95a"/>
+    <path id="leaf-66" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(337.37 237.24) rotate(175.72) scale(1.01)" fill="#7cc24a"/>
+    <path id="leaf-67" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(332.06 80.39) rotate(357.05) scale(1.46)" fill="#4f8a2e"/>
+    <path id="leaf-68" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(283.19 209.32) rotate(163.35) scale(0.93)" fill="#7cc24a"/>
+    <path id="leaf-69" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(345.55 193.69) rotate(71.27) scale(1.48)" fill="#4f8a2e"/>
+    <path id="leaf-70" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(218.09 191.27) rotate(5.34) scale(1.35)" fill="#88c95a"/>
+    <path id="leaf-71" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(208.24 226.6) rotate(217) scale(1.24)" fill="#4f8a2e"/>
+    <path id="leaf-72" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(224.28 42.13) rotate(306.3) scale(1.37)" fill="#7cc24a"/>
+    <path id="leaf-73" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(171.45 142.97) rotate(119.22) scale(1.31)" fill="#4f8a2e"/>
+    <path id="leaf-74" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(309.56 91.22) rotate(321.77) scale(0.96)" fill="#4f8a2e"/>
+    <path id="leaf-75" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(189.63 167.67) rotate(151.74) scale(1.32)" fill="#67a73a"/>
+    <path id="leaf-76" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(315.28 156.01) rotate(232.04) scale(1.22)" fill="#6fae3f"/>
+    <path id="leaf-77" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(341.9 100.12) rotate(28.17) scale(1.06)" fill="#88c95a"/>
+    <path id="leaf-78" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(361.54 210.33) rotate(97.89) scale(1.29)" fill="#5d9a36"/>
+    <path id="leaf-79" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(275.43 109.81) rotate(208.9) scale(1.42)" fill="#6fae3f"/>
+    <path id="leaf-80" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(333.7 181.75) rotate(189.27) scale(0.87)" fill="#7cc24a"/>
+    <path id="leaf-81" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(346.29 79.67) rotate(113.91) scale(1.45)" fill="#67a73a"/>
+    <path id="leaf-82" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(313.83 120.06) rotate(349.58) scale(0.85)" fill="#6fae3f"/>
+    <path id="leaf-83" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(162.87 117.27) rotate(3.33) scale(1.39)" fill="#6fae3f"/>
+    <path id="leaf-84" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(266.35 195.98) rotate(103.41) scale(1.11)" fill="#88c95a"/>
+    <path id="leaf-85" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(219.67 53.01) rotate(280.41) scale(1.16)" fill="#67a73a"/>
+    <path id="leaf-86" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(285.3 64.83) rotate(162.21) scale(1.18)" fill="#88c95a"/>
+    <path id="leaf-87" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(282.62 105.93) rotate(330.88) scale(0.93)" fill="#5d9a36"/>
+    <path id="leaf-88" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(171.28 194.27) rotate(79.43) scale(1.09)" fill="#4f8a2e"/>
+    <path id="leaf-89" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(314.36 92.01) rotate(195.75) scale(1.15)" fill="#5d9a36"/>
+    <path id="leaf-90" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(276.17 83.7) rotate(35.01) scale(1.28)" fill="#4f8a2e"/>
+    <path id="leaf-91" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(253.79 248.2) rotate(292.67) scale(1.49)" fill="#7cc24a"/>
+    <path id="leaf-92" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(333.16 77.25) rotate(82.6) scale(1.45)" fill="#67a73a"/>
+    <path id="leaf-93" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(318.71 150.87) rotate(149.68) scale(1.45)" fill="#5d9a36"/>
+    <path id="leaf-94" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(236.94 241.55) rotate(268.26) scale(1.01)" fill="#88c95a"/>
+    <path id="leaf-95" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(220.45 188.84) rotate(243.03) scale(0.96)" fill="#7cc24a"/>
+    <path id="leaf-96" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(266.01 262.86) rotate(227.54) scale(0.94)" fill="#88c95a"/>
+    <path id="leaf-97" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(209.91 237.73) rotate(126.42) scale(0.9)" fill="#88c95a"/>
+    <path id="leaf-98" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(269.14 200.04) rotate(241.58) scale(1.25)" fill="#7cc24a"/>
+    <path id="leaf-99" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(122.02 206.99) rotate(76.9) scale(1.42)" fill="#7cc24a"/>
+    <path id="leaf-100" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(336.64 201.06) rotate(47.57) scale(0.97)" fill="#4f8a2e"/>
+    <path id="leaf-101" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(153.4 157.9) rotate(246.76) scale(0.93)" fill="#6fae3f"/>
+    <path id="leaf-102" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(302.89 126.15) rotate(235.23) scale(0.93)" fill="#4f8a2e"/>
+    <path id="leaf-103" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(292.87 111.17) rotate(323.21) scale(1.11)" fill="#67a73a"/>
+    <path id="leaf-104" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(275.81 258.59) rotate(296.56) scale(1.13)" fill="#88c95a"/>
+    <path id="leaf-105" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(268.44 122.03) rotate(27.23) scale(1.18)" fill="#5d9a36"/>
+    <path id="leaf-106" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(258.6 91.37) rotate(352.24) scale(1.42)" fill="#88c95a"/>
+    <path id="leaf-107" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(216.62 57.57) rotate(137.56) scale(0.9)" fill="#67a73a"/>
+    <path id="leaf-108" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(201.42 226.58) rotate(356.14) scale(1.02)" fill="#88c95a"/>
+    <path id="leaf-109" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(302.17 182.69) rotate(10.5) scale(0.86)" fill="#7cc24a"/>
+    <path id="leaf-110" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(316.57 151.81) rotate(322.92) scale(0.93)" fill="#5d9a36"/>
+    <path id="leaf-111" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(279.39 254.53) rotate(39.54) scale(1.32)" fill="#88c95a"/>
+    <path id="leaf-112" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(365.73 131.43) rotate(292.74) scale(1.19)" fill="#7cc24a"/>
+    <path id="leaf-113" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(284.22 190.93) rotate(342.52) scale(1.08)" fill="#5d9a36"/>
+    <path id="leaf-114" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(314.41 157.57) rotate(121.22) scale(1.25)" fill="#4f8a2e"/>
+    <path id="leaf-115" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(320.48 203.99) rotate(193.17) scale(1.12)" fill="#7cc24a"/>
+    <path id="leaf-116" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(394.88 129.11) rotate(117.46) scale(1.32)" fill="#88c95a"/>
+    <path id="leaf-117" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(300.33 231.51) rotate(44.37) scale(0.94)" fill="#88c95a"/>
+    <path id="leaf-118" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(347.26 243.05) rotate(85.92) scale(0.99)" fill="#88c95a"/>
+    <path id="leaf-119" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(257.27 229.59) rotate(359.55) scale(1.17)" fill="#88c95a"/>
+    <path id="leaf-120" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(166.84 165.3) rotate(14.98) scale(1.32)" fill="#5d9a36"/>
+    <path id="leaf-121" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(356.04 136.81) rotate(39.38) scale(1.06)" fill="#4f8a2e"/>
+    <path id="leaf-122" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(364.43 222.14) rotate(275.82) scale(1.2)" fill="#67a73a"/>
+    <path id="leaf-123" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(357.34 125.95) rotate(354.22) scale(1.46)" fill="#7cc24a"/>
+    <path id="leaf-124" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(151.64 119.94) rotate(108.9) scale(1.25)" fill="#4f8a2e"/>
+    <path id="leaf-125" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(159.39 163.94) rotate(70.02) scale(1.1)" fill="#5d9a36"/>
+    <path id="leaf-126" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(267.05 66.38) rotate(341.56) scale(0.93)" fill="#7cc24a"/>
+    <path id="leaf-127" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(226.61 94.12) rotate(67.76) scale(1.49)" fill="#67a73a"/>
+    <path id="leaf-128" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(158.15 191.24) rotate(262.51) scale(1.42)" fill="#5d9a36"/>
+    <path id="leaf-129" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(343.72 118.48) rotate(22.81) scale(1.32)" fill="#7cc24a"/>
+    <path id="leaf-130" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(174.7 165.65) rotate(40.29) scale(1.33)" fill="#4f8a2e"/>
+    <path id="leaf-131" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(152.24 136.53) rotate(71.83) scale(1.37)" fill="#67a73a"/>
+    <path id="leaf-132" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(228.03 103.49) rotate(185.38) scale(1.26)" fill="#7cc24a"/>
+    <path id="leaf-133" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(171.69 96.78) rotate(153.44) scale(1.44)" fill="#67a73a"/>
+    <path id="leaf-134" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(145.25 143.91) rotate(260.41) scale(1.1)" fill="#4f8a2e"/>
+    <path id="leaf-135" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(297.22 169.38) rotate(304.48) scale(1.17)" fill="#67a73a"/>
+    <path id="leaf-136" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(257.7 123.03) rotate(105.71) scale(1.08)" fill="#5d9a36"/>
+    <path id="leaf-137" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(292.17 140.91) rotate(135.97) scale(1.22)" fill="#88c95a"/>
+    <path id="leaf-138" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(303.11 267.19) rotate(279.11) scale(1.49)" fill="#88c95a"/>
+    <path id="leaf-139" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(321.56 207.75) rotate(174.8) scale(1.29)" fill="#7cc24a"/>
+    <path id="leaf-140" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(339.87 185.14) rotate(213.89) scale(1.2)" fill="#7cc24a"/>
+    <path id="leaf-141" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(171.43 117.88) rotate(286.76) scale(1.46)" fill="#4f8a2e"/>
+    <path id="leaf-142" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(265.12 205.63) rotate(224.84) scale(1.11)" fill="#67a73a"/>
+    <path id="leaf-143" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(268.69 262.52) rotate(59.62) scale(1.27)" fill="#6fae3f"/>
+    <path id="leaf-144" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(265.15 168.92) rotate(256.74) scale(1.41)" fill="#5d9a36"/>
+    <path id="leaf-145" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(316.51 87.65) rotate(273.77) scale(1.24)" fill="#4f8a2e"/>
+    <path id="leaf-146" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(329.7 233.41) rotate(62.58) scale(1.33)" fill="#7cc24a"/>
+    <path id="leaf-147" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(333.55 220.96) rotate(83.68) scale(0.95)" fill="#67a73a"/>
+    <path id="leaf-148" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(306.61 246.74) rotate(99.72) scale(1.12)" fill="#7cc24a"/>
+    <path id="leaf-149" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(171.04 141.93) rotate(113.01) scale(0.98)" fill="#67a73a"/>
+    <path id="leaf-150" d="M 6.17 8.49 Q -7.82 -5.68 3.99 1.3 Q 10.58 0 10.94 -3.55 Q 8.56 -6.22 2.47 -3.4 Q 3.84 -11.81 0 -13.5 Q -3.84 -11.81 -2.47 -3.4 Q -8.56 -6.22 -10.94 -3.55 Q -10.58 0 -3.99 1.3 Q -7.82 5.68 -6.17 8.49 Q -2.99 9.19 0 4.2 Q 2.99 9.19 6.17 8.49 Z M -0.7 4.2 L 0 9.7 L 0.7 4.2 Z" transform="translate(324.05 243.65) rotate(33.81) scale(1.13)" fill="#5d9a36"/>
+  </g>
+  <g id="ground-leaves" transform="translate(0 0)">
+    <!-- fallen leaves will gather here -->
+  </g>
+</svg>

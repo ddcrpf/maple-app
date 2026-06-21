@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <!-- Database files from Context.getDatabasePath() -->
+    <domain-config evolutionVersion="1">
+        <domain name="database">
+            <database name="finguard_db" backup="true" agent="true" />
+        </domain>
+    </domain-config>
+</data-extraction-rules>

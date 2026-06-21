@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FinGuard</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_title">FinGuard</string>
+    <string name="onboarding_subtitle">Apne budget ko samjhein, apne spending ko control karein</string>
+    <string name="onboarding_name_label">Aapka naam</string>
+    <string name="onboarding_name_hint">Aapka naam enter karein</string>
+    <string name="onboarding_salary_label">Mahine ki salary</string>
+    <string name="onboarding_salary_hint">₹65000</string>
+    <string name="onboarding_salary_day_label">Salary aa jati hai (month ke din)")>1–31</string>
+    <string name="onboarding_already_spent_label">Iss month mein pehle se kharch (optional)</string>
+    <string name="onboarding_already_spent_hint">₹0</string>
+    <string name="onboarding_google_signin_btn">Google se sign in karein</string>
+    <string name="onboarding_skip_for_now">Baad mein karte hain</string>
+
+    <!-- Dashboard Screen -->
+    <string name="dashboard_greeting_prefix">Namaste</string>
+    <string name="dashboard_remaining">remaining</string>
+    <string name="dashboard_spent_of">kharch kiya</string>
+    <string name="dashboard_days_left">din baaki</string>
+    <string name="dashboard_todays_budget">Aaj ka budget:</string>
+    <string name="dashboard_quick_spend">+ Kharch log karein</string>
+    <string name="dashboard_categories">Categories</string>
+    <string name="dashboard_recent_spends">Haal hi ke kharch</string>
+    <string name="dashboard_see_all">Sab dekhen</string>
+    <string name="dashboard_delivery_alert">Delivery orders: %d / 4 iss month</string>
+
+    <!-- Guard Screen -->
+    <string name="guard_prompt">Boliye, kya chahiye?</string>
+    <string name="guard_type_instead">Type instead</string>
+    <string name="guard_what_you_want">Kya chahiye?</string>
+    <string name="guard_why_you_want">Kyun chahiye?</string>
+    <string name="guard_check_button">Check karo</string>
+    <string name="guard_listening">Sun raha hoon...</string>
+    <string name="guard_done">Done</string>
+    <string name="guard_understanding">Samajh raha hoon...</string>
+    <string name="guard_analyzing_voice">Aawaz analyze kar raha hoon...</string>
+    <string name="guard_thinking">Soch raha hoon...</string>
+    <string name="guard_verdict_approve">APPROVE</string>
+    <string name="guard_verdict_deny">DENY</string>
+    <string name="guard_verdict_defer">DEFER</string>
+    <string name="guard_emotion_calm">Calm</string>
+    <string name="guard_emotion_eager">Eager</string>
+    <string name="guard_emotion_urgent">Urgent</string>
+    <string name="guard_emotion_desperate">Desperate</string>
+    <string name="guard_emotion_uncertain">Uncertain</string>
+    <string name="guard_alternative_prefix">Instead:</string>
+    <string name="guard_order_on_instamart">Order on Instamart</string>
+    <string name="guard_theek_hai">Theek hai</string>
+    <string name="guard_speaking_rate">Speaking rate:</string>
+    <string name="guard_pitch_variance">Pitch variance:</string>
+    <string name="guard_energy_level">Energy level:</string>
+    <string name="guard_pauses">Pauses:</string>
+
+    <!-- Calendar Screen -->
+    <string name="calendar_avg_daily_spend">Avg daily spend:</string>
+    <string name="calendar_projection">Projection:</string>
+
+    <!-- History Screen -->
+    <string name="history_tab_spends">Spends</string>
+    <string name="history_tab_verdicts">Guard Verdicts</string>
+    <string name="history_tab_orders">Orders</string>
+    <string name="history_today">Today</string>
+    <string name="history_yesterday">Yesterday</string>
+    <string name="history_delete_undo">Undo</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_budget_settings">Budget Settings</string>
+    <string name="settings_monthly_salary">Monthly Salary</string>
+    <string name="settings_salary_day">Salary Day</string>
+    <string name="settings_edit_categories">Edit Category Budgets</string>
+    <string name="settings_regenerate_budget">Regenerate This Month\'s Budget</string>
+    <string name="settings_regenerate_confirm">Kya aap sure hain? Yeh action reverse nahi ho sakta.</string>
+    <string name="settings_guard_settings">Guard Settings</string>
+    <string name="settings_max_food_orders">Max Food Delivery Orders</string>
+    <string name="settings_cooling_period">Cooling Period After DENY</string>
+    <string name="settings_voice_sensitivity">Voice Sensitivity</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_daily_reminder">Daily Morning Reminder</string>
+    <string name="settings_weekly_digest">Weekly Digest</string>
+    <string name="settings_order_updates">Order Updates</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_display_name">Display Name</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_delete_account">Delete Account</string>
+    <string name="settings_delete_confirm">Account delete ho jayega. Sab data loss ho jayega.</string>
+
+    <!-- Category Names -->
+    <string name="category_rent">Rent</string>
+    <string name="category_electricity">Electricity</string>
+    <string name="category_phone">Phone &amp; Internet</string>
+    <string name="category_subscriptions">Subscriptions</string>
+    <string name="category_groceries">Groceries</string>
+    <string name="category_food_delivery">Food Delivery</string>
+    <string name="category_health">Health</string>
+    <string name="category_transport">Transport</string>
+    <string name="category_personal">Personal</string>
+    <string name="category_emergency">Emergency</string>
+    <string name="category_savings">Savings</string>
+
+    <!-- Common Buttons & Messages -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_delete">Delete</string>
+    <string name="error_network_error">Network error. Please try again.</string>
+    <string name="error_auth_error">Authentication failed. Please sign in again.</string>
+    <string name="success_saved">Saved successfully</string>
+</resources>

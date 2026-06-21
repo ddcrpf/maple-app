@@ -1,0 +1,43 @@
+*.iml
+.gradle
+/local.properties
+local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+
+# Firebase — contains project ID and API keys
+google-services.json
+GoogleService-Info.plist
+
+# Signing keystores and key configs
+*.keystore
+*.jks
+keystore.properties
+
+# Generated APKs and bundles
+*.apk
+*.aab
+
+# Environment / secrets
+*.env
+.env.*
+secrets.properties
+
+# Claude Code local session data and tool permissions
+.claude/
+
+# Kotlin compiler session cache
+.kotlin/
+
+# macOS metadata (belt + suspenders)
+**/.DS_Store
