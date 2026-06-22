@@ -76,7 +76,7 @@ class AnalyticsViewModel @Inject constructor(
 
                 val totalBudget = budgetDoc.getDouble("totalBudget") ?: 0.0
 
-                data class RawTxn(val amount: Double, val category: String, val merchant: String, val day: Int)
+                data class RawTxn(val amount: Double, val category: String, val merchant: String, val day: Int, val type: String)
 
                 val transactions = txnDocs.documents.mapNotNull { doc ->
                     val ts = doc.getTimestamp("timestamp")?.toDate()?.time ?: return@mapNotNull null
@@ -84,17 +84,20 @@ class AnalyticsViewModel @Inject constructor(
                     val category = doc.getString("category") ?: "other"
                     val merchant = doc.getString("merchant") ?: "Unknown"
                     val day = Instant.ofEpochMilli(ts).atZone(zone).dayOfMonth
-                    RawTxn(amount, category, merchant, day)
+                    val type = doc.getString("type") ?: "debit"
+                    RawTxn(amount, category, merchant, day, type)
                 }
 
-                val totalSpent = transactions.sumOf { it.amount }
+                val debits = transactions.filter { it.type == "debit" }
 
-                val categoryBreakdown = transactions
+                val totalSpent = debits.sumOf { it.amount }
+
+                val categoryBreakdown = debits
                     .groupBy { it.category }
                     .map { (cat, items) -> CategorySpend(cat, items.sumOf { it.amount }, items.size) }
                     .sortedByDescending { it.amount }
 
-                val topMerchants = transactions
+                val topMerchants = debits
                     .groupBy { it.merchant.lowercase().trim() }
                     .map { (_, items) ->
                         MerchantSpend(items.first().merchant, items.sumOf { it.amount }, items.size)
@@ -102,7 +105,7 @@ class AnalyticsViewModel @Inject constructor(
                     .sortedByDescending { it.amount }
                     .take(5)
 
-                val dailySpend = transactions
+                val dailySpend = debits
                     .groupBy { it.day }
                     .mapValues { (_, items) -> items.sumOf { it.amount } }
 
@@ -113,7 +116,7 @@ class AnalyticsViewModel @Inject constructor(
                     categoryBreakdown = categoryBreakdown,
                     topMerchants = topMerchants,
                     dailySpend = dailySpend,
-                    txnCount = transactions.size
+                    txnCount = debits.size
                 )
             } catch (e: Exception) {
                 _state.value = _state.value.copy(isLoading = false)
