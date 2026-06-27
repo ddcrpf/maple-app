@@ -159,7 +159,11 @@ export async function runReflectionForUser(
 
   let parsed: unknown;
   try {
-    parsed = JSON.parse(response.text);
+    const cleaned = response.text
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```\s*$/, "")
+      .trim();
+    parsed = JSON.parse(cleaned);
   } catch {
     console.error(`uid=${uid}: LLM returned non-JSON output. Batch rejected.`, response.text.slice(0, 200));
     return { factsUpdated: 0, factsRetired: 0 };

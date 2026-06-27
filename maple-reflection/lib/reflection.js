@@ -155,7 +155,11 @@ async function runReflectionForUser(db, llmClient, uid) {
     const response = await llmClient.complete([{ role: "user", content: prompt }], 4096);
     let parsed;
     try {
-        parsed = JSON.parse(response.text);
+        const cleaned = response.text
+            .replace(/^```(?:json)?\s*/i, "")
+            .replace(/\s*```\s*$/, "")
+            .trim();
+        parsed = JSON.parse(cleaned);
     }
     catch {
         console.error(`uid=${uid}: LLM returned non-JSON output. Batch rejected.`, response.text.slice(0, 200));

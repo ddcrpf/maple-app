@@ -17,7 +17,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import com.finguard.BuildConfig
 import androidx.compose.foundation.shape.CircleShape
@@ -37,13 +39,18 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.google.firebase.auth.FirebaseAuth
+import androidx.compose.material3.Icon
+import com.finguard.R
 import com.finguard.ui.maple.components.MapleButton
 import com.finguard.ui.maple.components.MapleCard
 import com.finguard.ui.maple.theme.MapleTheme
@@ -235,17 +242,12 @@ fun YouScreen(
 
             SectionHeader("CONNECTIONS")
             MapleCard {
-                Text(
-                    "Connect data sources so Maple can see your full spending picture — " +
-                        "not just SMS. Tokens are stored server-side only; Maple never reads your full inbox.",
-                    style = MapleTheme.type.body,
-                    color = colors.onCanvasMuted
-                )
-                Spacer(Modifier.height(space.md))
                 ConnectRow(
-                    label = "Gmail (receipts)",
-                    description = "Swiggy, Zomato, Amazon, Instamart order emails",
+                    iconRes = R.drawable.ic_gmail,
+                    label = "Gmail",
+                    description = "Receipt emails from Swiggy, Zomato, Amazon",
                     connected = state.gmailConnected,
+                    connectedAt = state.gmailConnectedAt,
                     onConnect = {
                         val clientId = BuildConfig.GMAIL_OAUTH_CLIENT_ID
                         val redirectUri = Uri.encode(OAUTH_REDIRECT_URI)
@@ -256,15 +258,18 @@ fun YouScreen(
                             "&scope=$scope" +
                             "&response_type=code" +
                             "&access_type=offline" +
+                            "&prompt=consent" +
                             "&state=gmail"
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                     }
                 )
                 Spacer(Modifier.height(space.sm))
                 ConnectRow(
+                    iconRes = R.drawable.ic_google_calendar,
                     label = "Google Calendar",
-                    description = "Upcoming events that explain your spending",
+                    description = "Upcoming events that explain spending",
                     connected = state.calendarConnected,
+                    connectedAt = state.calendarConnectedAt,
                     onConnect = {
                         val clientId = BuildConfig.GMAIL_OAUTH_CLIENT_ID
                         val redirectUri = Uri.encode(OAUTH_REDIRECT_URI)
@@ -275,6 +280,7 @@ fun YouScreen(
                             "&scope=$scope" +
                             "&response_type=code" +
                             "&access_type=offline" +
+                            "&prompt=consent" +
                             "&state=calendar"
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                     }
@@ -533,27 +539,73 @@ private fun ThemeToggleRow(label: String, enabled: Boolean, onToggle: () -> Unit
 
 @Composable
 private fun ConnectRow(
+    iconRes: Int,
     label: String,
     description: String,
     connected: Boolean,
+    connectedAt: String? = null,
     onConnect: () -> Unit
 ) {
     val colors = MapleTheme.colors
     val space = MapleTheme.space
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(label, style = MapleTheme.type.bodyEmphasis, color = colors.onCanvas)
-            Text(description, style = MapleTheme.type.caption, color = colors.onCanvasMuted)
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(space.sm)
+        ) {
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = label,
+                tint = Color.Unspecified,
+                modifier = Modifier.size(36.dp)
+            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(label, style = MapleTheme.type.bodyEmphasis, color = colors.onCanvas)
+                Text(
+                    if (connected) "Active — data flows into Maple" else description,
+                    style = MapleTheme.type.caption,
+                    color = if (connected) colors.sapBright else colors.onCanvasMuted,
+                    lineHeight = 16.sp
+                )
+            }
+            if (connected) {
+                Box(
+                    modifier = Modifier
+                        .background(colors.sapBright.copy(alpha = 0.12f), RoundedCornerShape(20.dp))
+                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                ) {
+                    Text(
+                        "Connected",
+                        style = MapleTheme.type.caption,
+                        color = colors.sapBright
+                    )
+                }
+            } else {
+                Box(
+                    modifier = Modifier
+                        .border(1.dp, colors.barkLine, RoundedCornerShape(20.dp))
+                        .clickable(onClick = onConnect)
+                        .padding(horizontal = 14.dp, vertical = 6.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        "Connect",
+                        style = MapleTheme.type.caption,
+                        color = colors.onCanvas
+                    )
+                }
+            }
         }
-        Spacer(Modifier.size(space.sm))
-        if (connected) {
-            Text("Connected", style = MapleTheme.type.caption, color = colors.sapBright)
-        } else {
-            MapleButton(text = "Connect", onClick = onConnect, ghost = true)
+        if (connected && connectedAt != null) {
+            Spacer(Modifier.height(2.dp))
+            Text(
+                "Connected $connectedAt · syncs during next reflection",
+                style = MapleTheme.type.caption,
+                color = colors.onCanvasMuted,
+                modifier = Modifier.padding(start = 44.dp),
+                lineHeight = 14.sp
+            )
         }
     }
 }

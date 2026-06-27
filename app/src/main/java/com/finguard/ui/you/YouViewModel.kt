@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ListenerRegistration
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -40,7 +41,9 @@ data class YouState(
     val moodReadEnabled: Boolean = true,
     val dailyBriefingEnabled: Boolean = true,
     val gmailConnected: Boolean = false,
+    val gmailConnectedAt: String? = null,
     val calendarConnected: Boolean = false,
+    val calendarConnectedAt: String? = null,
     val reflectionState: ReflectionState = ReflectionState.Idle,
     val lastReflectedAt: String? = null
 )
@@ -55,8 +58,17 @@ class YouViewModel @Inject constructor(
     private val _state = MutableStateFlow(YouState())
     val state: StateFlow<YouState> = _state.asStateFlow()
 
+    private var gmailListener: ListenerRegistration? = null
+    private var calendarListener: ListenerRegistration? = null
+
     init {
         load()
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        gmailListener?.remove()
+        calendarListener?.remove()
     }
 
     private fun load() {
@@ -86,14 +98,6 @@ class YouViewModel @Inject constructor(
             val voiceEnabled = doc.getBoolean("voiceEnabled") ?: true
             val moodReadEnabled = doc.getBoolean("moodReadEnabled") ?: true
             val dailyBriefingEnabled = doc.getBoolean("dailyBriefingEnabled") ?: true
-
-            val gmailConnected = firebaseFirestore
-                .document("users/$uid/connections/gmail").get().await()
-                .getBoolean("connected") == true
-            val calendarConnected = firebaseFirestore
-                .document("users/$uid/connections/calendar").get().await()
-                .getBoolean("connected") == true
-
             val lastReflectedAt = formatLastReflectedAt(uid)
 
             _state.value = _state.value.copy(
@@ -106,13 +110,46 @@ class YouViewModel @Inject constructor(
                 voiceEnabled = voiceEnabled,
                 moodReadEnabled = moodReadEnabled,
                 dailyBriefingEnabled = dailyBriefingEnabled,
-                gmailConnected = gmailConnected,
-                calendarConnected = calendarConnected,
                 lastReflectedAt = lastReflectedAt
             )
+
+            listenToConnectionState(uid)
         } catch (e: Exception) {
             _state.value = _state.value.copy(isLoading = false)
         }
+    }
+
+    private fun listenToConnectionState(uid: String) {
+        gmailListener?.remove()
+        calendarListener?.remove()
+
+        gmailListener = firebaseFirestore
+            .document("users/$uid/connections/gmail")
+            .addSnapshotListener { snap, _ ->
+                val connected = snap?.getBoolean("connected") == true
+                val connectedAt = snap?.getTimestamp("connectedAt")?.let {
+                    java.text.SimpleDateFormat("dd MMM, HH:mm", java.util.Locale.getDefault())
+                        .format(it.toDate())
+                }
+                _state.value = _state.value.copy(
+                    gmailConnected = connected,
+                    gmailConnectedAt = connectedAt
+                )
+            }
+
+        calendarListener = firebaseFirestore
+            .document("users/$uid/connections/calendar")
+            .addSnapshotListener { snap, _ ->
+                val connected = snap?.getBoolean("connected") == true
+                val connectedAt = snap?.getTimestamp("connectedAt")?.let {
+                    java.text.SimpleDateFormat("dd MMM, HH:mm", java.util.Locale.getDefault())
+                        .format(it.toDate())
+                }
+                _state.value = _state.value.copy(
+                    calendarConnected = connected,
+                    calendarConnectedAt = connectedAt
+                )
+            }
     }
 
     fun runReflection() {
@@ -164,26 +201,6 @@ class YouViewModel @Inject constructor(
             SimpleDateFormat("dd MMM, HH:mm", Locale.getDefault()).format(ts.toDate())
         } catch (e: Exception) {
             null
-        }
-    }
-
-    fun refreshConnectionState() {
-        val uid = firebaseAuth.currentUser?.uid ?: return
-        viewModelScope.launch {
-            try {
-                val gmailConnected = firebaseFirestore
-                    .document("users/$uid/connections/gmail").get().await()
-                    .getBoolean("connected") == true
-                val calendarConnected = firebaseFirestore
-                    .document("users/$uid/connections/calendar").get().await()
-                    .getBoolean("connected") == true
-                _state.value = _state.value.copy(
-                    gmailConnected = gmailConnected,
-                    calendarConnected = calendarConnected
-                )
-            } catch (e: Exception) {
-                // connection state unchanged
-            }
         }
     }
 

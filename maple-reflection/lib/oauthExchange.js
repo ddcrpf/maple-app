@@ -113,6 +113,12 @@ async function httpTokenFetch(authCode, redirectUri, clientId, clientSecret) {
                         reject(new Error(`Token exchange failed: ${parsed.error} — ${parsed.error_description}`));
                         return;
                     }
+                    if (!parsed.refresh_token) {
+                        reject(new Error("Google did not return a refresh_token. " +
+                            "This happens when the user already consented. " +
+                            "Ensure prompt=consent is included in the OAuth URL."));
+                        return;
+                    }
                     resolve({
                         accessToken: parsed.access_token,
                         refreshToken: parsed.refresh_token,
