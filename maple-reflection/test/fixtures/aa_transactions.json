@@ -1,0 +1,57 @@
+[
+  {
+    "id": "aa_txn_001",
+    "amount": 499.0,
+    "currency": "INR",
+    "merchant": "Swiggy",
+    "category": "food",
+    "type": "DEBIT",
+    "timestamp": 1750614600000,
+    "mode": "UPI",
+    "narration": "UPI/Swiggy Order/499"
+  },
+  {
+    "id": "aa_txn_002",
+    "amount": 1299.0,
+    "currency": "INR",
+    "merchant": "Amazon",
+    "category": null,
+    "type": "DEBIT",
+    "timestamp": 1750528200000,
+    "mode": "IMPS",
+    "narration": "IMPS/AMAZON SELLER SERVICES"
+  },
+  {
+    "id": "aa_txn_003",
+    "amount": 45000.0,
+    "currency": "INR",
+    "merchant": "Employer",
+    "category": "salary",
+    "type": "CREDIT",
+    "timestamp": 1750096200000,
+    "mode": "NEFT",
+    "narration": "NEFT/SALARY JUNE 2026"
+  },
+  {
+    "id": "aa_txn_004",
+    "amount": 850.0,
+    "currency": "INR",
+    "merchant": "Uber",
+    "category": null,
+    "type": "DEBIT",
+    "timestamp": 1750441800000,
+    "mode": "UPI",
+    "narration": "UPI/UBER INDIA SYSTEMS PVT/Cab fare"
+  },
+  {
+    "id": "aa_txn_005",
+    "amount": 499.0,
+    "currency": "INR",
+    "merchant": "Swiggy",
+    "category": "food",
+    "type": "DEBIT",
+    "timestamp": 1750617000000,
+    "mode": "UPI",
+    "narration": "UPI/Swiggy Order/499 (duplicate of aa_txn_001 — within window)"
+  }
+]

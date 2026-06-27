@@ -1,0 +1,69 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:AnalyticsScreen.kt$private fun categoryEmoji(category: String): String</ID>
+    <ID>CyclomaticComplexMethod:DashboardScreen.kt$@Composable private fun CalendarHeatmap(verdictsByDay: Map&lt;Int, String&gt;, spendByDay: Map&lt;Int, Double&gt; = emptyMap(), dailyBudget: Double = 0.0)</ID>
+    <ID>CyclomaticComplexMethod:GoalsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun CreateGoalSheet( onDismiss: () -&gt; Unit, onCreate: (name: String, emoji: String, amount: Double, date: LocalDate?) -&gt; Unit, error: String? = null )</ID>
+    <ID>CyclomaticComplexMethod:GuardViewModel.kt$GuardViewModel$private suspend fun buildSpendingContext(): JSONObject?</ID>
+    <ID>CyclomaticComplexMethod:HistoryScreen.kt$private fun categoryEmoji(category: String): String</ID>
+    <ID>CyclomaticComplexMethod:MapleVoiceScreen.kt$@Composable fun MapleVoiceScreen( navController: NavController, viewModel: MapleVoiceViewModel = hiltViewModel() )</ID>
+    <ID>CyclomaticComplexMethod:MapleVoiceViewModel.kt$MapleVoiceViewModel$private suspend fun buildSpendingContext(): JSONObject?</ID>
+    <ID>CyclomaticComplexMethod:PersonaInsightGenerator.kt$PersonaInsightGenerator$suspend fun generate(transactions: List&lt;Transaction&gt;, uid: String)</ID>
+    <ID>CyclomaticComplexMethod:SmsParser.kt$SmsParser$fun parse(messageBody: String, sender: String, timestamp: Long): ParsedTransaction?</ID>
+    <ID>EnumNaming:DashboardViewModel.kt$QuestionType$Consumption</ID>
+    <ID>EnumNaming:DashboardViewModel.kt$QuestionType$Priorities</ID>
+    <ID>EnumNaming:MapleSeason.kt$Season$Careful</ID>
+    <ID>EnumNaming:MapleSeason.kt$Season$Steady</ID>
+    <ID>EnumNaming:MapleSeason.kt$Season$Thriving</ID>
+    <ID>EnumNaming:MapleSeason.kt$Season$Tight</ID>
+    <ID>EnumNaming:MoneyScreen.kt$MoneyTab$Insights</ID>
+    <ID>EnumNaming:MoneyScreen.kt$MoneyTab$Transactions</ID>
+    <ID>ForEachOnRange:OnboardingScreen.kt$25..31</ID>
+    <ID>LongMethod:AddTransactionScreen.kt$@Composable fun AddTransactionScreen( navController: NavController, viewModel: AddTransactionViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:AnalyticsScreen.kt$@Composable fun AnalyticsScreen(viewModel: AnalyticsViewModel = hiltViewModel())</ID>
+    <ID>LongMethod:BudgetSetupScreen.kt$@OptIn(ExperimentalPermissionsApi::class) @Composable fun BudgetSetupScreen( navController: NavController, inHandSalary: String = "65000", viewModel: BudgetSetupViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:BudgetSetupViewModel.kt$BudgetSetupViewModel$fun saveBudget()</ID>
+    <ID>LongMethod:DashboardScreen.kt$@Composable fun DashboardScreen( navController: NavController, viewModel: DashboardViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:DashboardScreen.kt$@Composable private fun CalendarHeatmap(verdictsByDay: Map&lt;Int, String&gt;, spendByDay: Map&lt;Int, Double&gt; = emptyMap(), dailyBudget: Double = 0.0)</ID>
+    <ID>LongMethod:GoalsScreen.kt$@Composable fun GoalsScreen(navController: NavController? = null, viewModel: GoalsViewModel = hiltViewModel())</ID>
+    <ID>LongMethod:GoalsScreen.kt$@Composable private fun GoalCard( goal: Goal, monthlySavingsRate: Double, onAddMoney: () -&gt; Unit, onDelete: () -&gt; Unit )</ID>
+    <ID>LongMethod:GoalsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun CreateGoalSheet( onDismiss: () -&gt; Unit, onCreate: (name: String, emoji: String, amount: Double, date: LocalDate?) -&gt; Unit, error: String? = null )</ID>
+    <ID>LongMethod:GrowScreen.kt$@Composable fun GrowScreen( navController: NavController, viewModel: GrowViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:GuardViewModel.kt$GuardViewModel$fun startGuard(context: Context, userInput: String, userReason: String)</ID>
+    <ID>LongMethod:HabitsScreen.kt$@Composable private fun HabitCard(habit: Habit, onLog: () -&gt; Unit, onDelete: () -&gt; Unit)</ID>
+    <ID>LongMethod:HabitsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HabitsScreen(viewModel: HabitsViewModel = hiltViewModel())</ID>
+    <ID>LongMethod:HabitsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun CreateHabitSheet( onDismiss: () -&gt; Unit, onCreate: (name: String, emoji: String, limit: Int, avgCost: Double) -&gt; Unit, error: String? )</ID>
+    <ID>LongMethod:HistoryScreen.kt$@OptIn(ExperimentalPermissionsApi::class) @Composable fun HistoryScreen(viewModel: HistoryViewModel = hiltViewModel())</ID>
+    <ID>LongMethod:HomeScreen.kt$@Composable fun HomeScreen( navController: NavController, viewModel: DashboardViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:MainActivity.kt$@Composable private fun MapleNavBar( currentRoute: String?, onNavigate: (String) -&gt; Unit, onMapleClick: () -&gt; Unit )</ID>
+    <ID>LongMethod:MainActivity.kt$MainActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
+    <ID>LongMethod:MapleVoiceScreen.kt$@Composable fun MapleVoiceScreen( navController: NavController, viewModel: MapleVoiceViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:MapleVoiceViewModel.kt$MapleVoiceViewModel$fun startListening(context: Context)</ID>
+    <ID>LongMethod:MoneyScreen.kt$@Composable private fun SmsScanBanner(scanStatus: ScanStatus, onScanClick: () -&gt; Unit)</ID>
+    <ID>LongMethod:MoneyViewModel.kt$MoneyViewModel$fun startSmsScan()</ID>
+    <ID>LongMethod:OnboardingScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun OnboardingScreen( navController: NavController, viewModel: OnboardingViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:PayslipUploadScreen.kt$@Composable fun PayslipUploadScreen( navController: NavController, viewModel: PayslipUploadViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:PersonaInsightGenerator.kt$PersonaInsightGenerator$suspend fun generate(transactions: List&lt;Transaction&gt;, uid: String)</ID>
+    <ID>LongMethod:WhatMapleKnowsScreen.kt$@Composable fun WhatMapleKnowsScreen( navController: NavController, viewModel: WhatMapleKnowsViewModel = hiltViewModel() )</ID>
+    <ID>LongMethod:YouScreen.kt$@Composable fun YouScreen( navController: NavController, viewModel: YouViewModel = hiltViewModel(), isDarkTheme: Boolean = false, onThemeChange: (Boolean) -&gt; Unit = {} )</ID>
+    <ID>NoMultipleSpaces:MapleColors.kt$ </ID>
+    <ID>NoMultipleSpaces:MapleTheme.kt$ </ID>
+    <ID>NoMultipleSpaces:MoneyViewModel.kt$Transaction$ </ID>
+    <ID>NoMultipleSpaces:PersonaInsightGenerator.kt$PersonaInsightGenerator$ </ID>
+    <ID>NoMultipleSpaces:Route.kt$Route$ </ID>
+    <ID>NoMultipleSpaces:SmsParser.kt$ParsedTransaction$ </ID>
+    <ID>NoMultipleSpaces:YourMaple.kt$ </ID>
+    <ID>NoUnusedImports:AudioPlayer.kt$com.finguard.ui.voice.AudioPlayer.kt</ID>
+    <ID>NoUnusedImports:BudgetDao.kt$com.finguard.data.database.dao.BudgetDao.kt</ID>
+    <ID>NoUnusedImports:DashboardViewModel.kt$com.finguard.ui.dashboard.DashboardViewModel.kt</ID>
+    <ID>NoUnusedImports:GoalsViewModel.kt$com.finguard.ui.goals.GoalsViewModel.kt</ID>
+    <ID>NoUnusedImports:GuardScreen.kt$com.finguard.ui.guard.GuardScreen.kt</ID>
+    <ID>NoUnusedImports:OnboardingScreen.kt$com.finguard.ui.onboarding.OnboardingScreen.kt</ID>
+    <ID>NoUnusedImports:PayslipUploadScreen.kt$com.finguard.ui.onboarding.PayslipUploadScreen.kt</ID>
+    <ID>NoUnusedImports:SmsTransactionRepository.kt$com.finguard.data.sms.SmsTransactionRepository.kt</ID>
+    <ID>NoUnusedImports:Theme.kt$com.finguard.ui.theme.Theme.kt</ID>
+    <ID>NoUnusedImports:UserEntity.kt$com.finguard.data.database.entity.UserEntity.kt</ID>
+    <ID>TooManyFunctions:BudgetDao.kt$BudgetDao</ID>
+  </CurrentIssues>
+</SmellBaseline>

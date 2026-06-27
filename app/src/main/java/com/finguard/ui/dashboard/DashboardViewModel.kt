@@ -2,6 +2,9 @@ package com.finguard.ui.dashboard
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.finguard.data.mind.MindFactType
+import com.finguard.data.mind.MindRepository
+import com.finguard.data.mind.TreeNoteGenerator
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
@@ -35,7 +38,8 @@ data class VerdictSummary(
     val timestamp: Long,
     val verdict: String,
     val transcript: String,
-    val reasoning: String
+    val reasoning: String,
+    val outcome: String = "UNKNOWN"
 )
 
 data class DashboardState(
@@ -51,13 +55,15 @@ data class DashboardState(
     val verdictsByDay: Map<Int, String> = emptyMap(),
     val spendByDay: Map<Int, Double> = emptyMap(),
     val mapleQuestion: MapleQuestion? = null,
-    val budgetReplan: BudgetReplan? = null
+    val budgetReplan: BudgetReplan? = null,
+    val treeNote: String = ""
 )
 
 @HiltViewModel
 class DashboardViewModel @Inject constructor(
     private val firebaseAuth: FirebaseAuth,
-    private val firebaseFirestore: FirebaseFirestore
+    private val firebaseFirestore: FirebaseFirestore,
+    private val mindRepository: MindRepository
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(DashboardState())
@@ -81,7 +87,12 @@ class DashboardViewModel @Inject constructor(
             val health = if (_state.value.totalBudget > 0)
                 (_state.value.monthlyRemaining / _state.value.totalBudget).toFloat().coerceIn(0f, 1f)
             else 0.7f
+            val todaySpent = _state.value.spendByDay[LocalDate.now().dayOfMonth] ?: 0.0
+            val dailySpendFraction = if (_state.value.dailyBudget > 0)
+                (todaySpent / _state.value.dailyBudget).toFloat().coerceIn(0f, 1f)
+            else 0f
             loadIntelligence(uid, health)
+            loadTreeNote(uid, health, dailySpendFraction)
         }
     }
 
@@ -138,7 +149,8 @@ class DashboardViewModel @Inject constructor(
                     timestamp = ts,
                     verdict = doc.getString("verdict") ?: "",
                     transcript = doc.getString("userInput") ?: "",
-                    reasoning = doc.getString("claudeReasoning") ?: ""
+                    reasoning = doc.getString("claudeReasoning") ?: "",
+                    outcome = doc.getString("outcome") ?: "UNKNOWN"
                 )
             }
             val verdictsByDay = verdicts
@@ -228,6 +240,19 @@ class DashboardViewModel @Inject constructor(
             _state.value = _state.value.copy(salaryDay = salaryDay)
         } catch (e: Exception) {
             // non-critical
+        }
+    }
+
+    private suspend fun loadTreeNote(uid: String, health: Float, dailySpendFraction: Float) {
+        try {
+            val facts = mindRepository.readAll(uid)
+            val topFact = facts.firstOrNull {
+                it.type == MindFactType.GOAL || it.type == MindFactType.PATTERN
+            }
+            val note = TreeNoteGenerator.generate(topFact, health, dailySpendFraction)
+            _state.value = _state.value.copy(treeNote = note)
+        } catch (e: Exception) {
+            // treeNote is non-critical; UI falls back to defaultTreeNote(health)
         }
     }
 

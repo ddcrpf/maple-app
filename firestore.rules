@@ -45,6 +45,23 @@ service cloud.firestore {
       match /mapleQuestion/{questionId} {
         allow read, write: if request.auth != null && request.auth.uid == userId;
       }
+
+      match /nudges/{nudgeId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /mind/{factId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /connections/{source} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+      }
+
+      match /privateTokens/{source} {
+        allow read, write: if false;
+      }
     }
   }
 }

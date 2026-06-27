@@ -4,12 +4,16 @@ import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.finguard.data.mind.MindFact
+import com.finguard.data.mind.MindFactType
+import com.finguard.data.mind.MindRepository
 import com.finguard.ui.voice.AudioPlayer
 import com.finguard.ui.voice.GuardWebSocketClient
 import com.finguard.ui.voice.VoiceRecorder
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.gson.Gson
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,7 +21,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import okhttp3.OkHttpClient
-import org.json.JSONArray
 import org.json.JSONObject
 import java.time.YearMonth
 import javax.inject.Inject
@@ -26,7 +29,8 @@ import javax.inject.Inject
 class GuardViewModel @Inject constructor(
     private val firebaseAuth: FirebaseAuth,
     private val firebaseFirestore: FirebaseFirestore,
-    private val okHttpClient: OkHttpClient
+    private val okHttpClient: OkHttpClient,
+    private val mindRepository: MindRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<GuardUiState>(GuardUiState.Idle)
@@ -225,56 +229,86 @@ class GuardViewModel @Inject constructor(
 
     private suspend fun buildSpendingContext(): JSONObject? {
         val uid = firebaseAuth.currentUser?.uid ?: return null
-        val month = YearMonth.now().toString()
         return try {
-            val budgetDoc = firebaseFirestore
-                .collection("users").document(uid)
-                .collection("budgets").document(month)
-                .get().await()
-            val txnDocs = firebaseFirestore
-                .collection("users").document(uid)
-                .collection("transactions")
-                .orderBy("timestamp", com.google.firebase.firestore.Query.Direction.DESCENDING)
-                .limit(10)
-                .get().await()
-            val userDoc = firebaseFirestore
-                .collection("users").document(uid)
-                .get().await()
-
-            JSONObject().apply {
-                put("salary", userDoc.getDouble("inHandSalary") ?: budgetDoc.getDouble("salary") ?: 0.0)
-                put("salaryDay", userDoc.getLong("salaryDay")?.toInt() ?: 1)
-                put("monthlyBudget", budgetDoc.getDouble("totalBudget") ?: 0.0)
-                put("totalSpent", budgetDoc.getDouble("totalSpent") ?: 0.0)
-                put("remainingBudget", ((budgetDoc.getDouble("totalBudget") ?: 0.0) - (budgetDoc.getDouble("totalSpent") ?: 0.0)).coerceAtLeast(0.0))
-                put("dailyBudget", budgetDoc.getDouble("dailyBudget") ?: 0.0)
-
-                val cats = budgetDoc.get("categories") as? Map<*, *>
-                val catObj = JSONObject()
-                cats?.forEach { (k, v) ->
-                    val catMap = v as? Map<*, *>
-                    val spent = (catMap?.get("spent") as? Double) ?: 0.0
-                    if (spent > 0) catObj.put(k.toString(), spent)
-                }
-                put("categoryBreakdown", catObj)
-
-                val txnArr = JSONArray()
-                val now = System.currentTimeMillis()
-                txnDocs.documents.take(10).forEach { doc ->
-                    val ts = doc.getTimestamp("timestamp")?.toDate()?.time ?: return@forEach
-                    val daysAgo = ((now - ts) / 86_400_000L).toInt()
-                    txnArr.put(JSONObject().apply {
-                        put("merchant", doc.getString("merchant") ?: "")
-                        put("amount", doc.getDouble("amount") ?: 0.0)
-                        put("category", doc.getString("category") ?: "other")
-                        put("daysAgo", daysAgo)
-                    })
-                }
-                put("recentTransactions", txnArr)
-            }
+            val input = buildContextInput(uid)
+            JSONObject(Gson().toJson(SpendingContextBuilder.assemble(input)))
         } catch (e: Exception) {
             Log.e("Guard", "Failed to build spending context", e)
             null
+        }
+    }
+
+    private suspend fun buildContextInput(uid: String): SpendingContextBuilder.Input {
+        val month = YearMonth.now().toString()
+        val now = System.currentTimeMillis()
+        val budgetDoc = firebaseFirestore.collection("users").document(uid)
+            .collection("budgets").document(month).get().await()
+        val userDoc = firebaseFirestore.collection("users").document(uid).get().await()
+        val cats = budgetDoc.get("categories") as? Map<*, *>
+        val categoryBreakdown = mutableMapOf<String, Double>()
+        cats?.forEach { (k, v) ->
+            val spent = ((v as? Map<*, *>)?.get("spent") as? Double) ?: 0.0
+            if (spent > 0) categoryBreakdown[k.toString()] = spent
+        }
+        return SpendingContextBuilder.Input(
+            salary = userDoc.getDouble("inHandSalary") ?: budgetDoc.getDouble("salary") ?: 0.0,
+            salaryDay = userDoc.getLong("salaryDay")?.toInt() ?: 1,
+            monthlyBudget = budgetDoc.getDouble("totalBudget") ?: 0.0,
+            totalSpent = budgetDoc.getDouble("totalSpent") ?: 0.0,
+            dailyBudget = budgetDoc.getDouble("dailyBudget") ?: 0.0,
+            categoryBreakdown = categoryBreakdown,
+            recentTransactions = fetchTransactions(uid, now),
+            recentVerdicts = fetchVerdicts(uid, now),
+            mindFacts = fetchMindFacts(uid),
+            activeGoals = fetchGoals(uid)
+        )
+    }
+
+    private suspend fun fetchTransactions(uid: String, nowMs: Long): List<SpendingContextBuilder.TxnSnapshot> {
+        val docs = firebaseFirestore.collection("users").document(uid)
+            .collection("transactions")
+            .orderBy("timestamp", com.google.firebase.firestore.Query.Direction.DESCENDING)
+            .limit(10).get().await()
+        return docs.documents.mapNotNull { doc ->
+            val ts = doc.getTimestamp("timestamp")?.toDate()?.time ?: return@mapNotNull null
+            SpendingContextBuilder.TxnSnapshot(
+                merchant = doc.getString("merchant") ?: "",
+                amount = doc.getDouble("amount") ?: 0.0,
+                category = doc.getString("category") ?: "other",
+                daysAgo = ((nowMs - ts) / 86_400_000L).toInt()
+            )
+        }
+    }
+
+    private suspend fun fetchVerdicts(uid: String, nowMs: Long): List<SpendingContextBuilder.VerdictSnapshot> {
+        val docs = firebaseFirestore.collection("users").document(uid)
+            .collection("guardVerdicts")
+            .orderBy("timestamp", com.google.firebase.firestore.Query.Direction.DESCENDING)
+            .limit(5).get().await()
+        return docs.documents.mapNotNull { doc ->
+            val ts = doc.getTimestamp("timestamp")?.toDate()?.time ?: return@mapNotNull null
+            SpendingContextBuilder.VerdictSnapshot(
+                verdict = doc.getString("verdict") ?: "",
+                outcome = doc.getString("outcome") ?: "UNKNOWN",
+                daysAgo = ((nowMs - ts) / 86_400_000L).toInt()
+            )
+        }
+    }
+
+    private suspend fun fetchMindFacts(uid: String): List<MindFact> = try {
+        mindRepository.readAll(uid)
+            .filter { it.type == MindFactType.GOAL || it.type == MindFactType.PATTERN }
+            .take(5)
+    } catch (e: Exception) { emptyList() }
+
+    private suspend fun fetchGoals(uid: String): List<SpendingContextBuilder.GoalSnapshot> {
+        val docs = firebaseFirestore.collection("users").document(uid)
+            .collection("goals").get().await()
+        return docs.documents.mapNotNull { doc ->
+            val name = doc.getString("name") ?: return@mapNotNull null
+            val target = doc.getDouble("targetAmount") ?: return@mapNotNull null
+            val current = doc.getDouble("currentAmount") ?: 0.0
+            SpendingContextBuilder.GoalSnapshot(name, target, current)
         }
     }
 

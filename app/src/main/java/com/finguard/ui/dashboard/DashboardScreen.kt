@@ -11,6 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import com.finguard.ui.maple.theme.MapleTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,13 +51,13 @@ fun DashboardScreen(
         }
         Text(
             "$greeting, ${state.userName}",
-            style = MaterialTheme.typography.headlineMedium,
+            style = MapleTheme.type.h2,
             fontWeight = FontWeight.Bold
         )
         Text(
             LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, d MMMM")),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MapleTheme.type.body,
+            color = MapleTheme.colors.onCanvasMuted
         )
 
         Spacer(Modifier.height(24.dp))
@@ -73,7 +74,7 @@ fun DashboardScreen(
         } else {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Budget not set up yet", style = MaterialTheme.typography.titleMedium)
+                    Text("Budget not set up yet", style = MapleTheme.type.title)
                     Spacer(Modifier.height(4.dp))
                     TextButton(onClick = { navController.navigate(Route.PAYSLIP_UPLOAD) }) {
                         Text("Set up your budget")
@@ -85,7 +86,7 @@ fun DashboardScreen(
         Spacer(Modifier.height(24.dp))
 
         // Calendar heatmap
-        Text("This month", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Text("This month", style = MapleTheme.type.title, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(12.dp))
         CalendarHeatmap(verdictsByDay = state.verdictsByDay, spendByDay = state.spendByDay, dailyBudget = state.dailyBudget)
 
@@ -93,7 +94,7 @@ fun DashboardScreen(
 
         // Recent verdicts
         if (state.recentVerdicts.isNotEmpty()) {
-            Text("Recent decisions", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text("Recent decisions", style = MapleTheme.type.title, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(12.dp))
             state.recentVerdicts.forEach { verdict ->
                 VerdictCard(verdict)
@@ -107,19 +108,19 @@ fun DashboardScreen(
         Card(
             modifier = Modifier.fillMaxWidth().clickable { navController.navigate(Route.GOALS) },
             shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+            colors = CardDefaults.cardColors(containerColor = MapleTheme.colors.barkSoft)
         ) {
             Row(
                 modifier = Modifier.padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("🎯", style = MaterialTheme.typography.titleLarge)
+                Text("🎯", style = MapleTheme.type.h2)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Savings Goals", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                    Text("Track progress towards your targets", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f))
+                    Text("Savings Goals", style = MapleTheme.type.label, fontWeight = FontWeight.SemiBold)
+                    Text("Track progress towards your targets", style = MapleTheme.type.caption, color = MapleTheme.colors.onCanvas.copy(alpha = 0.7f))
                 }
-                Text("→", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                Text("→", style = MapleTheme.type.title, color = MapleTheme.colors.onCanvas)
             }
         }
 
@@ -129,19 +130,19 @@ fun DashboardScreen(
         Card(
             modifier = Modifier.fillMaxWidth().clickable { navController.navigate(Route.HABITS) },
             shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
+            colors = CardDefaults.cardColors(containerColor = MapleTheme.colors.barkSoft)
         ) {
             Row(
                 modifier = Modifier.padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("🔥", style = MaterialTheme.typography.titleLarge)
+                Text("🔥", style = MapleTheme.type.h2)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Habits", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                    Text("Track patterns that cost you money", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.7f))
+                    Text("Habits", style = MapleTheme.type.label, fontWeight = FontWeight.SemiBold)
+                    Text("Track patterns that cost you money", style = MapleTheme.type.caption, color = MapleTheme.colors.onCanvas.copy(alpha = 0.7f))
                 }
-                Text("→", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onTertiaryContainer)
+                Text("→", style = MapleTheme.type.title, color = MapleTheme.colors.onCanvas)
             }
         }
 
@@ -155,7 +156,7 @@ fun DashboardScreen(
         ) {
             Icon(Icons.Filled.Mic, contentDescription = null, modifier = Modifier.size(24.dp))
             Spacer(Modifier.width(12.dp))
-            Text("Ask the Guard", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text("Ask the Guard", style = MapleTheme.type.title, fontWeight = FontWeight.SemiBold)
         }
 
         Spacer(Modifier.height(32.dp))
@@ -169,7 +170,7 @@ private fun BudgetCard(state: DashboardState) {
     } else 0f
 
     val barColor = when {
-        spentFraction > 0.85f -> MaterialTheme.colorScheme.error
+        spentFraction > 0.85f -> MapleTheme.colors.caution
         spentFraction > 0.65f -> Color(0xFFF59E0B)
         else -> Color(0xFF22C55E)
     }
@@ -182,18 +183,18 @@ private fun BudgetCard(state: DashboardState) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column {
-                    Text("Daily budget", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Daily budget", style = MapleTheme.type.label, color = MapleTheme.colors.onCanvasMuted)
                     Text(
                         "₹${state.dailyBudget.toLong()}",
-                        style = MaterialTheme.typography.headlineSmall,
+                        style = MapleTheme.type.h2,
                         fontWeight = FontWeight.Bold
                     )
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    Text("Monthly remaining", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Monthly remaining", style = MapleTheme.type.label, color = MapleTheme.colors.onCanvasMuted)
                     Text(
                         "₹${state.monthlyRemaining.toLong()}",
-                        style = MaterialTheme.typography.titleLarge,
+                        style = MapleTheme.type.h2,
                         fontWeight = FontWeight.SemiBold,
                         color = barColor
                     )
@@ -204,13 +205,13 @@ private fun BudgetCard(state: DashboardState) {
                 progress = { spentFraction },
                 modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
                 color = barColor,
-                trackColor = MaterialTheme.colorScheme.surfaceVariant
+                trackColor = MapleTheme.colors.barkSoft
             )
             Spacer(Modifier.height(4.dp))
             Text(
                 "₹${(state.totalBudget - state.monthlyRemaining).toLong()} of ₹${state.totalBudget.toLong()} used",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MapleTheme.type.caption,
+                color = MapleTheme.colors.onCanvasMuted
             )
         }
     }
@@ -228,7 +229,7 @@ private fun CalendarHeatmap(verdictsByDay: Map<Int, String>, spendByDay: Map<Int
     Column {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
             dayLabels.forEach { label ->
-                Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                Text(label, style = MapleTheme.type.caption, color = MapleTheme.colors.onCanvasMuted, modifier = Modifier.weight(1f), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
         }
         Spacer(Modifier.height(6.dp))
@@ -251,17 +252,17 @@ private fun CalendarHeatmap(verdictsByDay: Map<Int, String>, spendByDay: Map<Int
                         val daySpend = spendByDay[day] ?: 0.0
                         val spendRatio = if (dailyBudget > 0) daySpend / dailyBudget else 0.0
                         val bgColor = when {
-                            isToday -> MaterialTheme.colorScheme.primary
-                            isFuture -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
-                            verdict == "DENY" -> MaterialTheme.colorScheme.error.copy(alpha = 0.25f)
-                            spendRatio > 1.0 -> MaterialTheme.colorScheme.error.copy(alpha = 0.3f)
+                            isToday -> MapleTheme.colors.mapleCore
+                            isFuture -> MapleTheme.colors.barkSoft.copy(alpha = 0.3f)
+                            verdict == "DENY" -> MapleTheme.colors.caution.copy(alpha = 0.25f)
+                            spendRatio > 1.0 -> MapleTheme.colors.caution.copy(alpha = 0.3f)
                             verdict == "DEFER" -> Color(0xFFF59E0B).copy(alpha = 0.25f)
                             spendRatio > 0.75 -> Color(0xFFF59E0B).copy(alpha = 0.3f)
                             verdict == "APPROVE" -> Color(0xFF22C55E).copy(alpha = 0.25f)
                             daySpend > 0 -> Color(0xFF22C55E).copy(alpha = 0.2f)
-                            else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                            else -> MapleTheme.colors.barkSoft.copy(alpha = 0.5f)
                         }
-                        val textColor = if (isToday) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+                        val textColor = if (isToday) MapleTheme.colors.cream else MapleTheme.colors.onCanvas
 
                         Box(
                             modifier = Modifier
@@ -274,7 +275,7 @@ private fun CalendarHeatmap(verdictsByDay: Map<Int, String>, spendByDay: Map<Int
                         ) {
                             Text(
                                 day.toString(),
-                                style = MaterialTheme.typography.labelSmall,
+                                style = MapleTheme.type.caption,
                                 fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
                                 color = textColor
                             )
@@ -289,7 +290,7 @@ private fun CalendarHeatmap(verdictsByDay: Map<Int, String>, spendByDay: Map<Int
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             LegendDot(Color(0xFF22C55E).copy(alpha = 0.25f), "Approved")
-            LegendDot(MaterialTheme.colorScheme.error.copy(alpha = 0.25f), "Denied")
+            LegendDot(MapleTheme.colors.caution.copy(alpha = 0.25f), "Denied")
             LegendDot(Color(0xFFF59E0B).copy(alpha = 0.25f), "Deferred")
         }
     }
@@ -300,7 +301,7 @@ private fun LegendDot(color: Color, label: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(color))
         Spacer(Modifier.width(4.dp))
-        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(label, style = MapleTheme.type.caption, color = MapleTheme.colors.onCanvasMuted)
     }
 }
 
@@ -308,7 +309,7 @@ private fun LegendDot(color: Color, label: String) {
 private fun VerdictCard(verdict: VerdictSummary) {
     val verdictColor = when (verdict.verdict) {
         "APPROVE" -> Color(0xFF22C55E)
-        "DENY" -> MaterialTheme.colorScheme.error
+        "DENY" -> MapleTheme.colors.caution
         else -> Color(0xFFF59E0B)
     }
 
@@ -324,7 +325,7 @@ private fun VerdictCard(verdict: VerdictSummary) {
             ) {
                 Text(
                     verdict.verdict.take(1),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MapleTheme.type.label,
                     fontWeight = FontWeight.Bold,
                     color = verdictColor
                 )
@@ -333,14 +334,14 @@ private fun VerdictCard(verdict: VerdictSummary) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     verdict.transcript.ifBlank { "Voice query" }.take(50),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MapleTheme.type.body,
                     fontWeight = FontWeight.Medium
                 )
-                Text(time, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(time, style = MapleTheme.type.caption, color = MapleTheme.colors.onCanvasMuted)
             }
             Text(
                 verdict.verdict,
-                style = MaterialTheme.typography.labelSmall,
+                style = MapleTheme.type.caption,
                 fontWeight = FontWeight.Bold,
                 color = verdictColor
             )

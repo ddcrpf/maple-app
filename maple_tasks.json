@@ -1,0 +1,884 @@
+{
+  "tasks": [
+    {
+      "id": "0.1",
+      "phase": 0,
+      "title": "Harness files",
+      "priority": "P0",
+      "parallel": false,
+      "depends_on": [],
+      "files": [
+        "AGENTS.md",
+        "progress.txt",
+        "maple_tasks.json"
+      ],
+      "success_criteria": [
+        "AGENTS.md exists and contains all hard rules from spec G.1",
+        "progress.txt exists with correct header format",
+        "maple_tasks.json exists with valid JSON and contains every task ID in the spec"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "0.2",
+      "phase": 0,
+      "title": "Verification tooling",
+      "priority": "P0",
+      "parallel": false,
+      "depends_on": [
+        "0.1"
+      ],
+      "files": [
+        "app/build.gradle.kts",
+        "build.gradle.kts",
+        "config/detekt/detekt.yml"
+      ],
+      "success_criteria": [
+        "./gradlew assembleDebug exits 0",
+        "./gradlew testDebugUnitTest exits 0",
+        "./gradlew detekt exits 0 (plugin configured, baseline generated)"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "0.3",
+      "phase": 0,
+      "title": "Episodic outcomes",
+      "priority": "P0",
+      "parallel": false,
+      "depends_on": [
+        "0.1"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/domain/model/GuardVerdict.kt",
+        "app/src/main/java/com/finguard/data/nudge/NudgeRepository.kt",
+        "app/src/main/java/com/finguard/data/nudge/Nudge.kt",
+        "app/src/main/java/com/finguard/di/NudgeModule.kt",
+        "app/src/test/java/com/finguard/data/nudge/NudgeRepositoryTest.kt",
+        "app/src/test/java/com/finguard/domain/model/GuardVerdictOutcomeTest.kt",
+        "firestore.rules"
+      ],
+      "success_criteria": [
+        "GuardVerdict has an `outcome: VerdictOutcome` field (FOLLOWED/IGNORED/UNKNOWN, default UNKNOWN)",
+        "VerdictOutcome transitions are unit-tested (unknown->followed, unknown->ignored)",
+        "Nudge data class exists with: id, type, payload, sentAt, outcome fields",
+        "NudgeRepository can write and read a nudge \u2014 unit-tested against a fake Firestore",
+        "firestore.rules updated to cover nudges/ collection with read/write for owner only",
+        "assembleDebug green, testDebugUnitTest green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "0.4",
+      "phase": 0,
+      "title": "Model-of-you schema",
+      "priority": "P0",
+      "parallel": false,
+      "depends_on": [
+        "0.1"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/data/mind/MindFact.kt",
+        "app/src/main/java/com/finguard/data/mind/MindRepository.kt",
+        "app/src/main/java/com/finguard/di/MindModule.kt",
+        "app/src/test/java/com/finguard/data/mind/MindRepositoryTest.kt",
+        "firestore.rules"
+      ],
+      "success_criteria": [
+        "MindFact data class has: id, type (Pattern|Trigger|Goal|Preference|Belief enum), statement, confidence:Double, evidenceRefs:List<String>, relatedFactIds:List<String>, source (reflection|user enum), editableByUser:Boolean, updatedAt",
+        "MindRepository exposes: readAll(), readSlice(type), applyCorrection(factId, newStatement) \u2014 all suspend fns",
+        "slice query returns facts ordered by confidence descending",
+        "CRUD covered by unit tests against seeded fake data",
+        "firestore.rules updated to cover users/{uid}/mind/{factId}",
+        "assembleDebug green, testDebugUnitTest green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "1.1",
+      "phase": 1,
+      "title": "Reflection function (separate service)",
+      "priority": "P0",
+      "parallel": true,
+      "depends_on": [
+        "0.4"
+      ],
+      "files": [
+        "maple-reflection/index.ts",
+        "maple-reflection/package.json",
+        "maple-reflection/tsconfig.json",
+        "maple-reflection/src/reflectionEngine.ts",
+        "maple-reflection/src/mindFactSchema.ts",
+        "maple-reflection/test/reflectionEngine.test.ts"
+      ],
+      "success_criteria": [
+        "Cloud Function accepts a seeded episode set and returns schema-valid MindFacts",
+        "Output JSON is validated against MindFact schema before any write",
+        "A stale fact (low confidence, contradicted by recent evidence) is retired in the output",
+        "Malformed Claude API response is caught and rejected \u2014 no write occurs",
+        "Claude API key is read from Secret Manager env var, never hardcoded",
+        "Unit tests pass offline against fixture data (no real API/Firestore call)"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1,
+      "note": "Fully absorbed into B1: reflection.ts, mindFactSchema.ts, reflection.test.ts, index.ts, deploy.sh, scheduler.sh. All 6 success criteria verified."
+    },
+    {
+      "id": "1.2",
+      "phase": 1,
+      "title": "Retire rule-based persona",
+      "priority": "P0",
+      "parallel": false,
+      "depends_on": [
+        "0.4"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/data/persona/PersonaInsightGenerator.kt",
+        "app/src/main/java/com/finguard/ui/maple/knows/WhatMapleKnowsViewModel.kt",
+        "app/src/main/java/com/finguard/ui/maple/knows/WhatMapleKnowsScreen.kt",
+        "app/src/test/java/com/finguard/ui/maple/knows/WhatMapleKnowsViewModelTest.kt"
+      ],
+      "success_criteria": [
+        "WhatMapleKnowsViewModel reads from MindRepository (mind/ collection), not persona/",
+        "No new writes to persona/ collection occur after this task",
+        "PersonaInsightGenerator is retained only as cold-start seed (first run, before first reflection)",
+        "Cold-start path: if mind/ is empty, seed from PersonaInsightGenerator \u2014 tested",
+        "WhatMapleKnowsScreen renders MindFacts correctly",
+        "assembleDebug green, testDebugUnitTest green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "1.3",
+      "phase": 1,
+      "title": "Glass-box editing",
+      "priority": "P0",
+      "parallel": false,
+      "depends_on": [
+        "1.2"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/ui/maple/knows/WhatMapleKnowsScreen.kt",
+        "app/src/main/java/com/finguard/ui/maple/knows/WhatMapleKnowsViewModel.kt",
+        "app/src/main/java/com/finguard/data/mind/MindRepository.kt",
+        "app/src/test/java/com/finguard/data/mind/MindRepositoryEditTest.kt"
+      ],
+      "success_criteria": [
+        "User can edit/correct a fact: sets source=user, raises confidence, flags as user-authored",
+        "User can confirm a fact (source=user, high confidence)",
+        "User can forget a fact (delete from mind/)",
+        "User edit round-trips to Firestore and is readable back",
+        "Reflection fixtures show user-authored facts are preserved/weighted (confidence >= 0.9)",
+        "UI: edit/confirm/forget actions available per fact \u2014 checklist verified"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "2.1",
+      "phase": 2,
+      "title": "Tree-centric home",
+      "priority": "P1",
+      "parallel": false,
+      "depends_on": [
+        "1.2"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/ui/home/HomeScreen.kt",
+        "app/src/main/java/com/finguard/ui/dashboard/DashboardScreen.kt",
+        "app/src/main/java/com/finguard/ui/dashboard/DashboardViewModel.kt"
+      ],
+      "success_criteria": [
+        "Tree occupies the primary viewport on HomeScreen \u2014 no competing data panels above the fold",
+        "Daily-budget, monthly-pulse, quick-actions, recent-asks demoted to drill-downs (reachable but not above fold)",
+        "All formerly visible sections remain reachable via tree interaction or a minimal top element",
+        "No MaterialTheme references introduced",
+        "assembleDebug green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "2.2",
+      "phase": 2,
+      "title": "Leaf-accumulation model",
+      "priority": "P1",
+      "parallel": true,
+      "depends_on": [
+        "2.1"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/ui/maple/tree/YourMaple.kt",
+        "app/src/test/java/com/finguard/ui/maple/tree/LeafPileCountTest.kt"
+      ],
+      "success_criteria": [
+        "Each debit drops leaves that collect at the base of the tree (not fall and disappear)",
+        "Cumulative pile size scales linearly with period spend amount",
+        "Daily tree instance (today's spend) and monthly tree instance (month's spend) produce distinct piles",
+        "Spend->leaf-count mapping is unit-tested at 0%, 50%, 100% of budget",
+        "Existing sway/falling animation is preserved",
+        "assembleDebug green, testDebugUnitTest green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "2.3",
+      "phase": 2,
+      "title": "Canopy health & calm aesthetic",
+      "priority": "P1",
+      "parallel": true,
+      "depends_on": [
+        "2.1"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/ui/maple/tree/YourMaple.kt",
+        "app/src/test/java/com/finguard/ui/maple/tree/CanopyColorsTest.kt"
+      ],
+      "success_criteria": [
+        "health=1.0 renders bright spring-green, warm, lush canopy",
+        "health=0.5 renders visibly thinner, cooler canopy",
+        "health=0.0 renders thin, cool/grey degraded canopy",
+        "Health->canopy mapping unit-tested at health values 0, 0.5, 1",
+        "No MaterialTheme references introduced",
+        "assembleDebug green, testDebugUnitTest green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "2.4",
+      "phase": 2,
+      "title": "Generated tree voice",
+      "priority": "P1",
+      "parallel": false,
+      "depends_on": [
+        "2.2",
+        "2.3",
+        "1.2"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/data/mind/TreeNoteGenerator.kt",
+        "app/src/main/java/com/finguard/ui/dashboard/DashboardViewModel.kt",
+        "app/src/main/java/com/finguard/ui/home/HomeScreen.kt",
+        "app/src/test/java/com/finguard/data/mind/TreeNoteGeneratorTest.kt"
+      ],
+      "success_criteria": [
+        "No hardcoded health-keyed note strings remain in the home path",
+        "Tree's voice note is derived from a mind/ slice + today's deltas, not a static string table",
+        "Given seeded mind facts + a spend state, a contextual note is produced \u2014 tested",
+        "assembleDebug green, testDebugUnitTest green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "3.1",
+      "phase": 3,
+      "title": "Event-triggered budget nudge",
+      "priority": "P1",
+      "parallel": true,
+      "depends_on": [
+        "0.3"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/data/nudge/NudgeEngine.kt",
+        "app/src/test/java/com/finguard/data/nudge/NudgeEngineTest.kt"
+      ],
+      "success_criteria": [
+        "When an SMS debit pushes a category/day to >= 70% of budget before day 20, a local notification fires",
+        "Threshold logic unit-tested: at 69% no nudge, at 70% nudge fires, at 71% no repeat nudge",
+        "Dedup: same threshold crossing does not fire a second nudge",
+        "Nudge is logged to NudgeRepository with outcome=UNKNOWN",
+        "assembleDebug green, testDebugUnitTest green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "3.2",
+      "phase": 3,
+      "title": "App-open pre-emptive Guard",
+      "priority": "P1",
+      "parallel": true,
+      "depends_on": [
+        "0.3"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/data/usage/UsageWatcher.kt",
+        "app/src/test/java/com/finguard/data/usage/UsageWatcherTest.kt"
+      ],
+      "success_criteria": [
+        "UsageWatcher emits an event when a target package (Swiggy/Zomato/Amazon/Instamart) comes to foreground",
+        "Requires PACKAGE_USAGE_STATS permission with user opt-in flow before monitoring starts",
+        "A suggest-level Guard prompt surfaces on foreground detection",
+        "A cooldown prevents repeated prompts (configurable, default 4 hours) \u2014 tested",
+        "Opt-in gating: if permission not granted, no monitoring occurs \u2014 tested",
+        "Watcher is tested with a fake usage-stats source (no real UsageStatsManager in unit test)",
+        "assembleDebug green, testDebugUnitTest green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 2
+    },
+    {
+      "id": "3.3",
+      "phase": 3,
+      "title": "Time-triggered notifications (server)",
+      "priority": "P1",
+      "parallel": false,
+      "depends_on": [
+        "3.1",
+        "3.2",
+        "0.3"
+      ],
+      "files": [
+        "maple-reflection/src/scheduledNotifications.ts",
+        "maple-reflection/test/scheduledNotifications.test.ts",
+        "app/src/main/java/com/finguard/service/FinGuardMessagingService.kt",
+        "app/src/test/java/com/finguard/service/NotificationPayloadBuilderTest.kt"
+      ],
+      "success_criteria": [
+        "Function selects correct users for salary-day trigger based on fixture payday field",
+        "Function emits valid FCM high-priority payload for: salary-day ritual, Sunday weekly pulse, pre-emptive budget warning",
+        "Client (FinGuardMessagingService) renders each notification type correctly",
+        "Contract tested against fixtures (no real FCM call in tests)",
+        "assembleDebug green, testDebugUnitTest green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "4.1",
+      "phase": 4,
+      "title": "Cross-session memory in context",
+      "priority": "P1",
+      "parallel": false,
+      "depends_on": [
+        "0.3",
+        "0.4"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/ui/guard/GuardViewModel.kt",
+        "app/src/test/java/com/finguard/ui/guard/GuardContextTest.kt"
+      ],
+      "success_criteria": [
+        "START_GUARD spendingContext JSON includes last N guardVerdicts with their outcome fields",
+        "spendingContext includes a mind/ slice (relevant MindFacts)",
+        "Context stays within a defined token budget (serialized size < 8000 chars)",
+        "No backend changes made to Guard Cloud Run service",
+        "Tested: given verdicts+mind fixtures, the assembled context JSON is verified",
+        "assembleDebug green, testDebugUnitTest green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 2
+    },
+    {
+      "id": "4.2",
+      "phase": 4,
+      "title": "Goal-linked verdicts",
+      "priority": "P1",
+      "parallel": true,
+      "depends_on": [
+        "4.1"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/ui/guard/GoalConflictDetector.kt",
+        "app/src/main/java/com/finguard/ui/guard/SpendingContextBuilder.kt",
+        "app/src/test/java/com/finguard/ui/guard/GoalLinkedVerdictTest.kt"
+      ],
+      "success_criteria": [
+        "When a verdict is forming and there are active goals, a conflict check runs",
+        "If purchase amount conflicts with an active goal, the conflict surfaces in spendingContext",
+        "Format: 'this is Rs X from your <goal name> fund' included in context",
+        "Tested: given a purchase + active goal fixture, conflict string appears in context",
+        "assembleDebug green, testDebugUnitTest green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "4.3",
+      "phase": 4,
+      "title": "Trust-ladder executor",
+      "priority": "P1",
+      "parallel": false,
+      "depends_on": [
+        "4.1"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/data/ladder/ActionLadder.kt",
+        "app/src/main/java/com/finguard/data/ladder/LadderAction.kt",
+        "app/src/test/java/com/finguard/data/ladder/ActionLadderTest.kt"
+      ],
+      "success_criteria": [
+        "ActionLadder implements rungs: notice, suggest, act-with-confirm, act-and-report",
+        "New capabilities default to suggest rung",
+        "Only low-stakes, reversible actions may reach act-and-report",
+        "act-and-report actions always include undo capability + claudeReasoning visible to user",
+        "A stakes/earned-autonomy matrix maps each defined action to its rung \u2014 unit-tested",
+        "assembleDebug green, testDebugUnitTest green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "4.4",
+      "phase": 4,
+      "title": "Emotion modulation (tone, not verdict)",
+      "priority": "P1",
+      "parallel": true,
+      "depends_on": [
+        "4.1"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/ui/guard/EmotionModulator.kt",
+        "app/src/main/java/com/finguard/ui/guard/SpendingContextBuilder.kt",
+        "app/src/test/java/com/finguard/ui/guard/EmotionModulationTest.kt"
+      ],
+      "success_criteria": [
+        "Financial verdict (APPROVE/DENY/DEFER) is invariant to detected emotion \u2014 unit-tested",
+        "High stress on discretionary category softens language and may raise firmness in the prompt context",
+        "Emotion modulation only applies when emotionConfidence >= threshold (0.7) \u2014 tested",
+        "No user-facing string contains 'you sound anxious' or any narration of the detected emotion",
+        "assembleDebug green, testDebugUnitTest green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 2
+    },
+    {
+      "id": "5.1",
+      "phase": 5,
+      "title": "Co-authored model UX",
+      "priority": "P2",
+      "parallel": true,
+      "depends_on": [
+        "1.3"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/ui/maple/knows/WhatMapleKnowsScreen.kt",
+        "app/src/main/java/com/finguard/ui/maple/knows/WhatMapleKnowsViewModel.kt"
+      ],
+      "success_criteria": [
+        "Full view/correct/confirm/forget surface over mind/ facts",
+        "Framed as 'what your responsible self understands about you'",
+        "Corrections flow to reflection as high-value signal (source=user, confidence raised)",
+        "All four operations (view, correct, confirm, forget) round-trip to Firestore",
+        "UI checklist: each fact shows statement, confidence indicator, and action buttons"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "5.2",
+      "phase": 5,
+      "title": "Theme overhaul",
+      "priority": "P2",
+      "parallel": true,
+      "depends_on": [
+        "0.2"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/ui/maple/theme/MapleColors.kt",
+        "app/src/main/java/com/finguard/ui/maple/theme/MapleTheme.kt"
+      ],
+      "success_criteria": [
+        "Cooler light-mode palette distinct from Claude/Anthropic warm-parchment aesthetic",
+        "Calm tree feeling preserved",
+        "All colors routed through MapleTheme \u2014 zero MaterialTheme direct usages",
+        "Light and dark both build and pass a contrast checklist (4.5:1 for body text)",
+        "assembleDebug green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "B1",
+      "phase": 6,
+      "title": "Deploy Reflection (turn the brain on)",
+      "priority": "P0",
+      "parallel": false,
+      "depends_on": [
+        "0.4"
+      ],
+      "human_prereqs": [
+        "ANTHROPIC_API_KEY set in GCP Secret Manager",
+        "Cloud Functions + Cloud Scheduler + Secret Manager APIs enabled on GCP project",
+        "Run deploy.sh (after gcloud auth login) and scheduler.sh"
+      ],
+      "files": [
+        "maple-reflection/src/reflection.ts",
+        "maple-reflection/src/mindFactSchema.ts",
+        "maple-reflection/src/index.ts",
+        "maple-reflection/test/reflection.test.ts",
+        "maple-reflection/deploy.sh",
+        "maple-reflection/scheduler.sh"
+      ],
+      "success_criteria": [
+        "reflection.ts reads last 30 days of transactions + guardVerdicts (with outcomes) + context from Firestore",
+        "Calls Claude Messages API with strict JSON contract from Part 3 of spec",
+        "Output validated before write: malformed response rejected, not written, logged",
+        "Writes add/update/retire operations to users/{uid}/mind/ with evidenceRefs + relatedFactIds",
+        "User-authored facts (source:USER) are never overwritten, only referenced",
+        "13 contract-validation tests pass offline (no real API/Firestore call)",
+        "deploy.sh and scheduler.sh contain all gcloud commands needed for the human to run",
+        "gate green; then blocked-human for deploy"
+      ],
+      "passes": false,
+      "status": "blocked-human",
+      "iterations": 1
+    },
+    {
+      "id": "B2",
+      "phase": 6,
+      "title": "Wire inert on-device triggers end-to-end",
+      "priority": "P0",
+      "parallel": false,
+      "depends_on": [
+        "3.1",
+        "3.2",
+        "4.3"
+      ],
+      "human_prereqs": [],
+      "files": [
+        "app/src/main/java/com/finguard/data/sms/SmsTransactionRepository.kt",
+        "app/src/main/java/com/finguard/di/UsageModule.kt",
+        "app/src/main/java/com/finguard/FinGuardApp.kt",
+        "app/src/main/java/com/finguard/ui/MainActivity.kt",
+        "app/src/test/java/com/finguard/data/sms/SmsNudgeWiringTest.kt",
+        "app/src/test/java/com/finguard/data/usage/UsageWatcherLoopTest.kt"
+      ],
+      "success_criteria": [
+        "SmsTransactionRepository.save() calls NudgeEngine.evaluate() on every debit \u2014 call site: SmsTransactionRepository.kt:evaluateNudge()",
+        "UsageWatcher owned by FinGuardApp background coroutine polling every 15 min \u2014 call site: FinGuardApp.kt:checkUsageAndNotify()",
+        "ActionLadder.rungFor(TRIGGER_GUARD_PROMPT)==SUGGEST gates usage suggest notification",
+        "ActionLadder.rungFor(SEND_NUDGE)==SUGGEST gates budget nudge notification",
+        "In-app dialog sends user to Settings for PACKAGE_USAGE_STATS permission",
+        "6 SmsNudgeWiringTests + 6 UsageWatcherLoopTests all green",
+        "All three gate commands green"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "C1",
+      "phase": 7,
+      "title": "Gmail receipt connector",
+      "priority": "P1",
+      "parallel": true,
+      "depends_on": [
+        "B1"
+      ],
+      "human_prereqs": [
+        "Gmail API enabled in GCP project",
+        "OAuth consent screen configured with gmail.readonly scope (testing mode, add self as test user)",
+        "OAuth Client (Web) created; GMAIL_OAUTH_CLIENT_ID + GMAIL_OAUTH_CLIENT_SECRET set in Secret Manager",
+        "Deploy /exchangeOAuthToken Cloud Function"
+      ],
+      "files": [
+        "maple-reflection/src/gmailConnector.ts",
+        "maple-reflection/src/receiptParser.ts",
+        "maple-reflection/test/receiptParser.test.ts",
+        "maple-reflection/test/fixtures/swiggy_receipt.txt",
+        "maple-reflection/test/fixtures/amazon_receipt.txt",
+        "maple-reflection/test/fixtures/zomato_receipt.txt",
+        "maple-reflection/test/fixtures/instamart_receipt.txt",
+        "app/src/main/java/com/finguard/ui/you/YouScreen.kt",
+        "app/src/main/java/com/finguard/ui/you/YouViewModel.kt",
+        "app/src/main/AndroidManifest.xml",
+        "app/src/main/java/com/finguard/ui/MainActivity.kt"
+      ],
+      "success_criteria": [
+        "receiptParser.ts parses Swiggy/Zomato/Amazon/Instamart receipt emails to normalized transactions",
+        "De-duplication by (amount\u00b15%, merchant, timestamp\u00b124h) against existing Firestore transactions",
+        "Connect Gmail button in YouScreen launches browser OAuth flow to gmail.readonly scope",
+        "Deep link maple://oauth/callback received by MainActivity, auth code passed to server",
+        "26 receiptParser tests green; TypeScript build clean; Android gate green",
+        "Blocked-human for OAuth client credentials + Cloud Function deploy"
+      ],
+      "passes": false,
+      "status": "blocked-human",
+      "iterations": 1
+    },
+    {
+      "id": "C2",
+      "phase": 7,
+      "title": "Google Calendar context connector",
+      "priority": "P1",
+      "parallel": true,
+      "depends_on": [
+        "B1",
+        "C1"
+      ],
+      "human_prereqs": [
+        "Google Calendar API enabled in GCP project",
+        "calendar.readonly scope added to OAuth consent screen (reuses Gmail OAuth client)"
+      ],
+      "files": [
+        "maple-reflection/src/calendarConnector.ts",
+        "maple-reflection/test/calendarConnector.test.ts",
+        "app/src/main/java/com/finguard/ui/guard/SpendingContextBuilder.kt",
+        "app/src/main/java/com/finguard/ui/you/YouScreen.kt"
+      ],
+      "success_criteria": [
+        "calendarConnector.ts: syncCalendarContextForUser writes events to context/{id} with kind:calendar",
+        "getRecentContextSlice returns \u00b17-day window for Guard",
+        "SpendingContextBuilder.Input.recentContext added and included in assembled context",
+        "Connect Calendar button in YouScreen uses same OAuth flow (state=calendar)",
+        "4 calendarConnector tests green; 59 TypeScript tests green; Android gate green",
+        "Blocked-human for Calendar API + calendar.readonly scope on consent screen"
+      ],
+      "passes": false,
+      "status": "blocked-human",
+      "iterations": 1
+    },
+    {
+      "id": "C3",
+      "phase": 7,
+      "title": "Account Aggregator connector (sandbox)",
+      "priority": "P1",
+      "parallel": false,
+      "depends_on": [
+        "B1"
+      ],
+      "human_prereqs": [
+        "Choose Setu or Finvu and create a developer/sandbox account",
+        "Obtain sandbox client credentials; set AA_CLIENT_ID + AA_CLIENT_SECRET in Secret Manager"
+      ],
+      "files": [
+        "maple-reflection/src/aaConnector.ts",
+        "maple-reflection/test/aaConnector.test.ts",
+        "maple-reflection/test/fixtures/aa_transactions.json"
+      ],
+      "success_criteria": [
+        "Integrates chosen aggregator sandbox: consent flow + data-fetch adapter",
+        "Normalizes AA financial data into transactions with source:aa",
+        "De-duplication vs SMS/Gmail entries by (amount, merchant, timestamp\u00b1window)",
+        "Tests against sandbox fixtures confirm normalized shape + de-dup",
+        "gate green; then blocked-human for sandbox credentials"
+      ],
+      "passes": false,
+      "status": "blocked-human",
+      "iterations": 1
+    },
+    {
+      "id": "C4",
+      "phase": 7,
+      "title": "Notion/Drive connector (decision-test first)",
+      "priority": "P2",
+      "parallel": false,
+      "depends_on": [
+        "B1"
+      ],
+      "human_prereqs": [
+        "User confirmation that a Notion/Drive connector changes a decision Maple makes (\u00a71.4 test)"
+      ],
+      "files": [],
+      "success_criteria": [
+        "Raise \u00a71.4 connector test question as blocked-human before building anything",
+        "Do not build until user confirms it changes a Maple decision"
+      ],
+      "passes": false,
+      "status": "blocked-human",
+      "iterations": 0
+    },
+    {
+      "id": "T4",
+      "phase": 8,
+      "title": "Wire spendingContext into Guard backend verdict",
+      "priority": "P0",
+      "parallel": false,
+      "depends_on": [
+        "T1"
+      ],
+      "files": [
+        "backend/cloud-run/src/index.js",
+        "backend/cloud-run/test/guardSession.test.js",
+        "backend/cloud-run/test/claudeClient.test.js"
+      ],
+      "success_criteria": [
+        "START_GUARD handler extracts spendingContext from message payload (null-safe for old clients)",
+        "GuardSession stores spendingContext and passes it to ClaudeClient.getVerdictForGuard()",
+        "GeminiClient removed from the verdict path; ClaudeClient used instead",
+        "Static GUARD_SYSTEM_PROMPT in claudeClient.js contains no user-specific data (cacheable)",
+        "toneHint modulates tone only \u2014 financial verdict invariant to emotion (tested)",
+        "4 guardSession tests + 4 claudeClient tests pass; 8 pre-existing LlmClient tests unbroken",
+        "npm run build exits 0; npm test passes all 16 tests"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "T1",
+      "phase": 8,
+      "title": "Provider-agnostic LlmClient in both backends",
+      "priority": "P0",
+      "parallel": false,
+      "depends_on": [],
+      "files": [
+        "maple-reflection/src/llmClient.ts",
+        "maple-reflection/src/reflection.ts",
+        "maple-reflection/test/llmClient.test.ts",
+        "backend/cloud-run/src/llmClient.js",
+        "backend/cloud-run/src/claudeClient.js",
+        "backend/cloud-run/test/llmClient.test.js"
+      ],
+      "success_criteria": [
+        "LlmClient class with constructor injection of completionFn exists in both backends",
+        "llmConfigFromEnv() reads LLM_PROVIDER / LLM_MODEL / LLM_BASE_URL / ANTHROPIC_API_KEY",
+        "Default provider is anthropic; throws for unknown providers",
+        "reflection.ts calls llmClient.complete() \u2014 no direct Anthropic SDK call at call site",
+        "claudeClient.js uses LlmClient via factory createClaudeClient()",
+        "8 maple-reflection tests pass; 8 fingaurd-guard node:test tests pass"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "T2",
+      "phase": 8,
+      "title": "On-demand /runReflection HTTPS endpoint with Firebase ID token auth",
+      "priority": "P0",
+      "parallel": false,
+      "depends_on": [
+        "T1",
+        "B1"
+      ],
+      "files": [
+        "maple-reflection/src/index.ts",
+        "maple-reflection/src/reflection.ts",
+        "maple-reflection/deploy.sh",
+        "maple-reflection/scheduler.sh",
+        "maple-reflection/test/runReflection.test.ts"
+      ],
+      "success_criteria": [
+        "POST /runReflection verifies Firebase Bearer ID token and returns 401/403 on failure",
+        "Reflects only caller uid \u2014 cannot trigger reflection for another user",
+        "Updates users/{uid}.lastReflectedAt via FieldValue.serverTimestamp()",
+        "Returns {status:'ok', factsUpdated:N, factsRetired:N}",
+        "deploy.sh targets project fingaurd-1b25e, region asia-south1, function runReflection",
+        "scheduler.sh replaced with no-op; nightly cron removed",
+        "10 auth/contract tests pass"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "T2b",
+      "phase": 8,
+      "title": "Founder 'Run reflection' button in YouScreen",
+      "priority": "P0",
+      "parallel": false,
+      "depends_on": [
+        "T2"
+      ],
+      "files": [
+        "app/src/main/java/com/finguard/ui/you/YouViewModel.kt",
+        "app/src/main/java/com/finguard/ui/you/YouScreen.kt",
+        "app/build.gradle.kts"
+      ],
+      "success_criteria": [
+        "ReflectionState sealed interface: Idle / Running / Done(factsUpdated, factsRetired) / Failed(message)",
+        "runReflection() in YouViewModel guards double-fire (Running state check)",
+        "Gets Firebase ID token via user.getIdToken(false).await()",
+        "POST to REFLECTION_ENDPOINT with Authorization: Bearer header",
+        "MapleBrainSection in YouScreen gated behind BuildConfig.DEBUG",
+        "BuildConfig.DEBUG available \u2014 buildConfig = true added to app/build.gradle.kts buildFeatures",
+        "3 gate commands green (assembleDebug + testDebugUnitTest + detekt)"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    },
+    {
+      "id": "T3",
+      "phase": 8,
+      "title": "Server-side /exchangeOAuthToken Cloud Function",
+      "priority": "P0",
+      "parallel": false,
+      "depends_on": [
+        "T1"
+      ],
+      "human_prereqs": [
+        "C1"
+      ],
+      "files": [
+        "maple-reflection/src/oauthExchange.ts",
+        "maple-reflection/src/index.ts",
+        "maple-reflection/test/oauthExchange.test.ts"
+      ],
+      "success_criteria": [
+        "validateExchangeRequest() throws ValidationError for missing/invalid uid, authCode, source, redirectUri",
+        "source must be 'gmail' or 'calendar'; rejects any other value",
+        "exchangeCodeForTokens() accepts injectable TokenFetcher for testability; defaults to real HTTPS POST",
+        "storeConnection() writes connected=true + hash to connections/{source}; full refreshToken to privateTokens/{source}",
+        "index.ts /exchangeOAuthToken: verifies ID token, validates body, rejects callerUid != body.uid, reads GMAIL_OAUTH_CLIENT_ID/SECRET from env",
+        "18 oauthExchange tests pass (10 validate + 3 tokenFetcher + 5 storeConnection)",
+        "tsc build clean; full suite 116/116 pass"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 2
+    },
+    {
+      "id": "T5",
+      "phase": 8,
+      "title": "MCP + skills self-extension layer in maple-reflection",
+      "priority": "P1",
+      "parallel": false,
+      "depends_on": [
+        "T1"
+      ],
+      "files": [
+        "maple-reflection/src/skills/types.ts",
+        "maple-reflection/src/skills/skillEngine.ts",
+        "maple-reflection/src/skills/skillStore.ts",
+        "maple-reflection/src/mcp/shelf.ts",
+        "maple-reflection/src/mcp/mcpRuntime.ts",
+        "maple-reflection/test/skillEngine.test.ts",
+        "maple-reflection/test/mcpShelf.test.ts"
+      ],
+      "success_criteria": [
+        "createSkill() always pins trustRung='suggest' regardless of caller input",
+        "improveSkill() appends outcome to skill.outcomes and bumps updatedAt",
+        "scoreSkill(): followed=1.0, ignored=0.0, unknown=0.5, empty outcomes=0",
+        "CURATED_SHELF has gmail-mcp and calendar-mcp; both requiresHumanAuth=true, trustRung='suggest'",
+        "findForCapability() matches by capability name",
+        "resolveCapability() for known capability returns HapRequest (type: AUTHORIZATION_REQUIRED) \u2014 never silent-attach",
+        "resolveCapability() for unknown capability returns resolved:false \u2014 never installs arbitrary MCP",
+        "16 new tests (8 skillEngine + 8 mcpShelf) pass; 116 total pass"
+      ],
+      "passes": true,
+      "status": "done",
+      "iterations": 1
+    }
+  ]
+}

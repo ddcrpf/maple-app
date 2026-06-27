@@ -39,20 +39,20 @@ val TextMuted = Color(0xFF8A7B6A)
 val Caution = Color(0xFFC75B3F)
 val InfoSlate = Color(0xFF5A7894)
 
-// LIGHT MODE — Sunny Park palette
-val SunCanvas = Color(0xFFFFFCF4)      // warm parchment white, morning sunlight
-val SunSurface = Color(0xFFFFF3D8)     // golden cream, sunlit surface
-val SunSoft = Color(0xFFFDE8B0)        // warm honey card background
-val SunLine = Color(0xFFEACC78)        // golden amber border
-val SunText = Color(0xFF1A1008)        // deep warm brown, near-black
-val SunTextMuted = Color(0xFF6A4825)   // warm chestnut brown
-val SunTextFaint = Color(0xFFA07848)   // golden-brown muted text
+// LIGHT MODE — Cool Sage palette (calm, tree-connected, not warm-parchment)
+val SunCanvas = Color(0xFFF4F7F5)      // cool off-white, sage-tinted
+val SunSurface = Color(0xFFECF0EE)     // cool stone-sage elevated surface
+val SunSoft = Color(0xFFE4EAE7)        // muted sage card background
+val SunLine = Color(0xFFBFCCC6)        // cool sage-grey hairline border
+val SunText = Color(0xFF181E16)        // cool near-black, slight green undertone
+val SunTextMuted = Color(0xFF4A5E52)   // cool forest-grey mid text
+val SunTextFaint = Color(0xFF8AA092)   // pale sage faint text
 val SunGreen = Color(0xFF2D7235)       // park grass green
 val SunGreenBright = Color(0xFF43A050) // bright spring leaf green
-val SunMapleRed = Color(0xFFA42C16)    // maple leaf red (deeper for light bg contrast)
+val SunMapleRed = Color(0xFFA42C16)    // maple leaf red
 val SunMapleGlow = Color(0xFFCB4520)   // maple orange-red glow
-val SunCaution = Color(0xFFC05010)     // warm amber-orange caution
-val SunInfoSlate = Color(0xFF2B5F96)   // sky blue (looking up through maple leaves)
+val SunCaution = Color(0xFFC05010)     // caution amber
+val SunInfoSlate = Color(0xFF2B5F96)   // sky blue
 
 @Immutable
 data class MapleColors(
@@ -115,12 +115,12 @@ val MapleDarkColors = MapleColors(
 )
 
 val MapleLightColors = MapleColors(
-    // Warm surfaces — golden honey tones
+    // Cool sage surfaces — calm, tree-connected
     barkDeep = SunCanvas,
     bark = SunCanvas,
     barkSoft = SunSoft,
     barkLine = SunLine,
-    // Maple brand (kept intentionally vivid — it IS the maple)
+    // Maple brand (kept vivid — it IS the maple)
     mapleCore = SunMapleRed,
     mapleDeep = Color(0xFF7A1E10),
     mapleGlow = SunMapleGlow,

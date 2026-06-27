@@ -20,6 +20,10 @@ enum class Verdict {
     APPROVE, DENY, DEFER
 }
 
+enum class VerdictOutcome {
+    UNKNOWN, FOLLOWED, IGNORED
+}
+
 enum class InputMode {
     VOICE, TEXT
 }
@@ -38,5 +42,6 @@ data class GuardVerdict(
     val orderPlaced: Boolean = false,
     val orderId: String? = null,
     val orderTotal: Double? = null,
-    val canOrderViaInstamart: Boolean = false
+    val canOrderViaInstamart: Boolean = false,
+    val outcome: VerdictOutcome = VerdictOutcome.UNKNOWN
 )

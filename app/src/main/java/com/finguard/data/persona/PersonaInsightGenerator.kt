@@ -1,5 +1,9 @@
 package com.finguard.data.persona
 
+import com.finguard.data.mind.MindFact
+import com.finguard.data.mind.MindFactSource
+import com.finguard.data.mind.MindFactType
+import com.finguard.data.mind.MindRepository
 import com.finguard.ui.money.Transaction
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
@@ -13,11 +17,10 @@ class PersonaInsightGenerator(
 ) {
     suspend fun generate(transactions: List<Transaction>, uid: String) {
         val debits = transactions.filter { it.type == "debit" }
-        if (debits.size < 3) return  // not enough data yet
+        if (debits.size < 3) return
 
         val insights = mutableListOf<Pair<String, Map<String, Any>>>()
 
-        // 1. Top spending category
         val topCategory = debits.groupBy { it.category }
             .maxByOrNull { (_, txns) -> txns.sumOf { it.amount } }
         if (topCategory != null) {
@@ -31,11 +34,9 @@ class PersonaInsightGenerator(
             ))
         }
 
-        // 2. Time-of-day pattern
         val zone = ZoneId.systemDefault()
         val eveningCount = debits.count { txn ->
-            val hour = Instant.ofEpochMilli(txn.timestamp).atZone(zone).hour
-            hour >= 18
+            Instant.ofEpochMilli(txn.timestamp).atZone(zone).hour >= 18
         }
         if (eveningCount.toFloat() / debits.size > 0.55f) {
             insights.add("insight_time_of_day" to mapOf(
@@ -46,7 +47,6 @@ class PersonaInsightGenerator(
             ))
         }
 
-        // 3. Food delivery frequency
         val foodDeliveryCount = debits.count { it.category == "food_delivery" }
         if (foodDeliveryCount >= 4) {
             insights.add("insight_food_delivery" to mapOf(
@@ -57,7 +57,6 @@ class PersonaInsightGenerator(
             ))
         }
 
-        // 4. Merchant loyalty — any merchant appearing 3+ times
         val frequentMerchant = debits.groupBy { it.merchant }
             .filter { (_, txns) -> txns.size >= 3 }
             .maxByOrNull { (_, txns) -> txns.size }
@@ -71,7 +70,6 @@ class PersonaInsightGenerator(
             ))
         }
 
-        // 5. Weekend vs weekday spend
         val weekendSpend = debits.filter { txn ->
             val cal = Calendar.getInstance().apply { timeInMillis = txn.timestamp }
             val dow = cal.get(Calendar.DAY_OF_WEEK)
@@ -83,7 +81,7 @@ class PersonaInsightGenerator(
             dow != Calendar.SATURDAY && dow != Calendar.SUNDAY
         }.sumOf { it.amount }
 
-        val weekendDays = 2f * 4  // approx 8 weekend days in a month
+        val weekendDays = 2f * 4
         val weekdayDays = 22f
         val avgWeekend = if (weekendDays > 0) weekendSpend / weekendDays else 0.0
         val avgWeekday = if (weekdayDays > 0) weekdaySpend / weekdayDays else 0.0
@@ -97,7 +95,6 @@ class PersonaInsightGenerator(
             ))
         }
 
-        // Write all insights to Firestore (merge so re-runs update rather than duplicate)
         insights.forEach { (id, data) ->
             try {
                 firestore.collection("users").document(uid)
@@ -105,8 +102,87 @@ class PersonaInsightGenerator(
                     .set(data, SetOptions.merge())
                     .await()
             } catch (e: Exception) {
-                // non-critical — insights are best-effort
+                // non-critical
             }
+        }
+    }
+
+    companion object {
+        suspend fun coldStartSeedIfEmpty(
+            uid: String,
+            transactions: List<Transaction>,
+            mindRepository: MindRepository
+        ) {
+            val existing = mindRepository.readAll(uid)
+            if (existing.isNotEmpty()) return
+            val facts = generateMindFacts(transactions)
+            facts.forEach { mindRepository.writeFact(uid, it) }
+        }
+
+        fun generateMindFacts(transactions: List<Transaction>): List<MindFact> {
+            val debits = transactions.filter { it.type == "debit" }
+            if (debits.size < 3) return emptyList()
+
+            val facts = mutableListOf<MindFact>()
+
+            val topCategory = debits.groupBy { it.category }
+                .maxByOrNull { (_, txns) -> txns.sumOf { it.amount } }
+            if (topCategory != null) {
+                val (cat, txns) = topCategory
+                val total = txns.sumOf { it.amount }
+                facts.add(MindFact(
+                    id = "seed_top_category",
+                    type = MindFactType.PATTERN,
+                    statement = "Top spend this month is ${cat.replace("_", " ")} (₹${total.toLong()})",
+                    confidence = 0.6,
+                    source = MindFactSource.REFLECTION,
+                    editableByUser = true
+                ))
+            }
+
+            val zone = ZoneId.systemDefault()
+            val eveningCount = debits.count { txn ->
+                Instant.ofEpochMilli(txn.timestamp).atZone(zone).hour >= 18
+            }
+            if (eveningCount.toFloat() / debits.size > 0.55f) {
+                facts.add(MindFact(
+                    id = "seed_time_of_day",
+                    type = MindFactType.PATTERN,
+                    statement = "Tends to spend in the evenings (${(eveningCount.toFloat() / debits.size * 100).toInt()}% of purchases after 6pm)",
+                    confidence = 0.55,
+                    source = MindFactSource.REFLECTION,
+                    editableByUser = true
+                ))
+            }
+
+            val foodDeliveryCount = debits.count { it.category == "food_delivery" }
+            if (foodDeliveryCount >= 4) {
+                facts.add(MindFact(
+                    id = "seed_food_delivery",
+                    type = MindFactType.PATTERN,
+                    statement = "Food delivery is a recurring habit ($foodDeliveryCount times this month)",
+                    confidence = 0.65,
+                    source = MindFactSource.REFLECTION,
+                    editableByUser = true
+                ))
+            }
+
+            val frequentMerchant = debits.groupBy { it.merchant }
+                .filter { (_, txns) -> txns.size >= 3 }
+                .maxByOrNull { (_, txns) -> txns.size }
+            if (frequentMerchant != null) {
+                val (merchant, txns) = frequentMerchant
+                facts.add(MindFact(
+                    id = "seed_merchant_${merchant.replace(" ", "_").lowercase()}",
+                    type = MindFactType.PATTERN,
+                    statement = "Regular at $merchant (${txns.size} orders this month)",
+                    confidence = 0.7,
+                    source = MindFactSource.REFLECTION,
+                    editableByUser = true
+                ))
+            }
+
+            return facts
         }
     }
 }

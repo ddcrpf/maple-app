@@ -23,43 +23,91 @@ class FinGuardMessagingService : FirebaseMessagingService() {
     }
 
     override fun onMessageReceived(message: RemoteMessage) {
+        val spec = NotificationPayloadBuilder.buildSpec(message.data)
+        if (spec != null) {
+            showTypedNotification(spec)
+            return
+        }
         val title = message.notification?.title ?: return
         val body = message.notification?.body ?: return
-        showNotification(title, body)
+        showNotification(CHANNEL_BRIEFING, "Maple", title, body, NOTIFICATION_BRIEFING)
     }
 
-    private fun showNotification(title: String, body: String) {
+    private fun showTypedNotification(spec: NotificationPayloadBuilder.Spec) {
+        showNotification(spec.channelId, spec.channelName, spec.title, spec.body, spec.notificationId)
+    }
+
+    private fun showNotification(
+        channelId: String,
+        channelName: String,
+        title: String,
+        body: String,
+        notificationId: Int
+    ) {
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-        val channel = NotificationChannel(
-            CHANNEL_ID,
-            "Morning Briefing",
-            NotificationManager.IMPORTANCE_DEFAULT
-        ).apply { description = "Daily financial summary at 8am" }
+        val channel = NotificationChannel(channelId, channelName, NotificationManager.IMPORTANCE_HIGH)
         manager.createNotificationChannel(channel)
 
         val intent = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
         val pendingIntent = PendingIntent.getActivity(
-            this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            this, notificationId, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val notification = NotificationCompat.Builder(this, CHANNEL_ID)
+        val notification = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
-            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
             .build()
 
-        manager.notify(NOTIFICATION_ID, notification)
+        manager.notify(notificationId, notification)
     }
 
     companion object {
-        const val CHANNEL_ID = "morning_briefing"
-        private const val NOTIFICATION_ID = 1001
+        const val CHANNEL_BRIEFING = "maple_briefing"
+        private const val NOTIFICATION_BRIEFING = 1001
+    }
+}
+
+object NotificationPayloadBuilder {
+
+    data class Spec(
+        val channelId: String,
+        val channelName: String,
+        val title: String,
+        val body: String,
+        val notificationId: Int
+    )
+
+    fun buildSpec(data: Map<String, String>): Spec? = when (data["type"]) {
+        "SALARY_DAY" -> Spec(
+            channelId = "maple_salary_day",
+            channelName = "Salary Day",
+            title = data["title"] ?: "Salary day — fresh start",
+            body = data["body"] ?: "Budget reset. Let's make it count.",
+            notificationId = 2001
+        )
+        "WEEKLY_PULSE" -> Spec(
+            channelId = "maple_weekly_pulse",
+            channelName = "Weekly Pulse",
+            title = data["title"] ?: "Weekly check-in",
+            body = data["body"] ?: "How's the week looking?",
+            notificationId = 2002
+        )
+        "BUDGET_WARNING" -> Spec(
+            channelId = "maple_budget_warning",
+            channelName = "Budget Alert",
+            title = data["title"] ?: "Heads up",
+            body = data["body"] ?: "You're close to your limit for this category.",
+            notificationId = 2003
+        )
+        else -> null
     }
 }

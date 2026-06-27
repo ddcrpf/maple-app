@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import com.finguard.ui.maple.theme.MapleTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,11 +40,11 @@ fun AnalyticsScreen(viewModel: AnalyticsViewModel = hiltViewModel()) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column {
-                    Text("Analytics", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text("Analytics", style = MapleTheme.type.h2, fontWeight = FontWeight.Bold)
                     Text(
                         "${state.txnCount} transactions",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MapleTheme.type.body,
+                        color = MapleTheme.colors.onCanvasMuted
                     )
                 }
                 MonthSelector(
@@ -68,8 +69,8 @@ fun AnalyticsScreen(viewModel: AnalyticsViewModel = hiltViewModel()) {
                 Box(Modifier.fillMaxWidth().height(200.dp), contentAlignment = Alignment.Center) {
                     Text(
                         "No transactions for this month.\nUse the sync button in Transactions to import recent spending.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MapleTheme.type.body,
+                        color = MapleTheme.colors.onCanvasMuted,
                         textAlign = TextAlign.Center
                     )
                 }
@@ -103,7 +104,7 @@ private fun MonthSelector(month: YearMonth, onPrev: () -> Unit, onNext: () -> Un
         }
         Text(
             month.format(DateTimeFormatter.ofPattern("MMM yyyy")),
-            style = MaterialTheme.typography.labelLarge,
+            style = MapleTheme.type.label,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.width(72.dp),
             textAlign = TextAlign.Center
@@ -122,7 +123,7 @@ private fun MonthSelector(month: YearMonth, onPrev: () -> Unit, onNext: () -> Un
 private fun SummaryCard(state: AnalyticsState) {
     val fraction = if (state.totalBudget > 0) (state.totalSpent / state.totalBudget).toFloat().coerceIn(0f, 1f) else 0f
     val barColor = when {
-        fraction > 0.85f -> MaterialTheme.colorScheme.error
+        fraction > 0.85f -> MapleTheme.colors.caution
         fraction > 0.65f -> Color(0xFFF59E0B)
         else -> Color(0xFF22C55E)
     }
@@ -131,15 +132,15 @@ private fun SummaryCard(state: AnalyticsState) {
         Column(modifier = Modifier.padding(20.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Column {
-                    Text("Total spent", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("₹${state.totalSpent.toLong()}", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text("Total spent", style = MapleTheme.type.label, color = MapleTheme.colors.onCanvasMuted)
+                    Text("₹${state.totalSpent.toLong()}", style = MapleTheme.type.h2, fontWeight = FontWeight.Bold)
                 }
                 if (state.totalBudget > 0) {
                     Column(horizontalAlignment = Alignment.End) {
-                        Text("of budget", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("of budget", style = MapleTheme.type.label, color = MapleTheme.colors.onCanvasMuted)
                         Text(
                             "${(fraction * 100).toInt()}%",
-                            style = MaterialTheme.typography.headlineMedium,
+                            style = MapleTheme.type.h2,
                             fontWeight = FontWeight.Bold,
                             color = barColor
                         )
@@ -152,13 +153,13 @@ private fun SummaryCard(state: AnalyticsState) {
                     progress = { fraction },
                     modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
                     color = barColor,
-                    trackColor = MaterialTheme.colorScheme.surfaceVariant
+                    trackColor = MapleTheme.colors.barkSoft
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
                     "₹${(state.totalBudget - state.totalSpent).coerceAtLeast(0.0).toLong()} remaining of ₹${state.totalBudget.toLong()}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MapleTheme.type.caption,
+                    color = MapleTheme.colors.onCanvasMuted
                 )
             }
         }
@@ -170,7 +171,7 @@ private fun CategorySection(breakdown: List<CategorySpend>) {
     val maxAmount = breakdown.maxOf { it.amount }
 
     Column {
-        Text("By category", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Text("By category", style = MapleTheme.type.title, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(12.dp))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -197,18 +198,18 @@ private fun CategoryBar(item: CategorySpend, maxAmount: Double) {
                 Text(categoryEmoji(item.category), fontSize = 16.sp)
                 Text(
                     item.category.replace("_", " ").replaceFirstChar { it.uppercase() },
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MapleTheme.type.body,
                     fontWeight = FontWeight.Medium
                 )
                 Text(
                     "${item.count}x",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MapleTheme.type.caption,
+                    color = MapleTheme.colors.onCanvasMuted
                 )
             }
             Text(
                 "₹${item.amount.toLong()}",
-                style = MaterialTheme.typography.bodyMedium,
+                style = MapleTheme.type.body,
                 fontWeight = FontWeight.SemiBold
             )
         }
@@ -218,7 +219,7 @@ private fun CategoryBar(item: CategorySpend, maxAmount: Double) {
                 .fillMaxWidth()
                 .height(6.dp)
                 .clip(RoundedCornerShape(3.dp))
-                .background(MaterialTheme.colorScheme.surfaceVariant)
+                .background(MapleTheme.colors.barkSoft)
         ) {
             Box(
                 modifier = Modifier
@@ -234,7 +235,7 @@ private fun CategoryBar(item: CategorySpend, maxAmount: Double) {
 @Composable
 private fun MerchantSection(merchants: List<MerchantSpend>) {
     Column {
-        Text("Top merchants", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Text("Top merchants", style = MapleTheme.type.title, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(12.dp))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -245,32 +246,32 @@ private fun MerchantSection(merchants: List<MerchantSpend>) {
                     ) {
                         Box(
                             modifier = Modifier.size(28.dp).clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.primaryContainer),
+                                .background(MapleTheme.colors.surface),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
                                 "${index + 1}",
-                                style = MaterialTheme.typography.labelSmall,
+                                style = MapleTheme.type.caption,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                                color = MapleTheme.colors.onCanvas
                             )
                         }
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
                                 merchant.merchant.replaceFirstChar { it.uppercase() }.take(28),
-                                style = MaterialTheme.typography.bodyMedium,
+                                style = MapleTheme.type.body,
                                 fontWeight = FontWeight.Medium
                             )
                             Text(
                                 "${merchant.count} transaction${if (merchant.count > 1) "s" else ""}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                style = MapleTheme.type.caption,
+                                color = MapleTheme.colors.onCanvasMuted
                             )
                         }
                         Text(
                             "₹${merchant.amount.toLong()}",
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MapleTheme.type.body,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
@@ -287,7 +288,7 @@ private fun DailySpendChart(dailySpend: Map<Int, Double>, month: YearMonth) {
     val maxSpend = dailySpend.values.maxOrNull()?.takeIf { it > 0 } ?: 1.0
 
     Column {
-        Text("Daily spending", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Text("Daily spending", style = MapleTheme.type.title, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(12.dp))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -300,8 +301,8 @@ private fun DailySpendChart(dailySpend: Map<Int, Double>, month: YearMonth) {
                         val amount = dailySpend[day] ?: 0.0
                         val fraction = (amount / maxSpend).toFloat().coerceIn(0f, 1f)
                         val color = when {
-                            amount == 0.0 -> MaterialTheme.colorScheme.surfaceVariant
-                            fraction > 0.85f -> MaterialTheme.colorScheme.error
+                            amount == 0.0 -> MapleTheme.colors.barkSoft
+                            fraction > 0.85f -> MapleTheme.colors.caution
                             fraction > 0.5f -> Color(0xFFF59E0B)
                             else -> Color(0xFF22C55E)
                         }
@@ -316,9 +317,9 @@ private fun DailySpendChart(dailySpend: Map<Int, Double>, month: YearMonth) {
                 }
                 Spacer(Modifier.height(4.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("1", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("${daysInMonth / 2}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("$daysInMonth", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("1", style = MapleTheme.type.caption, color = MapleTheme.colors.onCanvasMuted)
+                    Text("${daysInMonth / 2}", style = MapleTheme.type.caption, color = MapleTheme.colors.onCanvasMuted)
+                    Text("$daysInMonth", style = MapleTheme.type.caption, color = MapleTheme.colors.onCanvasMuted)
                 }
                 if (dailySpend.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))
@@ -326,8 +327,8 @@ private fun DailySpendChart(dailySpend: Map<Int, Double>, month: YearMonth) {
                     if (maxDay != null) {
                         Text(
                             "Highest spend: Day ${maxDay.key} — ₹${maxDay.value.toLong()}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MapleTheme.type.caption,
+                            color = MapleTheme.colors.onCanvasMuted
                         )
                     }
                 }

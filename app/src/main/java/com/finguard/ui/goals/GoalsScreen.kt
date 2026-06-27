@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import com.finguard.ui.maple.theme.MapleTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -70,18 +71,18 @@ fun GoalsScreen(navController: NavController? = null, viewModel: GoalsViewModel 
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column {
-                    Text("Savings Goals", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text("Savings Goals", style = MapleTheme.type.h2, fontWeight = FontWeight.Bold)
                     if (state.monthlySavingsRate > 0) {
                         Text(
                             "Saving ~₹${state.monthlySavingsRate.roundToLong()} this month",
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MapleTheme.type.body,
                             color = Color(0xFF22C55E)
                         )
                     } else {
                         Text(
                             "Set up your budget to track savings",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MapleTheme.type.body,
+                            color = MapleTheme.colors.onCanvasMuted
                         )
                     }
                 }
@@ -116,12 +117,12 @@ private fun EmptyGoalsState(onAdd: () -> Unit) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text("🎯", fontSize = 48.sp)
             Spacer(Modifier.height(16.dp))
-            Text("No goals yet", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text("No goals yet", style = MapleTheme.type.title, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(8.dp))
             Text(
                 "Create a goal — MacBook, vacation, emergency fund — and track your progress.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MapleTheme.type.caption,
+                color = MapleTheme.colors.onCanvasMuted,
                 textAlign = TextAlign.Center
             )
             Spacer(Modifier.height(24.dp))
@@ -140,7 +141,7 @@ private fun GoalCard(
     val progressColor = when {
         goal.isComplete -> Color(0xFF22C55E)
         goal.progressFraction > 0.6f -> Color(0xFF3B82F6)
-        else -> MaterialTheme.colorScheme.primary
+        else -> MapleTheme.colors.mapleCore
     }
 
     Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
@@ -153,16 +154,16 @@ private fun GoalCard(
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(goal.emoji, fontSize = 32.sp)
                     Column {
-                        Text(goal.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text(goal.name, style = MapleTheme.type.title, fontWeight = FontWeight.Bold)
                         Text(
                             "₹${goal.currentAmount.roundToLong()} of ₹${goal.targetAmount.roundToLong()}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MapleTheme.type.caption,
+                            color = MapleTheme.colors.onCanvasMuted
                         )
                     }
                 }
                 IconButton(onClick = onDelete, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.Filled.Delete, contentDescription = "Delete", modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(Icons.Filled.Delete, contentDescription = "Delete", modifier = Modifier.size(16.dp), tint = MapleTheme.colors.onCanvasMuted)
                 }
             }
 
@@ -174,7 +175,7 @@ private fun GoalCard(
                     .fillMaxWidth()
                     .height(10.dp)
                     .clip(RoundedCornerShape(5.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .background(MapleTheme.colors.barkSoft)
             ) {
                 Box(
                     modifier = Modifier
@@ -187,14 +188,14 @@ private fun GoalCard(
             Spacer(Modifier.height(4.dp))
             Text(
                 "${(goal.progressFraction * 100).toInt()}% saved",
-                style = MaterialTheme.typography.labelSmall,
+                style = MapleTheme.type.caption,
                 color = progressColor,
                 fontWeight = FontWeight.SemiBold
             )
 
             if (goal.isComplete) {
                 Spacer(Modifier.height(12.dp))
-                Text("Goal reached!", style = MaterialTheme.typography.bodyMedium, color = Color(0xFF22C55E), fontWeight = FontWeight.Bold)
+                Text("Goal reached!", style = MapleTheme.type.body, color = Color(0xFF22C55E), fontWeight = FontWeight.Bold)
             } else {
                 Spacer(Modifier.height(12.dp))
                 InsightRow(goal = goal, monthlySavingsRate = monthlySavingsRate)
@@ -245,14 +246,14 @@ private fun InsightRow(goal: Goal, monthlySavingsRate: Double) {
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(timelineText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(timelineText, style = MapleTheme.type.caption, color = MapleTheme.colors.onCanvasMuted)
         if (nudgeText != null) {
-            Text(nudgeText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            Text(nudgeText, style = MapleTheme.type.caption, color = MapleTheme.colors.mapleCore)
         }
         Text(
             "₹${goal.remaining.roundToLong()} still needed",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MapleTheme.type.caption,
+            color = MapleTheme.colors.onCanvasMuted
         )
     }
 }
@@ -282,11 +283,11 @@ private fun CreateGoalSheet(
                 .padding(bottom = 48.dp)
                 .imePadding()
         ) {
-            Text("New goal", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("New goal", style = MapleTheme.type.h2, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(20.dp))
 
             // Emoji picker
-            Text("Pick an icon", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Pick an icon", style = MapleTheme.type.label, color = MapleTheme.colors.onCanvasMuted)
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 emojiOptions.forEach { e ->
@@ -294,7 +295,7 @@ private fun CreateGoalSheet(
                         modifier = Modifier
                             .size(40.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .background(if (emoji == e) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant),
+                            .background(if (emoji == e) MapleTheme.colors.surface else MapleTheme.colors.barkSoft),
                         contentAlignment = Alignment.Center
                     ) {
                         TextButton(onClick = { emoji = e }, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(0.dp)) {
@@ -325,7 +326,7 @@ private fun CreateGoalSheet(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Switch(checked = hasDate, onCheckedChange = { hasDate = it })
                 Spacer(Modifier.width(12.dp))
-                Text("Set a target date", style = MaterialTheme.typography.bodyMedium)
+                Text("Set a target date", style = MapleTheme.type.body)
             }
             if (hasDate) {
                 Spacer(Modifier.height(8.dp))
@@ -360,8 +361,8 @@ private fun CreateGoalSheet(
                 Spacer(Modifier.height(8.dp))
                 Text(
                     error,
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodySmall
+                    color = MapleTheme.colors.caution,
+                    style = MapleTheme.type.caption
                 )
             }
 
@@ -394,7 +395,7 @@ private fun AddMoneySheet(onDismiss: () -> Unit, onAdd: (Double) -> Unit) {
                 .padding(bottom = 48.dp)
                 .imePadding()
         ) {
-            Text("Add money to goal", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Add money to goal", style = MapleTheme.type.h2, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(20.dp))
             OutlinedTextField(
                 value = amount,

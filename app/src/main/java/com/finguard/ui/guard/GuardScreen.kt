@@ -12,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import com.finguard.ui.maple.theme.MapleTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -38,7 +39,7 @@ fun GuardScreen(navController: NavController? = null, viewModel: GuardViewModel 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(MapleTheme.colors.canvas)
     ) {
         when (uiState) {
             is GuardUiState.Idle -> IdleState(viewModel, micPermission, onBack = { navController?.popBackStack() })
@@ -69,17 +70,17 @@ private fun IdleState(viewModel: GuardViewModel, micPermission: com.google.accom
                     micPermission.launchPermissionRequest()
                 }
             },
-            modifier = Modifier.size(120.dp).background(MaterialTheme.colorScheme.primary, CircleShape),
+            modifier = Modifier.size(120.dp).background(MapleTheme.colors.mapleCore, CircleShape),
             shape = CircleShape,
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+            colors = ButtonDefaults.buttonColors(containerColor = MapleTheme.colors.mapleCore)
         ) {
-            Icon(Icons.Filled.Mic, contentDescription = "Mic", modifier = Modifier.size(60.dp), tint = MaterialTheme.colorScheme.onPrimary)
+            Icon(Icons.Filled.Mic, contentDescription = "Mic", modifier = Modifier.size(60.dp), tint = MapleTheme.colors.cream)
         }
 
         Spacer(modifier = Modifier.height(32.dp))
-        Text("Tap to record your spending", style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        Text("Tap to record your spending", style = MapleTheme.type.h2, textAlign = TextAlign.Center)
         Spacer(modifier = Modifier.height(24.dp))
-        TextButton(onClick = onBack) { Text("Back to dashboard", color = MaterialTheme.colorScheme.primary) }
+        TextButton(onClick = onBack) { Text("Back to dashboard", color = MapleTheme.colors.mapleCore) }
     }
 }
 
@@ -107,28 +108,28 @@ private fun RecordingState(state: GuardUiState.Recording, viewModel: GuardViewMo
         Box(
             modifier = Modifier
                 .size(pulseSize)
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.3f), CircleShape),
+                .background(MapleTheme.colors.mapleCore.copy(alpha = 0.3f), CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 Icons.Filled.Mic,
                 contentDescription = "Recording",
                 modifier = Modifier.size(50.dp),
-                tint = MaterialTheme.colorScheme.primary
+                tint = MapleTheme.colors.mapleCore
             )
         }
 
         Spacer(modifier = Modifier.height(24.dp))
-        Text("🎤 Recording...", style = MaterialTheme.typography.headlineSmall)
-        Text("${recordingDuration / 10}s", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline)
+        Text("🎤 Recording...", style = MapleTheme.type.h2)
+        Text("${recordingDuration / 10}s", style = MapleTheme.type.caption, color = MapleTheme.colors.onCanvasMuted)
 
         Spacer(modifier = Modifier.height(32.dp))
         if (state.transcript.isNotEmpty()) {
             Card(modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp), shape = RoundedCornerShape(12.dp)) {
-                Text("Real-time: ${state.transcript}", modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
+                Text("Real-time: ${state.transcript}", modifier = Modifier.padding(16.dp), style = MapleTheme.type.caption)
             }
         } else {
-            Text("(Speak now...)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline)
+            Text("(Speak now...)", style = MapleTheme.type.caption, color = MapleTheme.colors.onCanvasMuted)
         }
 
         Spacer(modifier = Modifier.weight(1f))
@@ -152,7 +153,7 @@ private fun ProcessingState(state: GuardUiState.Processing) {
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             repeat(3) { i ->
-                Box(modifier = Modifier.size(12.dp).background(if (i < dotCount) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0.3f), CircleShape))
+                Box(modifier = Modifier.size(12.dp).background(if (i < dotCount) MapleTheme.colors.mapleCore else MapleTheme.colors.mapleCore.copy(alpha = 0.3f), CircleShape))
             }
         }
         Spacer(modifier = Modifier.height(32.dp))
@@ -165,19 +166,19 @@ private fun ProcessingState(state: GuardUiState.Processing) {
             else -> "⏳ Getting verdict..."
         }
 
-        Text(statusText, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        Text(statusText, style = MapleTheme.type.h2, textAlign = TextAlign.Center)
 
         // Show elapsed time
         Spacer(modifier = Modifier.height(16.dp))
-        Text("${elapsedSeconds}s", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline)
+        Text("${elapsedSeconds}s", style = MapleTheme.type.caption, color = MapleTheme.colors.onCanvasMuted)
 
         // Timeout warning after 30 seconds
         if (elapsedSeconds > 30) {
             Spacer(modifier = Modifier.height(24.dp))
             Text(
                 "⚠️ Taking longer than expected...",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.error,
+                style = MapleTheme.type.caption,
+                color = MapleTheme.colors.caution,
                 textAlign = TextAlign.Center
             )
         }
@@ -191,16 +192,16 @@ private fun VerdictState(state: GuardUiState.VerdictDisplay, viewModel: GuardVie
             "calm" -> Color(0xFF9CA3AF); "eager" -> Color(0xFF3B82F6); "urgent" -> Color(0xFFF59E0B); "desperate" -> Color(0xFFEF4444); "uncertain" -> Color(0xFFA78BFA); else -> Color.Gray
         }
         Surface(shape = RoundedCornerShape(16.dp), color = emotionColor.copy(alpha = 0.2f)) {
-            Text("${state.verdict.detectedEmotion.replaceFirstChar { it.uppercase() }} (${(state.verdict.emotionConfidence * 100).toInt()}%)", modifier = Modifier.padding(8.dp, 4.dp), color = emotionColor, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+            Text("${state.verdict.detectedEmotion.replaceFirstChar { it.uppercase() }} (${(state.verdict.emotionConfidence * 100).toInt()}%)", modifier = Modifier.padding(8.dp, 4.dp), color = emotionColor, style = MapleTheme.type.caption, fontWeight = FontWeight.Bold)
         }
         Spacer(modifier = Modifier.height(24.dp))
         val verdictColor = when (state.verdict.verdict) { "APPROVE" -> Color(0xFF2D8659); "DENY" -> Color(0xFFDC2626); else -> Color(0xFFF59E0B) }
-        Text(state.verdict.verdict, style = MaterialTheme.typography.displaySmall, color = verdictColor, fontWeight = FontWeight.Bold)
+        Text(state.verdict.verdict, style = MapleTheme.type.display, color = verdictColor, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(24.dp))
         Card(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp), shape = RoundedCornerShape(12.dp)) {
-            Text(state.verdict.reasoning, modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.bodyMedium)
+            Text(state.verdict.reasoning, modifier = Modifier.padding(16.dp), style = MapleTheme.type.body)
         }
-        Text("Instead: ${state.verdict.alternative}", modifier = Modifier.fillMaxWidth().padding(12.dp), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+        Text("Instead: ${state.verdict.alternative}", modifier = Modifier.fillMaxWidth().padding(12.dp), style = MapleTheme.type.caption, textAlign = TextAlign.Center)
         Spacer(modifier = Modifier.weight(1f))
         Button(onClick = { viewModel.cancel(); onDone() }, modifier = Modifier.fillMaxWidth()) { Text("Theek hai") }
     }
@@ -209,7 +210,7 @@ private fun VerdictState(state: GuardUiState.VerdictDisplay, viewModel: GuardVie
 @Composable
 private fun OrderingState(state: GuardUiState.Ordering) {
     Column(modifier = Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        Text("Placing order...", style = MaterialTheme.typography.headlineSmall)
+        Text("Placing order...", style = MapleTheme.type.h2)
         Spacer(modifier = Modifier.height(32.dp))
         val steps = listOf("Finding products", "Adding to cart", "Confirming items", "Placing order")
         steps.forEachIndexed { index, step ->
@@ -218,7 +219,7 @@ private fun OrderingState(state: GuardUiState.Ordering) {
                     if (index < state.progress) Text("✓", color = Color.White, fontWeight = FontWeight.Bold)
                 }
                 Spacer(modifier = Modifier.width(16.dp))
-                Text(step, style = MaterialTheme.typography.bodyMedium)
+                Text(step, style = MapleTheme.type.body)
             }
         }
     }
@@ -227,9 +228,9 @@ private fun OrderingState(state: GuardUiState.Ordering) {
 @Composable
 private fun ErrorState(state: GuardUiState.Error, viewModel: GuardViewModel, onBack: () -> Unit = {}) {
     Column(modifier = Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        Text("Oops!", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.error)
+        Text("Oops!", style = MapleTheme.type.h1, color = MapleTheme.colors.caution)
         Spacer(modifier = Modifier.height(16.dp))
-        Text(state.message, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+        Text(state.message, style = MapleTheme.type.body, textAlign = TextAlign.Center)
         Spacer(modifier = Modifier.height(32.dp))
         Button(onClick = { viewModel.cancel() }) { Text("Try Again") }
         Spacer(modifier = Modifier.height(8.dp))

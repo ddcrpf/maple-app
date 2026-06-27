@@ -1,11 +1,16 @@
 package com.finguard.ui
 
 import android.Manifest
+import android.app.AppOpsManager
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.os.Process
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import android.app.AlertDialog
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -72,6 +77,21 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.messaging.FirebaseMessaging
 import dagger.hilt.android.AndroidEntryPoint
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONObject
+
+private const val OAUTH_REDIRECT_URI =
+    "https://asia-south1-fingaurd-1b25e.cloudfunctions.net/handleOAuthCallback"
+private const val EXCHANGE_ENDPOINT =
+    "https://asia-south1-fingaurd-1b25e.cloudfunctions.net/exchangeOAuthToken"
 
 private val BOTTOM_NAV_ROUTES = setOf(
     Route.HOME, Route.MONEY, Route.GROW, Route.YOU
@@ -85,6 +105,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         registerFcmToken()
         requestNotificationPermission()
+        requestUsageStatsPermissionIfNeeded()
+        handleOAuthCallbackIntent(intent)
         val prefs = getSharedPreferences("maple_prefs", MODE_PRIVATE)
         setContent {
             var isDark by remember { mutableStateOf(prefs.getBoolean("dark_theme", false)) }
@@ -202,6 +224,66 @@ class MainActivity : ComponentActivity() {
                 .collection("users").document(uid)
                 .update("fcmToken", token)
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleOAuthCallbackIntent(intent)
+    }
+
+    private fun handleOAuthCallbackIntent(intent: Intent?) {
+        val data = intent?.data ?: return
+        if (data.scheme != "maple" || data.host != "oauth") return
+        val code = data.getQueryParameter("code") ?: return
+        val source = data.getQueryParameter("state") ?: return
+        val uid = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid ?: return
+        sendOAuthCodeToServer(uid, code, source)
+    }
+
+    private fun sendOAuthCodeToServer(uid: String, authCode: String, source: String) {
+        val user = FirebaseAuth.getInstance().currentUser ?: return
+        lifecycleScope.launch {
+            try {
+                val idToken = withContext(Dispatchers.IO) {
+                    user.getIdToken(false).await().token
+                } ?: return@launch
+
+                val bodyJson = JSONObject().apply {
+                    put("uid", uid)
+                    put("authCode", authCode)
+                    put("source", source)
+                    put("redirectUri", OAUTH_REDIRECT_URI)
+                }.toString()
+
+                val request = Request.Builder()
+                    .url(EXCHANGE_ENDPOINT)
+                    .post(bodyJson.toRequestBody("application/json".toMediaTypeOrNull()))
+                    .addHeader("Authorization", "Bearer $idToken")
+                    .build()
+
+                withContext(Dispatchers.IO) {
+                    OkHttpClient().newCall(request).execute().use { response ->
+                        android.util.Log.i("OAuthCallback", "exchange result: ${response.code}")
+                    }
+                }
+            } catch (e: Exception) {
+                android.util.Log.e("OAuthCallback", "exchange failed: ${e.message}")
+            }
+        }
+    }
+
+    private fun requestUsageStatsPermissionIfNeeded() {
+        val am = getSystemService(APP_OPS_SERVICE) as AppOpsManager
+        val mode = am.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), packageName)
+        if (mode == AppOpsManager.MODE_ALLOWED) return
+        AlertDialog.Builder(this)
+            .setTitle("Enable Usage Access")
+            .setMessage("Maple can gently remind you before opening food delivery or shopping apps. Grant Usage Access in Settings to enable this.")
+            .setPositiveButton("Open Settings") { _, _ ->
+                startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+            }
+            .setNegativeButton("Not now", null)
+            .show()
     }
 
     private fun requestNotificationPermission() {

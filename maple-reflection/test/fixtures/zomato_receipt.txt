@@ -1,0 +1,21 @@
+From: noreply@zomato.com
+Subject: Zomato Order Confirmed - Order #ZMT20260623089
+Date: Tue, 23 Jun 2026 13:30:00 +0530
+
+Hi there,
+
+Your order has been placed successfully.
+
+Order ID: ZMT20260623089
+
+2 x Paneer Butter Masala   ₹320
+1 x Garlic Naan   ₹55
+1 x Raita   ₹45
+
+Subtotal: ₹420
+GST (5%): ₹21
+Delivery Charges: ₹29
+
+Grand Total: ₹470
+
+Your food will arrive in approximately 35 minutes.

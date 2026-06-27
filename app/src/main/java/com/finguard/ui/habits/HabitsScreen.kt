@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import com.finguard.ui.maple.theme.MapleTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -37,8 +38,8 @@ fun HabitsScreen(viewModel: HabitsViewModel = hiltViewModel()) {
                     Text("Habits", fontWeight = FontWeight.Bold)
                     Text(
                         "Track patterns that cost you money",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MapleTheme.type.caption,
+                        color = MapleTheme.colors.onCanvasMuted
                     )
                 }
             })
@@ -59,12 +60,12 @@ fun HabitsScreen(viewModel: HabitsViewModel = hiltViewModel()) {
         if (state.habits.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("No habits tracked yet", style = MaterialTheme.typography.titleMedium)
+                    Text("No habits tracked yet", style = MapleTheme.type.title)
                     Spacer(Modifier.height(8.dp))
                     Text(
                         "Tap + to add a habit and start tracking its financial impact",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MapleTheme.type.body,
+                        color = MapleTheme.colors.onCanvasMuted
                     )
                 }
             }
@@ -99,9 +100,9 @@ private fun HabitCard(habit: Habit, onLog: () -> Unit, onDelete: () -> Unit) {
     val exceeded = habit.todayCount > habit.dailyLimit
     val atLimit = habit.todayCount == habit.dailyLimit
     val containerColor = when {
-        exceeded -> MaterialTheme.colorScheme.errorContainer
-        atLimit -> MaterialTheme.colorScheme.tertiaryContainer
-        else -> MaterialTheme.colorScheme.surfaceVariant
+        exceeded -> MapleTheme.colors.caution.copy(alpha = 0.2f)
+        atLimit -> MapleTheme.colors.infoSlate.copy(alpha = 0.2f)
+        else -> MapleTheme.colors.barkSoft
     }
 
     Card(
@@ -110,14 +111,14 @@ private fun HabitCard(habit: Habit, onLog: () -> Unit, onDelete: () -> Unit) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(habit.emoji, style = MaterialTheme.typography.headlineSmall)
+                Text(habit.emoji, style = MapleTheme.type.h2)
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(habit.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(habit.name, style = MapleTheme.type.title, fontWeight = FontWeight.SemiBold)
                     Text(
                         streakLabel(habit),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MapleTheme.type.caption,
+                        color = MapleTheme.colors.onCanvasMuted
                     )
                 }
                 IconButton(onClick = onDelete) {
@@ -131,22 +132,22 @@ private fun HabitCard(habit: Habit, onLog: () -> Unit, onDelete: () -> Unit) {
                 Column(Modifier.weight(1f)) {
                     Text(
                         "Today: ${habit.todayCount} / ${habit.dailyLimit}",
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MapleTheme.type.body,
                         fontWeight = FontWeight.Medium
                     )
                     if (!exceeded && habit.avgCost > 0) {
                         val saved = (habit.dailyLimit - habit.todayCount) * habit.avgCost
                         Text(
                             "₹${saved.roundToInt()} budget remaining today",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MapleTheme.type.caption,
+                            color = MapleTheme.colors.onCanvasMuted
                         )
                     } else if (exceeded && habit.avgCost > 0) {
                         val over = (habit.todayCount - habit.dailyLimit) * habit.avgCost
                         Text(
                             "₹${over.roundToInt()} over budget today",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.error
+                            style = MapleTheme.type.caption,
+                            color = MapleTheme.colors.caution
                         )
                     }
                 }
@@ -163,16 +164,16 @@ private fun HabitCard(habit: Habit, onLog: () -> Unit, onDelete: () -> Unit) {
                 Spacer(Modifier.height(8.dp))
                 val moneySaved = habit.streak * habit.dailyLimit * habit.avgCost
                 Surface(
-                    shape = MaterialTheme.shapes.small,
-                    color = MaterialTheme.colorScheme.primaryContainer,
+                    shape = MapleTheme.shapes.sm,
+                    color = MapleTheme.colors.surface,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
                         "🔥 ${habit.streak}-day streak" +
                             if (moneySaved > 0) " · ~₹${moneySaved.roundToInt()} saved" else "",
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MapleTheme.type.label,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                        color = MapleTheme.colors.onCanvas
                     )
                 }
             }
@@ -209,23 +210,23 @@ private fun CreateHabitSheet(
                 .padding(bottom = 32.dp)
                 .imePadding()
         ) {
-            Text("Track a habit", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Track a habit", style = MapleTheme.type.h2, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(4.dp))
             Text(
                 "Set a daily limit to stay accountable",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MapleTheme.type.body,
+                color = MapleTheme.colors.onCanvasMuted
             )
 
             Spacer(Modifier.height(20.dp))
-            Text("Quick add", style = MaterialTheme.typography.labelMedium)
+            Text("Quick add", style = MapleTheme.type.label)
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PRESET_HABITS.forEach { (presetName, presetEmoji, presetCost) ->
                     FilterChip(
                         selected = name == presetName,
                         onClick = { name = presetName; emoji = presetEmoji; avgCost = presetCost.roundToInt().toString() },
-                        label = { Text("$presetEmoji $presetName", style = MaterialTheme.typography.bodySmall) }
+                        label = { Text("$presetEmoji $presetName", style = MapleTheme.type.caption) }
                     )
                 }
             }
@@ -260,7 +261,7 @@ private fun CreateHabitSheet(
 
             if (error != null) {
                 Spacer(Modifier.height(8.dp))
-                Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                Text(error, color = MapleTheme.colors.caution, style = MapleTheme.type.caption)
             }
 
             Spacer(Modifier.height(24.dp))

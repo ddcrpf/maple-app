@@ -39,6 +39,7 @@ import com.finguard.ui.maple.components.OrganicProgress
 import com.finguard.ui.maple.theme.MapleTheme
 import com.finguard.ui.maple.theme.SeasonAccent
 import com.finguard.ui.maple.theme.accentForHealth
+import com.finguard.ui.maple.tree.MapleMode
 import com.finguard.ui.maple.tree.YourMaple
 import com.finguard.ui.navigation.Route
 import java.time.Instant
@@ -76,6 +77,13 @@ fun HomeScreen(
         (state.totalSpent / state.salary).toFloat().coerceIn(0f, 1f)
     else 0f
 
+    val dailySpendFraction = if (state.dailyBudget > 0)
+        (todaySpent / state.dailyBudget).toFloat().coerceIn(0f, 1f)
+    else 0f
+    val monthlySpendFraction = if (state.totalBudget > 0)
+        (state.totalSpent / state.totalBudget).toFloat().coerceIn(0f, 1f)
+    else 0f
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -87,9 +95,21 @@ fun HomeScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = space.lg)
         ) {
-            Spacer(Modifier.height(space.xl))
-            GreetingRow(state.userName)
-            Spacer(Modifier.height(space.xl))
+            Spacer(Modifier.height(space.lg))
+            CompactHeaderRow(state.userName)
+            Spacer(Modifier.height(space.sm))
+
+            // Primary surface: the tree fills the viewport
+            TreeViewport(
+                health = health,
+                spendFraction = dailySpendFraction,
+                treeNote = state.treeNote,
+                navController = navController,
+                accent = accent
+            )
+
+            // Below-fold: demoted data sections
+            Spacer(Modifier.height(space.lg))
             DailyBudgetSection(todayRemaining, state.dailyBudget, todayProgress, accent)
             Spacer(Modifier.height(space.lg))
             MonthlyPulseSection(
@@ -100,9 +120,8 @@ fun HomeScreen(
                 accent = accent
             )
             Spacer(Modifier.height(space.lg))
-            MapleTreeSection(health = health, navController = navController)
-            Spacer(Modifier.height(space.md))
-            MapleNoteSection(health = health)
+            MonthlyTreeRow(health = health, spendFraction = monthlySpendFraction)
+
             val replan = state.budgetReplan
             if (replan != null) {
                 Spacer(Modifier.height(space.lg))
@@ -129,32 +148,124 @@ fun HomeScreen(
 }
 
 @Composable
-private fun GreetingRow(name: String) {
+private fun CompactHeaderRow(name: String) {
     val colors = MapleTheme.colors
     val hour = LocalTime.now().hour
     val greeting = when (hour) {
-        in 5..11 -> "Subah ki shuruat"
-        in 12..16 -> "Dopahar ka update"
-        in 17..20 -> "Shaam ka hisaab"
-        else -> "Raat ka hisaab"
+        in 5..11 -> "Morning"
+        in 12..16 -> "Afternoon"
+        in 17..20 -> "Evening"
+        else -> "Night"
     }
-    val date = LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM, EEEE"))
+    val date = LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM"))
 
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column {
-            Text(
-                if (name.isNotEmpty()) "$greeting, $name" else greeting,
-                style = MapleTheme.type.title,
-                color = colors.onCanvas
-            )
+        Text(
+            if (name.isNotEmpty()) "$greeting, $name" else greeting,
+            style = MapleTheme.type.bodyEmphasis,
+            color = colors.onCanvas
+        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(date, style = MapleTheme.type.caption, color = colors.onCanvasMuted)
+            LeafMark(size = 20.dp, color = colors.mapleCore.copy(alpha = 0.50f))
         }
-        LeafMark(size = 28.dp, color = colors.mapleCore.copy(alpha = 0.55f))
     }
+}
+
+@Composable
+private fun TreeViewport(
+    health: Float,
+    spendFraction: Float,
+    treeNote: String,
+    navController: NavController,
+    accent: SeasonAccent
+) {
+    val colors = MapleTheme.colors
+    val space = MapleTheme.space
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(420.dp)
+            .background(
+                Brush.radialGradient(
+                    colors = listOf(
+                        colors.mapleCore.copy(alpha = 0.06f),
+                        Color.Transparent
+                    )
+                )
+            )
+            .clickable { navController.navigate(Route.GROW) }
+    ) {
+        YourMaple(
+            health = health,
+            spendFraction = spendFraction,
+            mode = MapleMode.DAILY,
+            animate = true,
+            milestone = false,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(420.dp)
+        )
+    }
+
+    Spacer(Modifier.height(space.sm))
+    Text(
+        treeNote.ifBlank { defaultTreeNote(health) },
+        style = MapleTheme.type.body.copy(fontStyle = FontStyle.Italic),
+        color = colors.onCanvasMuted
+    )
+    Spacer(Modifier.height(space.xxs))
+    Text(
+        "GROW",
+        style = MapleTheme.type.caption,
+        color = accent.accent,
+        modifier = Modifier.fillMaxWidth(),
+        textAlign = androidx.compose.ui.text.style.TextAlign.End
+    )
+}
+
+@Composable
+private fun MonthlyTreeRow(health: Float, spendFraction: Float) {
+    val colors = MapleTheme.colors
+    val space = MapleTheme.space
+
+    MapleCard(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(space.md)
+        ) {
+            YourMaple(
+                health = health,
+                spendFraction = spendFraction,
+                mode = MapleMode.MONTHLY,
+                animate = false,
+                milestone = false,
+                modifier = Modifier.size(80.dp)
+            )
+            Column {
+                Text("This month", style = MapleTheme.type.label, color = colors.onCanvasMuted)
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    "Monthly picture",
+                    style = MapleTheme.type.caption,
+                    color = colors.onCanvasMuted
+                )
+            }
+        }
+    }
+}
+
+internal fun defaultTreeNote(health: Float): String = when {
+    health >= 0.8f -> "Three days on-budget. Something quiet and good."
+    health >= 0.5f -> "Balance holds. Keep going."
+    health >= 0.3f -> "Getting tight, but recovery is within reach."
+    else -> "Tight month. Rent is covered. I've got the rest."
 }
 
 @Composable
@@ -168,30 +279,23 @@ private fun DailyBudgetSection(
     val space = MapleTheme.space
     val spent = (dailyBudget * progress).toLong()
 
-    Column {
+    MapleCard(modifier = Modifier.fillMaxWidth()) {
+        Text("Today", style = MapleTheme.type.label, color = colors.onCanvasMuted)
+        Spacer(Modifier.height(space.xs))
         Text(
-            "₹${todayRemaining.toLong()}",
+            "₹${todayRemaining.toLong()} left",
             style = MapleTheme.type.heroNumber,
             color = colors.onCanvas
         )
-        Text("baki hai aaj", style = MapleTheme.type.body, color = colors.onCanvasMuted)
-        Spacer(Modifier.height(space.md))
+        Spacer(Modifier.height(space.sm))
         OrganicProgress(progress = progress, accent = accent.leaf)
         Spacer(Modifier.height(space.xs))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(
-                "kharcha ₹$spent",
-                style = MapleTheme.type.caption,
-                color = colors.onCanvasMuted
-            )
-            Text(
-                "budget ₹${dailyBudget.toLong()}",
-                style = MapleTheme.type.caption,
-                color = colors.onCanvasMuted
-            )
+            Text("spent ₹$spent", style = MapleTheme.type.caption, color = colors.onCanvasMuted)
+            Text("budget ₹${dailyBudget.toLong()}", style = MapleTheme.type.caption, color = colors.onCanvasMuted)
         }
     }
 }
@@ -208,8 +312,10 @@ private fun MonthlyPulseSection(
     val space = MapleTheme.space
 
     MapleCard(modifier = Modifier.fillMaxWidth()) {
+        Text("Month", style = MapleTheme.type.label, color = colors.onCanvasMuted)
+        Spacer(Modifier.height(space.xs))
         Text(
-            "₹${totalSpent.toLong()} of ₹${salary.toLong()} this month",
+            "₹${totalSpent.toLong()} of ₹${salary.toLong()}",
             style = MapleTheme.type.bodyEmphasis,
             color = colors.onCanvas
         )
@@ -222,71 +328,6 @@ private fun MonthlyPulseSection(
         Spacer(Modifier.height(space.sm))
         OrganicProgress(progress = monthProgress, accent = accent.leaf)
     }
-}
-
-@Composable
-private fun MapleTreeSection(
-    health: Float,
-    navController: NavController
-) {
-    val colors = MapleTheme.colors
-    val space = MapleTheme.space
-
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(300.dp)
-            .background(
-                Brush.radialGradient(
-                    colors = listOf(
-                        colors.mapleCore.copy(alpha = 0.08f),
-                        Color.Transparent
-                    )
-                )
-            )
-            .clickable { navController.navigate(Route.GROW) }
-    ) {
-        YourMaple(
-            health = health,
-            animate = true,
-            milestone = false,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(300.dp)
-        )
-    }
-    Text(
-        "GROW",
-        style = MapleTheme.type.caption,
-        color = accentForHealth(health).accent,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(end = space.xs, top = space.xxs),
-        textAlign = androidx.compose.ui.text.style.TextAlign.End
-    )
-}
-
-@Composable
-private fun MapleNoteSection(health: Float) {
-    val colors = MapleTheme.colors
-    val note = mapleNote(health)
-
-    Text(
-        note,
-        style = MapleTheme.type.body.copy(fontStyle = FontStyle.Italic),
-        color = colors.onCanvasMuted
-    )
-}
-
-private fun mapleNote(health: Float): String = when {
-    health >= 0.8f ->
-        "Teen din se budget ke andar — achha lag raha hai. Yeh ₹600 headphones ke liye side mein rakh dete hain."
-    health >= 0.5f ->
-        "Sab theek chal raha hai abhi tak. Balance maintain hai — just keep going."
-    health >= 0.3f ->
-        "Thoda tight ho gaya mahina, but recovery possible hai. Skip one delivery this week and you're back."
-    else ->
-        "Tight month hai — worry mat karo. Rent cover ho jayega. Main sambhal liya aage ka."
 }
 
 @Composable
@@ -321,13 +362,13 @@ private fun MapleQuestionCard(
 ) {
     val colors = MapleTheme.colors
     MapleCard(modifier = Modifier.fillMaxWidth()) {
-        Text("MAPLE KA SAWAAL", style = MapleTheme.type.label, color = colors.mapleGlow)
+        Text("MAPLE'S QUESTION", style = MapleTheme.type.label, color = colors.mapleGlow)
         Spacer(Modifier.height(6.dp))
         Text(question.text, style = MapleTheme.type.body, color = colors.onCanvas)
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            IntelChip(label = "Baad mein", onClick = onDismiss)
-            IntelChip(label = "Jawab dena", onClick = onAnswer)
+            IntelChip(label = "Later", onClick = onDismiss)
+            IntelChip(label = "Answer", onClick = onAnswer)
         }
     }
 }
@@ -355,26 +396,14 @@ private fun QuickActionsRow(navController: NavController) {
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(space.sm)
     ) {
-        QuickChip(label = "Kharcha add", modifier = Modifier.weight(1f), onClick = { navController.navigate(Route.ADD_TRANSACTION) })
-        QuickChip(
-            label = "Maple se pooch",
-            modifier = Modifier.weight(1f),
-            onClick = { navController.navigate(Route.MAPLE_VOICE) }
-        )
-        QuickChip(
-            label = "Aaj ka",
-            modifier = Modifier.weight(1f),
-            onClick = { navController.navigate(Route.MONEY) }
-        )
+        QuickChip(label = "Add spend", modifier = Modifier.weight(1f), onClick = { navController.navigate(Route.ADD_TRANSACTION) })
+        QuickChip(label = "Ask Maple", modifier = Modifier.weight(1f), onClick = { navController.navigate(Route.MAPLE_VOICE) })
+        QuickChip(label = "Today", modifier = Modifier.weight(1f), onClick = { navController.navigate(Route.MONEY) })
     }
 }
 
 @Composable
-private fun QuickChip(
-    label: String,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit
-) {
+private fun QuickChip(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val colors = MapleTheme.colors
     Box(
         modifier = modifier
@@ -384,12 +413,7 @@ private fun QuickChip(
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            label,
-            style = MapleTheme.type.label,
-            color = colors.onCanvasMuted,
-            maxLines = 1
-        )
+        Text(label, style = MapleTheme.type.label, color = colors.onCanvasMuted, maxLines = 1)
     }
 }
 
@@ -398,11 +422,7 @@ private fun RecentAsksSection(verdicts: List<VerdictSummary>) {
     val colors = MapleTheme.colors
     val space = MapleTheme.space
 
-    Text(
-        "RECENT ASKS",
-        style = MapleTheme.type.label,
-        color = colors.onCanvasMuted
-    )
+    Text("RECENT ASKS", style = MapleTheme.type.label, color = colors.onCanvasMuted)
     Spacer(Modifier.height(space.sm))
     verdicts.forEach { verdict ->
         RecentAskRow(verdict)
@@ -443,11 +463,7 @@ private fun RecentAskRow(verdict: VerdictSummary) {
                 Text(time, style = MapleTheme.type.caption, color = colors.onCanvasMuted)
             }
             Spacer(Modifier.size(space.sm))
-            Text(
-                outcomeLabel,
-                style = MapleTheme.type.label,
-                color = outcomeColor
-            )
+            Text(outcomeLabel, style = MapleTheme.type.label, color = outcomeColor)
         }
     }
 }

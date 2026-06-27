@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import com.finguard.ui.maple.theme.MapleTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -53,11 +54,11 @@ fun HistoryScreen(viewModel: HistoryViewModel = hiltViewModel()) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column {
-                Text("Transactions", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                Text("Transactions", style = MapleTheme.type.h2, fontWeight = FontWeight.Bold)
                 Text(
                     "Auto-captured from bank SMS",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MapleTheme.type.body,
+                    color = MapleTheme.colors.onCanvasMuted
                 )
             }
             if (smsPermissions.allPermissionsGranted) {
@@ -68,7 +69,7 @@ fun HistoryScreen(viewModel: HistoryViewModel = hiltViewModel()) {
                     if (state.isSyncing) {
                         CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                     } else {
-                        Icon(Icons.Filled.Sync, contentDescription = "Sync SMS", tint = MaterialTheme.colorScheme.primary)
+                        Icon(Icons.Filled.Sync, contentDescription = "Sync SMS", tint = MapleTheme.colors.mapleCore)
                     }
                 }
             }
@@ -115,8 +116,8 @@ fun HistoryScreen(viewModel: HistoryViewModel = hiltViewModel()) {
 @Composable
 private fun SyncResultBanner(result: SyncResult, showDebug: Boolean, onToggleDebug: () -> Unit) {
     val color = when {
-        result.added > 0 -> MaterialTheme.colorScheme.primaryContainer
-        else -> MaterialTheme.colorScheme.surfaceVariant
+        result.added > 0 -> MapleTheme.colors.surface
+        else -> MapleTheme.colors.barkSoft
     }
     Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = color)) {
         Column(modifier = Modifier.padding(12.dp)) {
@@ -126,11 +127,11 @@ private fun SyncResultBanner(result: SyncResult, showDebug: Boolean, onToggleDeb
                     result.added > 0 -> "Synced: ${result.added} new transaction${if (result.added > 1) "s" else ""} added"
                     else -> "Nothing new — ${result.scanned} SMS scanned, 0 spending SMS found"
                 },
-                style = MaterialTheme.typography.bodyMedium,
+                style = MapleTheme.type.body,
                 fontWeight = FontWeight.Medium
             )
             if (result.skipped > 0) {
-                Text("${result.skipped} already saved (skipped)", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("${result.skipped} already saved (skipped)", style = MapleTheme.type.caption, color = MapleTheme.colors.onCanvasMuted)
             }
             Spacer(Modifier.height(8.dp))
             TextButton(
@@ -140,7 +141,7 @@ private fun SyncResultBanner(result: SyncResult, showDebug: Boolean, onToggleDeb
             ) {
                 Text(
                     if (showDebug) "Hide SMS log" else "Show SMS log (${result.scanned} messages)",
-                    style = MaterialTheme.typography.labelSmall
+                    style = MapleTheme.type.caption
                 )
             }
             if (showDebug) {
@@ -148,9 +149,9 @@ private fun SyncResultBanner(result: SyncResult, showDebug: Boolean, onToggleDeb
                 result.debugMessages.forEach { line ->
                     Text(
                         line,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (line.startsWith("[MATCH]")) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                        style = MapleTheme.type.caption,
+                        color = if (line.startsWith("[MATCH]")) MapleTheme.colors.mapleCore
+                                else MapleTheme.colors.onCanvasMuted.copy(alpha = 0.6f),
                         modifier = Modifier.padding(vertical = 1.dp)
                     )
                 }
@@ -164,15 +165,15 @@ private fun SyncResultBanner(result: SyncResult, showDebug: Boolean, onToggleDeb
 private fun SmsPermissionCard(smsPermissions: MultiplePermissionsState) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+        colors = CardDefaults.cardColors(containerColor = MapleTheme.colors.surface)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("Enable SMS tracking", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Text("Enable SMS tracking", style = MapleTheme.type.label, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(4.dp))
             Text(
                 "Allow FinGuard to read bank SMS so your spending is captured automatically.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
+                style = MapleTheme.type.caption,
+                color = MapleTheme.colors.onCanvas.copy(alpha = 0.8f)
             )
             Spacer(Modifier.height(12.dp))
             Button(onClick = { smsPermissions.launchMultiplePermissionRequest() }, modifier = Modifier.fillMaxWidth()) {
@@ -188,7 +189,7 @@ private fun EmptyState(smsGranted: Boolean) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 if (smsGranted) "No transactions yet" else "SMS access needed",
-                style = MaterialTheme.typography.titleMedium,
+                style = MapleTheme.type.title,
                 fontWeight = FontWeight.SemiBold
             )
             Spacer(Modifier.height(8.dp))
@@ -197,8 +198,8 @@ private fun EmptyState(smsGranted: Boolean) {
                     "Tap the sync icon above to scan recent messages, or transactions will appear automatically from new bank SMS."
                 else
                     "Grant SMS permission above to start tracking your spending.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MapleTheme.type.caption,
+                color = MapleTheme.colors.onCanvasMuted
             )
         }
     }
@@ -220,33 +221,33 @@ private fun TransactionRow(txn: TransactionItem) {
                     .background(categoryColor.copy(alpha = 0.15f)),
                 contentAlignment = Alignment.Center
             ) {
-                Text(categoryEmoji(txn.category), style = MaterialTheme.typography.titleSmall)
+                Text(categoryEmoji(txn.category), style = MapleTheme.type.label)
             }
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     txn.merchant.replaceFirstChar { it.uppercase() },
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MapleTheme.type.body,
                     fontWeight = FontWeight.Medium
                 )
                 Text(
                     "${txn.category.replace("_", " ").replaceFirstChar { it.uppercase() }} · $time",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MapleTheme.type.caption,
+                    color = MapleTheme.colors.onCanvasMuted
                 )
                 if (txn.bank.isNotEmpty()) {
                     Text(
                         txn.bank,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                        style = MapleTheme.type.caption,
+                        color = MapleTheme.colors.onCanvasMuted.copy(alpha = 0.6f)
                     )
                 }
             }
             Text(
                 "-₹${txn.amount.toLong()}",
-                style = MaterialTheme.typography.titleSmall,
+                style = MapleTheme.type.label,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.error
+                color = MapleTheme.colors.caution
             )
         }
     }

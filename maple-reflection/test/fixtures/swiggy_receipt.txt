@@ -1,0 +1,24 @@
+From: noreply@swiggy.in
+Subject: Your Swiggy Order is Confirmed!
+Date: Mon, 23 Jun 2026 20:15:00 +0530
+
+Hi Pranjal,
+
+Your order from Biryani Blues has been confirmed.
+
+Order ID: OD-2026062300123
+
+Items:
+1 x Chicken Biryani (Full)   ₹349
+1 x Raita   ₹49
+2 x Coke   ₹60
+
+Subtotal: ₹458
+Delivery fee: ₹30
+Taxes: ₹24
+
+Total: ₹512
+
+Estimated delivery: 40-50 minutes.
+
+Thank you for ordering on Swiggy!

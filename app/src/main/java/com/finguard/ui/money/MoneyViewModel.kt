@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.finguard.data.mind.MindRepository
 import com.finguard.data.persona.PersonaInsightGenerator
 import com.finguard.data.sms.SmsParser
 import com.finguard.data.sms.SmsTransactionRepository
@@ -60,6 +61,7 @@ class MoneyViewModel @Inject constructor(
     private val firebaseAuth: FirebaseAuth,
     private val firebaseFirestore: FirebaseFirestore,
     private val smsRepo: SmsTransactionRepository,
+    private val mindRepository: MindRepository,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 
@@ -157,7 +159,7 @@ class MoneyViewModel @Inject constructor(
             val uid = firebaseAuth.currentUser?.uid
             if (uid != null && savedCount > 0) {
                 viewModelScope.launch {
-                    PersonaInsightGenerator(firebaseFirestore).generate(combined, uid)
+                    PersonaInsightGenerator.coldStartSeedIfEmpty(uid, combined, mindRepository)
                 }
             }
         }

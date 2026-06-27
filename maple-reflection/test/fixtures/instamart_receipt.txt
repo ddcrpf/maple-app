@@ -1,0 +1,22 @@
+From: noreply@instamartapp.com
+Subject: Instamart Order Confirmed - Get it in 30 mins!
+Date: Thu, 23 Jun 2026 16:45:00 +0530
+
+Hey Pranjal!
+
+Your Swiggy Instamart order is confirmed.
+
+Order ID: ORD-INST-20260623-044
+
+1 x Amul Full Cream Milk 1L   ₹68
+2 x Britannia Good Day Biscuits 250g   ₹80
+1 x Dettol Hand Wash 200ml   ₹99
+1 x Fresh Tomatoes 500g   ₹35
+
+Subtotal: ₹282
+Delivery: Free
+Discount: -₹30
+
+Amount Paid: ₹252
+
+Your order will arrive in ~30 mins.

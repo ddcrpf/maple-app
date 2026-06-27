@@ -1,5 +1,7 @@
 package com.finguard.ui.you
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -16,6 +18,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.CircularProgressIndicator
+import com.finguard.BuildConfig
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -33,6 +37,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -58,6 +63,7 @@ fun YouScreen(
     val space = MapleTheme.space
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
+    val context = LocalContext.current
     var showDeleteDialog by remember { mutableStateOf(false) }
 
     if (showDeleteDialog) {
@@ -227,6 +233,65 @@ fun YouScreen(
 
             Spacer(Modifier.height(space.xs))
 
+            SectionHeader("CONNECTIONS")
+            MapleCard {
+                Text(
+                    "Connect data sources so Maple can see your full spending picture — " +
+                        "not just SMS. Tokens are stored server-side only; Maple never reads your full inbox.",
+                    style = MapleTheme.type.body,
+                    color = colors.onCanvasMuted
+                )
+                Spacer(Modifier.height(space.md))
+                ConnectRow(
+                    label = "Gmail (receipts)",
+                    description = "Swiggy, Zomato, Amazon, Instamart order emails",
+                    connected = state.gmailConnected,
+                    onConnect = {
+                        val clientId = BuildConfig.GMAIL_OAUTH_CLIENT_ID
+                        val redirectUri = Uri.encode(OAUTH_REDIRECT_URI)
+                        val scope = Uri.encode("https://www.googleapis.com/auth/gmail.readonly")
+                        val url = "https://accounts.google.com/o/oauth2/auth" +
+                            "?client_id=$clientId" +
+                            "&redirect_uri=$redirectUri" +
+                            "&scope=$scope" +
+                            "&response_type=code" +
+                            "&access_type=offline" +
+                            "&state=gmail"
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    }
+                )
+                Spacer(Modifier.height(space.sm))
+                ConnectRow(
+                    label = "Google Calendar",
+                    description = "Upcoming events that explain your spending",
+                    connected = state.calendarConnected,
+                    onConnect = {
+                        val clientId = BuildConfig.GMAIL_OAUTH_CLIENT_ID
+                        val redirectUri = Uri.encode(OAUTH_REDIRECT_URI)
+                        val scope = Uri.encode("https://www.googleapis.com/auth/calendar.readonly")
+                        val url = "https://accounts.google.com/o/oauth2/auth" +
+                            "?client_id=$clientId" +
+                            "&redirect_uri=$redirectUri" +
+                            "&scope=$scope" +
+                            "&response_type=code" +
+                            "&access_type=offline" +
+                            "&state=calendar"
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    }
+                )
+            }
+
+            if (BuildConfig.DEBUG) {
+                Spacer(Modifier.height(space.xs))
+                MapleBrainSection(
+                    reflectionState = state.reflectionState,
+                    lastReflectedAt = state.lastReflectedAt,
+                    onRunReflection = { viewModel.runReflection() }
+                )
+            }
+
+            Spacer(Modifier.height(space.xs))
+
             SectionHeader("ABOUT")
             MapleCard {
                 SettingsRow("Version", "1.0.0 (Phase 1-3)")
@@ -247,6 +312,86 @@ fun YouScreen(
             hostState = snackbarHostState,
             modifier = Modifier.align(Alignment.BottomCenter)
         )
+    }
+}
+
+@Composable
+private fun MapleBrainSection(
+    reflectionState: ReflectionState,
+    lastReflectedAt: String?,
+    onRunReflection: () -> Unit
+) {
+    SectionHeader("MAPLE'S BRAIN [DEV]")
+    MapleCard {
+        BrainSectionHeader(lastReflectedAt)
+        Spacer(Modifier.height(MapleTheme.space.md))
+        BrainSectionAction(reflectionState, onRunReflection)
+    }
+}
+
+@Composable
+private fun BrainSectionHeader(lastReflectedAt: String?) {
+    val colors = MapleTheme.colors
+    val space = MapleTheme.space
+    Text(
+        "Operator tool — not a shipping user feature. " +
+            "Triggers on-demand reflection for your account only.",
+        style = MapleTheme.type.caption,
+        color = colors.onCanvasMuted
+    )
+    if (lastReflectedAt != null) {
+        Spacer(Modifier.height(space.xs))
+        Text(
+            "Last reflected: $lastReflectedAt",
+            style = MapleTheme.type.caption,
+            color = colors.onCanvasMuted
+        )
+    }
+}
+
+@Composable
+private fun BrainSectionAction(
+    reflectionState: ReflectionState,
+    onRunReflection: () -> Unit
+) {
+    val colors = MapleTheme.colors
+    val space = MapleTheme.space
+    when (reflectionState) {
+        is ReflectionState.Running -> {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(space.sm)
+            ) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(16.dp),
+                    color = colors.mapleCore,
+                    strokeWidth = 2.dp
+                )
+                Text("Running reflection...", style = MapleTheme.type.body, color = colors.onCanvasMuted)
+            }
+        }
+        is ReflectionState.Done -> {
+            Text(
+                "Done — ${reflectionState.factsUpdated} facts updated, " +
+                    "${reflectionState.factsRetired} retired.",
+                style = MapleTheme.type.body,
+                color = colors.mapleCore
+            )
+            Spacer(Modifier.height(space.sm))
+            MapleButton(text = "Run reflection", onClick = onRunReflection, ghost = true)
+        }
+        is ReflectionState.Failed -> {
+            Text(
+                "Failed: ${reflectionState.message}",
+                style = MapleTheme.type.caption,
+                color = colors.caution
+            )
+            Spacer(Modifier.height(space.sm))
+            MapleButton(text = "Retry", onClick = onRunReflection, ghost = true)
+        }
+        is ReflectionState.Idle -> {
+            MapleButton(text = "Run reflection", onClick = onRunReflection, ghost = true)
+        }
     }
 }
 
@@ -387,6 +532,33 @@ private fun ThemeToggleRow(label: String, enabled: Boolean, onToggle: () -> Unit
 }
 
 @Composable
+private fun ConnectRow(
+    label: String,
+    description: String,
+    connected: Boolean,
+    onConnect: () -> Unit
+) {
+    val colors = MapleTheme.colors
+    val space = MapleTheme.space
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(label, style = MapleTheme.type.bodyEmphasis, color = colors.onCanvas)
+            Text(description, style = MapleTheme.type.caption, color = colors.onCanvasMuted)
+        }
+        Spacer(Modifier.size(space.sm))
+        if (connected) {
+            Text("Connected", style = MapleTheme.type.caption, color = colors.sapBright)
+        } else {
+            MapleButton(text = "Connect", onClick = onConnect, ghost = true)
+        }
+    }
+}
+
+@Composable
 private fun DangerButton(text: String, onClick: () -> Unit) {
     val colors = MapleTheme.colors
     val shapes = MapleTheme.shapes
@@ -413,6 +585,9 @@ private fun DangerButton(text: String, onClick: () -> Unit) {
         )
     }
 }
+
+private const val OAUTH_REDIRECT_URI =
+    "https://asia-south1-fingaurd-1b25e.cloudfunctions.net/handleOAuthCallback"
 
 private fun formatAmount(amount: Double): String =
     if (amount >= 1000) "${(amount / 1000).toBigDecimal().setScale(1, RoundingMode.HALF_UP)}k"

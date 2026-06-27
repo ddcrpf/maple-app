@@ -5,12 +5,28 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.Locale
 import javax.inject.Inject
+
+sealed interface ReflectionState {
+    object Idle : ReflectionState
+    object Running : ReflectionState
+    data class Done(val factsUpdated: Int, val factsRetired: Int) : ReflectionState
+    data class Failed(val message: String) : ReflectionState
+}
 
 data class YouState(
     val isLoading: Boolean = true,
@@ -22,13 +38,18 @@ data class YouState(
     val language: String = "Hinglish",
     val voiceEnabled: Boolean = true,
     val moodReadEnabled: Boolean = true,
-    val dailyBriefingEnabled: Boolean = true
+    val dailyBriefingEnabled: Boolean = true,
+    val gmailConnected: Boolean = false,
+    val calendarConnected: Boolean = false,
+    val reflectionState: ReflectionState = ReflectionState.Idle,
+    val lastReflectedAt: String? = null
 )
 
 @HiltViewModel
 class YouViewModel @Inject constructor(
     private val firebaseAuth: FirebaseAuth,
-    private val firebaseFirestore: FirebaseFirestore
+    private val firebaseFirestore: FirebaseFirestore,
+    private val okHttpClient: OkHttpClient
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(YouState())
@@ -66,6 +87,15 @@ class YouViewModel @Inject constructor(
             val moodReadEnabled = doc.getBoolean("moodReadEnabled") ?: true
             val dailyBriefingEnabled = doc.getBoolean("dailyBriefingEnabled") ?: true
 
+            val gmailConnected = firebaseFirestore
+                .document("users/$uid/connections/gmail").get().await()
+                .getBoolean("connected") == true
+            val calendarConnected = firebaseFirestore
+                .document("users/$uid/connections/calendar").get().await()
+                .getBoolean("connected") == true
+
+            val lastReflectedAt = formatLastReflectedAt(uid)
+
             _state.value = _state.value.copy(
                 isLoading = false,
                 salaryDay = salaryDay,
@@ -75,10 +105,85 @@ class YouViewModel @Inject constructor(
                 language = language,
                 voiceEnabled = voiceEnabled,
                 moodReadEnabled = moodReadEnabled,
-                dailyBriefingEnabled = dailyBriefingEnabled
+                dailyBriefingEnabled = dailyBriefingEnabled,
+                gmailConnected = gmailConnected,
+                calendarConnected = calendarConnected,
+                lastReflectedAt = lastReflectedAt
             )
         } catch (e: Exception) {
             _state.value = _state.value.copy(isLoading = false)
+        }
+    }
+
+    fun runReflection() {
+        val user = firebaseAuth.currentUser ?: return
+        if (_state.value.reflectionState is ReflectionState.Running) return
+
+        _state.value = _state.value.copy(reflectionState = ReflectionState.Running)
+
+        viewModelScope.launch {
+            try {
+                val idToken = withContext(Dispatchers.IO) {
+                    user.getIdToken(false).await().token
+                } ?: throw Exception("Could not obtain Firebase ID token")
+
+                val request = Request.Builder()
+                    .url(REFLECTION_ENDPOINT)
+                    .post(ByteArray(0).toRequestBody("application/json".toMediaTypeOrNull()))
+                    .addHeader("Authorization", "Bearer $idToken")
+                    .build()
+
+                val (factsUpdated, factsRetired) = withContext(Dispatchers.IO) {
+                    okHttpClient.newCall(request).execute().use { response ->
+                        if (!response.isSuccessful) {
+                            throw Exception("Server error ${response.code}")
+                        }
+                        val body = response.body?.string() ?: "{}"
+                        val json = JSONObject(body)
+                        Pair(json.optInt("factsUpdated", 0), json.optInt("factsRetired", 0))
+                    }
+                }
+
+                val refreshedAt = formatLastReflectedAt(user.uid)
+                _state.value = _state.value.copy(
+                    reflectionState = ReflectionState.Done(factsUpdated, factsRetired),
+                    lastReflectedAt = refreshedAt
+                )
+            } catch (e: Exception) {
+                _state.value = _state.value.copy(
+                    reflectionState = ReflectionState.Failed(e.message ?: "Unknown error")
+                )
+            }
+        }
+    }
+
+    private suspend fun formatLastReflectedAt(uid: String): String? {
+        return try {
+            val doc = firebaseFirestore.collection("users").document(uid).get().await()
+            val ts = doc.getTimestamp("lastReflectedAt") ?: return null
+            SimpleDateFormat("dd MMM, HH:mm", Locale.getDefault()).format(ts.toDate())
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    fun refreshConnectionState() {
+        val uid = firebaseAuth.currentUser?.uid ?: return
+        viewModelScope.launch {
+            try {
+                val gmailConnected = firebaseFirestore
+                    .document("users/$uid/connections/gmail").get().await()
+                    .getBoolean("connected") == true
+                val calendarConnected = firebaseFirestore
+                    .document("users/$uid/connections/calendar").get().await()
+                    .getBoolean("connected") == true
+                _state.value = _state.value.copy(
+                    gmailConnected = gmailConnected,
+                    calendarConnected = calendarConnected
+                )
+            } catch (e: Exception) {
+                // connection state unchanged
+            }
         }
     }
 
@@ -129,5 +234,10 @@ class YouViewModel @Inject constructor(
                 // optimistic update already applied
             }
         }
+    }
+
+    companion object {
+        private const val REFLECTION_ENDPOINT =
+            "https://asia-south1-fingaurd-1b25e.cloudfunctions.net/runReflection"
     }
 }
