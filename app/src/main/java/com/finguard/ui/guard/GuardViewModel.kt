@@ -244,6 +244,14 @@ class GuardViewModel @Inject constructor(
         val budgetDoc = firebaseFirestore.collection("users").document(uid)
             .collection("budgets").document(month).get().await()
         val userDoc = firebaseFirestore.collection("users").document(uid).get().await()
+        val swiggyConnected = try {
+            val swiggyDoc = firebaseFirestore
+                .document("users/$uid/connections/swiggy")
+                .get().await()
+            swiggyDoc.getBoolean("connected") == true
+        } catch (e: Exception) {
+            false
+        }
         val cats = budgetDoc.get("categories") as? Map<*, *>
         val categoryBreakdown = mutableMapOf<String, Double>()
         cats?.forEach { (k, v) ->
@@ -260,7 +268,8 @@ class GuardViewModel @Inject constructor(
             recentTransactions = fetchTransactions(uid, now),
             recentVerdicts = fetchVerdicts(uid, now),
             mindFacts = fetchMindFacts(uid),
-            activeGoals = fetchGoals(uid)
+            activeGoals = fetchGoals(uid),
+            swiggyConnected = swiggyConnected,
         )
     }
 

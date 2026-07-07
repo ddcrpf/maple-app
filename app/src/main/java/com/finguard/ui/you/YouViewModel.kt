@@ -44,6 +44,8 @@ data class YouState(
     val gmailConnectedAt: String? = null,
     val calendarConnected: Boolean = false,
     val calendarConnectedAt: String? = null,
+    val swiggyConnected: Boolean = false,
+    val swiggyConnectedAt: String? = null,
     val reflectionState: ReflectionState = ReflectionState.Idle,
     val lastReflectedAt: String? = null
 )
@@ -60,6 +62,7 @@ class YouViewModel @Inject constructor(
 
     private var gmailListener: ListenerRegistration? = null
     private var calendarListener: ListenerRegistration? = null
+    private var swiggyListener: ListenerRegistration? = null
 
     init {
         load()
@@ -69,6 +72,7 @@ class YouViewModel @Inject constructor(
         super.onCleared()
         gmailListener?.remove()
         calendarListener?.remove()
+        swiggyListener?.remove()
     }
 
     private fun load() {
@@ -122,6 +126,7 @@ class YouViewModel @Inject constructor(
     private fun listenToConnectionState(uid: String) {
         gmailListener?.remove()
         calendarListener?.remove()
+        swiggyListener?.remove()
 
         gmailListener = firebaseFirestore
             .document("users/$uid/connections/gmail")
@@ -148,6 +153,20 @@ class YouViewModel @Inject constructor(
                 _state.value = _state.value.copy(
                     calendarConnected = connected,
                     calendarConnectedAt = connectedAt
+                )
+            }
+
+        swiggyListener = firebaseFirestore
+            .document("users/$uid/connections/swiggy")
+            .addSnapshotListener { snap, _ ->
+                val connected = snap?.getBoolean("connected") == true
+                val connectedAt = snap?.getTimestamp("connectedAt")?.let {
+                    java.text.SimpleDateFormat("dd MMM, HH:mm", java.util.Locale.getDefault())
+                        .format(it.toDate())
+                }
+                _state.value = _state.value.copy(
+                    swiggyConnected = connected,
+                    swiggyConnectedAt = connectedAt
                 )
             }
     }

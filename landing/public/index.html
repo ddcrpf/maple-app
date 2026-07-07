@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maple — The responsible second self for your money</title>
+  <meta name="description" content="Maple watches your spending, learns how you actually behave with money, and quietly steps in before the bad decision — so you don't have to carry the weight of looking." />
+  <meta property="og:title" content="Maple — The responsible second self for your money" />
+  <meta property="og:description" content="Maple watches your spending, learns how you actually behave with money, and quietly steps in before the bad decision." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Work Sans', sans-serif;
+      background: #e8f3ec;
+      color: #111f16;
+      overflow-x: hidden;
+    }
+
+    input::placeholder { color: #7aaa8a; }
+
+    /* ---- Animations ---- */
+    @keyframes heroImgIn {
+      0%   { transform: scale(1.07); opacity: 0.001; }
+      100% { transform: scale(1);    opacity: 1; }
+    }
+    @keyframes heroTextIn {
+      0%   { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heroTextInCentered {
+      0%   { opacity: 0; transform: translateY(calc(-50% + 14px)); }
+      100% { opacity: 1; transform: translateY(-50%); }
+    }
+
+    /* ---- Hero ---- */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* Video fills hero */
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      animation: heroImgIn 3.4s cubic-bezier(0.16,1,0.3,1) forwards;
+    }
+
+    /* Bottom fade — pulls hero into the green section below */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 260px;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(28, 60, 36, 0.45) 55%,
+        rgba(22, 50, 28, 0.78) 80%,
+        #1a3620 100%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Wordmark — top left */
+    .hero-wordmark {
+      position: absolute;
+      top: clamp(20px, 3vw, 40px);
+      left: clamp(24px, 4vw, 48px);
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+      color: #1a2e1e;
+      letter-spacing: 0.02em;
+      z-index: 10;
+      animation: heroTextIn 1.4s ease-out 0.3s both;
+      text-decoration: none;
+    }
+
+    /* Frosted badge — covers AI watermark in bottom-right */
+    .hero-badge {
+      position: absolute;
+      bottom: 28px;
+      right: 28px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      border-radius: 24px;
+      padding: 9px 20px;
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255, 252, 244, 0.90);
+      z-index: 10;
+      animation: heroTextIn 1.4s ease-out 0.7s both;
+    }
+
+    /* Text panel — soft warm glow gives contrast without blocking the video */
+    .hero-panel {
+      position: absolute;
+      left: 5vw;
+      top: 42%;
+      transform: translateY(-50%);
+      max-width: clamp(200px, 26vw, 340px);
+      padding: 32px 28px;
+      background: radial-gradient(ellipse at center, rgba(232,243,236,0.58), rgba(232,243,236,0) 72%);
+      animation: heroTextInCentered 1.6s cubic-bezier(0.16,1,0.3,1) 0.5s both;
+      z-index: 10;
+    }
+
+    .hero-headline {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      line-height: 1.22;
+      color: #1a2e1e;
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+    }
+
+    .hero-body {
+      font-weight: 400;
+      font-size: clamp(0.85rem, 1vw, 0.96rem);
+      line-height: 1.65;
+      color: #2c3e2e;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: #f5f0e8;
+      background: #BD6A3A;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: #A85B2F; }
+
+    /* ---- Transition bridge below hero ---- */
+    .hero-to-what {
+      height: 100px;
+      background: linear-gradient(180deg, #1a3620 0%, #2a5535 30%, #e8f3ec 100%);
+    }
+
+    /* ---- What Maple is ---- */
+    .section-what {
+      background: #e8f3ec;
+      padding: clamp(60px, 10vw, 120px) 8vw clamp(90px, 14vw, 160px);
+    }
+
+    .section-what-inner {
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: #3d6e52;
+      margin-bottom: 22px;
+    }
+
+    .what-p1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: clamp(1.3rem, 2vw, 1.6rem);
+      line-height: 1.55;
+      color: #111f16;
+      margin-bottom: 30px;
+    }
+
+    .what-p2 {
+      font-weight: 400;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #3a4e40;
+    }
+
+    /* ---- How it behaves ---- */
+    .section-how {
+      background: #daeef6;
+      padding: clamp(90px, 14vw, 160px) 8vw;
+    }
+
+    .section-how-inner {
+      max-width: 620px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-how-inner .section-label {
+      margin-bottom: 50px;
+      color: #2c6a7e;
+    }
+
+    .how-statement {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+      line-height: 1.6;
+      color: #111f16;
+    }
+
+    .how-wave {
+      display: block;
+      margin: 40px auto;
+    }
+
+    /* ---- Signup ---- */
+    .section-signup {
+      position: relative;
+      padding: clamp(100px, 16vw, 180px) 8vw;
+      overflow: hidden;
+    }
+
+    .signup-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .signup-bg video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 88%;
+      transform: scale(2.4);
+      transform-origin: center 88%;
+      filter: blur(3px);
+    }
+
+    .signup-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(232, 248, 238, 0.91),
+        rgba(245, 252, 248, 0.94)
+      );
+    }
+
+    .signup-inner {
+      position: relative;
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .signup-headline {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      line-height: 1.25;
+      color: #111f16;
+      margin-bottom: 18px;
+    }
+
+    .signup-body {
+      font-weight: 400;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: #3a4e40;
+      margin-bottom: 40px;
+    }
+
+    .signup-form {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .signup-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #6aaa82;
+      padding: 10px 6px;
+      font-family: 'Work Sans', sans-serif;
+      font-size: 1rem;
+      color: #111f16;
+      min-width: 240px;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+    .signup-input:focus { border-color: #3d6e52; }
+
+    .signup-success {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #3d6e52;
+      display: none;
+    }
+
+    .signup-success.visible { display: block; }
+    .signup-form.hidden { display: none; }
+
+    /* ---- Footer ---- */
+    footer {
+      background: #c8e0d0;
+      padding: 48px 8vw;
+      text-align: center;
+    }
+
+    .footer-wordmark {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: #1a3a22;
+      margin-bottom: 10px;
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: #4a6e54;
+    }
+
+    /* ---- Mobile ---- */
+    @media (max-width: 680px) {
+      .hero-panel {
+        left: 0; right: 0;
+        top: auto; bottom: 10%;
+        transform: none;
+        max-width: 100%;
+        padding: 28px 24px 36px;
+      }
+      .signup-form { flex-direction: column; align-items: stretch; }
+      .signup-input { min-width: unset; width: 100%; }
+      .signup-form .btn-primary { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+
+  <video
+    class="hero-video"
+    src="hero.mp4"
+    autoplay
+    muted
+    loop
+    playsinline
+  ></video>
+
+  <a href="/" class="hero-wordmark">Maple</a>
+
+  <!-- Frosted pill — sits over the AI watermark bottom-right -->
+  <div class="hero-badge">Available on Android</div>
+
+  <div class="hero-panel">
+    <h1 class="hero-headline">The responsible second self for your money</h1>
+    <p class="hero-body">It watches your spending, learns how you actually behave with money, and quietly steps in before the bad decision — so you don't have to carry the weight of looking.</p>
+    <button class="btn-primary" onclick="document.getElementById('maple-signup').scrollIntoView({behavior:'smooth'})">Join early access</button>
+  </div>
+
+</section>
+
+<!-- Bridge: hero green fades into section bg -->
+<div class="hero-to-what" aria-hidden="true"></div>
+
+<!-- ============ WHAT MAPLE IS ============ -->
+<section class="section-what">
+  <div class="section-what-inner">
+    <div class="section-label">What Maple is</div>
+    <p class="what-p1">Most people feel a low-grade dread whenever they check their finances — so they look away, and looking away is where the bad decisions live. Maple is the disciplined part of you that does the looking, so you don't have to. Its face is a maple tree on your home screen whose health mirrors your financial health — lush and green when you're steady. You feel the state of your money before you read a single number.</p>
+    <p class="what-p2">It isn't a budgeting dashboard that waits for you to check it, and it isn't an app that profits when you spend more. Its only incentive is your restraint.</p>
+  </div>
+</section>
+
+<!-- ============ HOW IT BEHAVES ============ -->
+<section class="section-how">
+  <div class="section-how-inner">
+    <div class="section-label">How it behaves</div>
+
+    <p class="how-statement">It gets sharper the longer you use it — it learns from what actually worked.</p>
+    <svg class="how-wave" width="140" height="14" viewBox="0 0 140 14" aria-hidden="true"><path d="M2,7 C20,1 30,13 48,7 C66,1 76,13 94,7 C112,1 122,13 138,7" fill="none" stroke="#7db8a0" stroke-width="1.5" stroke-linecap="round"/></svg>
+
+    <p class="how-statement">It's warm, even when it's holding the line.</p>
+    <svg class="how-wave" width="140" height="14" viewBox="0 0 140 14" aria-hidden="true"><path d="M2,7 C20,1 30,13 48,7 C66,1 76,13 94,7 C112,1 122,13 138,7" fill="none" stroke="#7db8a0" stroke-width="1.5" stroke-linecap="round"/></svg>
+
+    <p class="how-statement">It stays quiet until something matters. Then it acts.</p>
+    <svg class="how-wave" width="140" height="14" viewBox="0 0 140 14" aria-hidden="true"><path d="M2,7 C20,1 30,13 48,7 C66,1 76,13 94,7 C112,1 122,13 138,7" fill="none" stroke="#7db8a0" stroke-width="1.5" stroke-linecap="round"/></svg>
+
+    <p class="how-statement">It's steadiest on the days you're not.</p>
+    <svg class="how-wave" width="140" height="14" viewBox="0 0 140 14" aria-hidden="true"><path d="M2,7 C20,1 30,13 48,7 C66,1 76,13 94,7 C112,1 122,13 138,7" fill="none" stroke="#7db8a0" stroke-width="1.5" stroke-linecap="round"/></svg>
+
+    <p class="how-statement">What it believes about you is always visible, and you can correct it.</p>
+  </div>
+</section>
+
+<!-- ============ SIGNUP ============ -->
+<section id="maple-signup" class="section-signup">
+  <div class="signup-bg">
+    <video src="hero.mp4" autoplay muted loop playsinline></video>
+  </div>
+  <div class="signup-overlay"></div>
+
+  <div class="signup-inner">
+    <h2 class="signup-headline">Get Maple before anyone else does.</h2>
+    <p class="signup-body">We're building in the open. Leave your email and we'll bring you in as early access opens — no spam, just the moments that matter.</p>
+
+    <p class="signup-success" id="signup-success">You're on the list. We'll be in touch.</p>
+
+    <form class="signup-form" id="signup-form" novalidate>
+      <input
+        class="signup-input"
+        type="email"
+        id="email-input"
+        placeholder="you@email.com"
+        required
+        autocomplete="email"
+      />
+      <button type="submit" class="btn-primary">Join early access</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-wordmark">Maple</div>
+  <div class="footer-copy">© 2026 Maple. All rights reserved.</div>
+</footer>
+
+<script type="module">
+  import { initializeApp }    from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
+  import { getFirestore, collection, addDoc, serverTimestamp }
+    from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
+
+  const app = initializeApp({
+    apiKey:            "AIzaSyAn8YaGjggBIva6jauS4SmCChj9LUyyW7U",
+    authDomain:        "fingaurd-1b25e.firebaseapp.com",
+    projectId:         "fingaurd-1b25e",
+    storageBucket:     "fingaurd-1b25e.firebasestorage.app",
+    messagingSenderId: "812453127824",
+    appId:             "1:812453127824:web:f3092766f822d34fc19a15"
+  });
+
+  const db = getFirestore(app);
+
+  const form       = document.getElementById('signup-form');
+  const successMsg = document.getElementById('signup-success');
+  const emailInput = document.getElementById('email-input');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = emailInput.value.trim();
+    if (!email) return;
+
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled    = true;
+    btn.textContent = 'Joining...';
+
+    try {
+      await addDoc(collection(db, 'earlyAccess'), {
+        email,
+        source:      'landing',
+        submittedAt: serverTimestamp()
+      });
+      form.classList.add('hidden');
+      successMsg.classList.add('visible');
+    } catch (err) {
+      console.error('Signup error:', err);
+      btn.disabled    = false;
+      btn.textContent = 'Join early access';
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -41,3 +41,23 @@ secrets.properties
 
 # macOS metadata (belt + suspenders)
 **/.DS_Store
+
+# Video files — use landing/public/ for hosted assets only
+I_ve_given_you_an_image_This.mp4
+*.mp4
+!landing/public/*.mp4
+
+# Landing page Firebase deployment cache
+landing/.firebase/
+
+# Design source files
+Maple Landing.dc.html
+
+# Internal Claude Code session / planning docs
+progress.txt
+maple_tasks.json
+HUMAN_ACTION_QUEUE.md
+
+# node_modules
+node_modules/
+maple-reflection/node_modules/

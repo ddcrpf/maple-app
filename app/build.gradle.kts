@@ -23,6 +23,7 @@ android {
             useSupportLibrary = true
         }
         buildConfigField("String", "GMAIL_OAUTH_CLIENT_ID", "\"812453127824-h0fuj6m22jml4edcouh6jc81muaulsib.apps.googleusercontent.com\"")
+        buildConfigField("String", "SWIGGY_OAUTH_CLIENT_ID", "\"SWIGGY_CLIENT_ID_PLACEHOLDER\"")
     }
 
     buildTypes {
@@ -109,6 +110,9 @@ dependencies {
     implementation("com.squareup.retrofit2:converter-gson:2.10.0")
     implementation("com.squareup.okhttp3:okhttp:4.11.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
+
+    // WorkManager
+    implementation("androidx.work:work-runtime-ktx:2.9.0")
 
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")

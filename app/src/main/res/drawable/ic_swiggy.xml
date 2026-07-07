@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <!-- Orange rounded background -->
+  <path android:fillColor="#FC8019"
+      android:pathData="M4,2 L20,2 Q22,2 22,4 L22,20 Q22,22 20,22 L4,22 Q2,22 2,20 L2,4 Q2,2 4,2 Z"/>
+  <!-- White stylised S -->
+  <path android:fillColor="#FFFFFF"
+      android:pathData="M14.5,7 Q14.5,6 13.5,6 L10,6 Q8,6 8,8 Q8,10 10,10.5 L13,11.5 Q15.5,12 15.5,14.5 Q15.5,17 13,17 L9.5,17 Q8.5,17 8.5,16 Q8.5,15 9.5,15 L13,15 Q14,15 14,14 Q14,13 12,12.5 L9.5,11.5 Q7.5,11 7.5,8.5 Q7.5,6 10,5.5 L14,5.5 Q16,5.5 16,7 Q16,8 14.5,7 Z"/>
+</vector>

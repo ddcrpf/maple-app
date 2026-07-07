@@ -48,6 +48,23 @@ gcloud functions deploy "exchangeOAuthToken" \
   --timeout=60s
 
 echo ""
-echo "==> Both functions deployed."
-echo "    runReflection:      https://${REGION}-${PROJECT_ID}.cloudfunctions.net/runReflection"
-echo "    exchangeOAuthToken: https://${REGION}-${PROJECT_ID}.cloudfunctions.net/exchangeOAuthToken"
+echo "==> Deploying Cloud Function 'exchangeSwiggyToken' to project '${PROJECT_ID}'..."
+
+gcloud functions deploy "exchangeSwiggyToken" \
+  --gen2 \
+  --runtime=nodejs22 \
+  --trigger-http \
+  --allow-unauthenticated \
+  --entry-point=exchangeSwiggyToken \
+  --region="${REGION}" \
+  --project="${PROJECT_ID}" \
+  --set-secrets="SWIGGY_OAUTH_CLIENT_ID=SWIGGY_OAUTH_CLIENT_ID:latest" \
+  --source=. \
+  --memory=256Mi \
+  --timeout=60s
+
+echo ""
+echo "==> All functions deployed."
+echo "    runReflection:       https://${REGION}-${PROJECT_ID}.cloudfunctions.net/runReflection"
+echo "    exchangeOAuthToken:  https://${REGION}-${PROJECT_ID}.cloudfunctions.net/exchangeOAuthToken"
+echo "    exchangeSwiggyToken: https://${REGION}-${PROJECT_ID}.cloudfunctions.net/exchangeSwiggyToken"

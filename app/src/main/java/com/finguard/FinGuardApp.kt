@@ -11,8 +11,12 @@ import androidx.core.app.NotificationCompat
 import com.finguard.data.ladder.ActionLadder
 import com.finguard.data.ladder.ActionRung
 import com.finguard.data.ladder.LadderAction
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
 import com.finguard.data.usage.AndroidUsageStatsSource
 import com.finguard.data.usage.UsageWatcher
+import com.finguard.service.SwiggyWatchWorker
 import com.finguard.ui.MainActivity
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
@@ -20,6 +24,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -33,6 +38,17 @@ class FinGuardApp : Application() {
     override fun onCreate() {
         super.onCreate()
         startUsagePolling()
+        scheduleUsageWatcher()
+    }
+
+    private fun scheduleUsageWatcher() {
+        val request = PeriodicWorkRequestBuilder<SwiggyWatchWorker>(15, TimeUnit.MINUTES)
+            .build()
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+            "swiggy_watch",
+            ExistingPeriodicWorkPolicy.KEEP,
+            request
+        )
     }
 
     private fun startUsagePolling() {

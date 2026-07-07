@@ -8,6 +8,12 @@ import {
   storeConnection,
   ValidationError,
 } from "./oauthExchange";
+import {
+  validateSwiggyExchangeRequest,
+  exchangeSwiggyCode,
+  storeSwiggyConnection,
+  SwiggyValidationError,
+} from "./swiggyOauthExchange";
 
 admin.initializeApp();
 
@@ -146,5 +152,59 @@ export const exchangeOAuthToken = functions.https.onRequest(async (req, res) => 
   } catch (e) {
     console.error(`uid=${callerUid}: /exchangeOAuthToken failed:`, e);
     res.status(500).json({ error: "Token exchange failed.", detail: String(e) });
+  }
+});
+
+export const exchangeSwiggyToken = functions.https.onRequest(async (req, res) => {
+  if (req.method !== "POST") {
+    res.status(405).json({ error: "Method not allowed. Use POST." });
+    return;
+  }
+
+  // Verify Firebase ID token
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    res.status(401).json({ error: "Missing Authorization header." });
+    return;
+  }
+  const idToken = authHeader.slice("Bearer ".length);
+
+  let callerUid: string;
+  try {
+    const decoded = await admin.auth().verifyIdToken(idToken);
+    callerUid = decoded.uid;
+  } catch {
+    res.status(403).json({ error: "Invalid Firebase ID token." });
+    return;
+  }
+
+  let swiggyReq;
+  try {
+    swiggyReq = validateSwiggyExchangeRequest(req.body);
+  } catch (e) {
+    if (e instanceof SwiggyValidationError) {
+      res.status(400).json({ error: e.message });
+      return;
+    }
+    throw e;
+  }
+
+  // Caller uid must match the uid in the request body — prevents cross-uid token injection
+  if (callerUid !== swiggyReq.uid) {
+    res.status(403).json({ error: "uid in request body does not match authenticated user." });
+    return;
+  }
+
+  // Use Secret Manager value if available; fall back to body.clientId for dev
+  const clientId = process.env.SWIGGY_OAUTH_CLIENT_ID ?? swiggyReq.clientId;
+
+  try {
+    const db = admin.firestore();
+    const tokens = await exchangeSwiggyCode({ ...swiggyReq, clientId });
+    await storeSwiggyConnection(db, swiggyReq.uid, tokens, clientId);
+    res.status(200).json({ success: true });
+  } catch (e) {
+    console.error(`uid=${callerUid}: /exchangeSwiggyToken failed:`, e);
+    res.status(500).json({ error: "Swiggy token exchange failed.", detail: String(e) });
   }
 });

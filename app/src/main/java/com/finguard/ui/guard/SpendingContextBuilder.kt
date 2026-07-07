@@ -47,7 +47,8 @@ object SpendingContextBuilder {
         val purchaseAmount: Double = 0.0,
         val purchaseCategory: String = "",
         val detectedEmotion: String = "",
-        val emotionConfidence: Double = 0.0
+        val emotionConfidence: Double = 0.0,
+        val swiggyConnected: Boolean = false,
     )
 
     fun assemble(input: Input): Map<String, Any> {
@@ -60,6 +61,7 @@ object SpendingContextBuilder {
         result["remainingBudget"] = (input.monthlyBudget - input.totalSpent).coerceAtLeast(0.0)
         result["dailyBudget"] = input.dailyBudget
         result["categoryBreakdown"] = input.categoryBreakdown
+        result["swiggyConnected"] = input.swiggyConnected
 
         result["recentTransactions"] = input.recentTransactions.take(10).map { txn ->
             mapOf("merchant" to txn.merchant, "amount" to txn.amount, "category" to txn.category, "daysAgo" to txn.daysAgo)

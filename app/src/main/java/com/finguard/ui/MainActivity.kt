@@ -248,11 +248,17 @@ class MainActivity : ComponentActivity() {
                     user.getIdToken(false).await().token
                 } ?: return@launch
 
+                val codeVerifier = if (source == "swiggy") {
+                    getSharedPreferences("maple_oauth", MODE_PRIVATE)
+                        .getString("swiggy_pkce_verifier", null)
+                } else null
+
                 val bodyJson = JSONObject().apply {
                     put("uid", uid)
                     put("authCode", authCode)
                     put("source", source)
                     put("redirectUri", OAUTH_REDIRECT_URI)
+                    if (codeVerifier != null) put("codeVerifier", codeVerifier)
                 }.toString()
 
                 val request = Request.Builder()

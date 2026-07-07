@@ -285,6 +285,22 @@ fun YouScreen(
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                     }
                 )
+                Spacer(Modifier.height(space.sm))
+                ConnectRow(
+                    iconRes = R.drawable.ic_swiggy,
+                    label = "Swiggy",
+                    description = "See food orders before Maple does",
+                    connected = state.swiggyConnected,
+                    connectedAt = state.swiggyConnectedAt,
+                    onConnect = {
+                        val codeVerifier = generateCodeVerifier()
+                        val codeChallenge = generateCodeChallenge(codeVerifier)
+                        context.getSharedPreferences("maple_oauth", android.content.Context.MODE_PRIVATE)
+                            .edit().putString("swiggy_pkce_verifier", codeVerifier).apply()
+                        val url = buildSwiggyOAuthUrl(codeChallenge)
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    }
+                )
             }
 
             if (BuildConfig.DEBUG) {
@@ -640,6 +656,36 @@ private fun DangerButton(text: String, onClick: () -> Unit) {
 
 private const val OAUTH_REDIRECT_URI =
     "https://asia-south1-fingaurd-1b25e.cloudfunctions.net/handleOAuthCallback"
+
+private const val SWIGGY_AUTH_URL = "https://mcp.swiggy.com/auth/authorize"
+
+private fun generateCodeVerifier(): String {
+    val bytes = ByteArray(32)
+    java.security.SecureRandom().nextBytes(bytes)
+    return android.util.Base64.encodeToString(
+        bytes,
+        android.util.Base64.URL_SAFE or android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING
+    )
+}
+
+private fun generateCodeChallenge(verifier: String): String {
+    val bytes = verifier.toByteArray(Charsets.US_ASCII)
+    val digest = java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+    return android.util.Base64.encodeToString(
+        digest,
+        android.util.Base64.URL_SAFE or android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING
+    )
+}
+
+private fun buildSwiggyOAuthUrl(codeChallenge: String): String =
+    "$SWIGGY_AUTH_URL?" +
+        "response_type=code" +
+        "&client_id=${com.finguard.BuildConfig.SWIGGY_OAUTH_CLIENT_ID}" +
+        "&redirect_uri=${Uri.encode(OAUTH_REDIRECT_URI)}" +
+        "&scope=mcp:tools" +
+        "&state=${Uri.encode("swiggy")}" +
+        "&code_challenge=${Uri.encode(codeChallenge)}" +
+        "&code_challenge_method=S256"
 
 private fun formatAmount(amount: Double): String =
     if (amount >= 1000) "${(amount / 1000).toBigDecimal().setScale(1, RoundingMode.HALF_UP)}k"
