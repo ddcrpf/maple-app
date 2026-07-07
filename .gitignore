@@ -53,10 +53,15 @@ landing/.firebase/
 # Design source files
 Maple Landing.dc.html
 
-# Internal Claude Code session / planning docs
+# Internal planning and session docs
 progress.txt
 maple_tasks.json
+AGENTS.md
 HUMAN_ACTION_QUEUE.md
+MAPLE_*.md
+Maple_*.md
+RUN_SUMMARY.md
+SECRETS.md
 
 # node_modules
 node_modules/
