@@ -1,5 +1,6 @@
 <div align="center">
-  <img src="maple_tree.svg" width="110" alt="Maple" />
+  <img src="maple_tree.svg" width="260" alt="Maple Tree" />
+
   <h1>Maple</h1>
   <p><strong>Your AI-powered financial second brain. Built for India.</strong></p>
 
@@ -9,7 +10,7 @@
   [![Claude](https://img.shields.io/badge/AI-Claude%20Sonnet-7C3AED?style=flat-square)](https://anthropic.com)
   [![Early Access](https://img.shields.io/badge/Early%20Access-Sign%20Up-2D7A4F?style=flat-square)](https://fingaurd-1b25e.web.app)
 
-  **[getmaple.in — Sign up for early access →](https://fingaurd-1b25e.web.app)**
+  **[Sign up for early access →](https://fingaurd-1b25e.web.app)**
 </div>
 
 ---
@@ -170,25 +171,6 @@ The Guard backend (Node.js/Cloud Run) and Cloud Functions are separate deploymen
 
 ---
 
-## Current Status
-
-| Feature | State |
-|---|---|
-| Bank SMS parsing + financial timeline | Shipped |
-| Monthly budget + category tracking | Shipped |
-| Maple tree health visualisation | Shipped |
-| Guard — voice AI spending check | Shipped |
-| Guard cross-session memory | Shipped |
-| Pattern learning (Maple's Mind) | Shipped |
-| Goals + habit tracking | Shipped |
-| Swiggy MCP connection (OAuth + live cart) | In progress |
-| Pre-emptive app intercept (UsageStats) | In progress |
-| Gmail receipt connector | In progress |
-| Google Calendar context | In progress |
-| Proactive push notifications | Planned |
-
----
-
 ## Design Philosophy
 
 **One mind, one voice.** Maple has a single AI process that learns from all your data. There is no separate "food AI" and "savings AI" — everything feeds into one model of you.
@@ -198,10 +180,3 @@ The Guard backend (Node.js/Cloud Run) and Cloud Functions are separate deploymen
 **Private by design.** Every user's model-of-you lives in their own Firestore path, isolated by Firestore security rules. Maple's AI never trains on your data.
 
 **Emotion never changes the verdict.** Maple can detect that you sound stressed or excited and adjust its tone — but it will never approve something you can't afford just because you sound upset.
-
----
-
-<div align="center">
-  <p>Built with Claude · India-first · Private by design</p>
-  <a href="https://fingaurd-1b25e.web.app">fingaurd-1b25e.web.app — Early Access</a>
-</div>
